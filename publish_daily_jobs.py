@@ -1,0 +1,742 @@
+"""
+MegaNaukri Hands-Free Daily IT Job Auto-Publisher (v2)
+------------------------------------------------------
+- Loads editable rules from instructions.txt into Gemini system prompt
+- Uses Gemini API with Google Search grounding (live web research, never memory)
+- Code-level verification of every official apply URL (HTTP 200 + company/title present + not closed)
+- Checks last 30 days of WordPress posts via REST API to prevent duplicates (company + role or Job ID)
+- Publishes clean WordPress Gutenberg blocks (visual-editor editable, zero H1 in body, 2x social blocks)
+- Sets Rank Math SEO meta + JobPosting JSON-LD schema (datePosted + validThrough = deadline or today+30d)
+- Retries Gemini API 429/errors up to 3 times; fails workflow on fatal error so GitHub emails you
+- Writes published_today.json for the optional Telegram auto-post step
+"""
+
+import html
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from urllib.parse import urlparse
+
+import requests
+from bs4 import BeautifulSoup
+from google import genai
+from google.genai import types
+
+IST = timezone(timedelta(hours=5, minutes=30))
+NOW_IST = datetime.now(IST)
+TODAY_DISPLAY = NOW_IST.strftime("%-d %B %Y") if os.name != "nt" else NOW_IST.strftime("%d %B %Y").lstrip("0")
+TODAY_ISO = NOW_IST.strftime("%Y-%m-%d")
+DEFAULT_VALID_THROUGH = (NOW_IST + timedelta(days=30)).strftime("%Y-%m-%dT23:59:59+05:30")
+THIRTY_DAYS_AGO_ISO = (NOW_IST - timedelta(days=30)).strftime("%Y-%m-%dT00:00:00+05:30")
+
+WP_URL = os.environ.get("WP_URL", "https://meganaukri.in").rstrip("/")
+WP_USER = os.environ["WP_USER"]  # WordPress Editor username (NOT email)
+WP_APP_PASSWORD = os.environ["WP_APP_PASSWORD"]
+GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
+POST_STATUS = os.environ.get("POST_STATUS", "publish").strip().lower()
+MAX_POSTS = int(os.environ.get("MAX_POSTS", "5"))
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "en-US,en;q=0.9",
+}
+
+CLOSED_PHRASES = [
+    "job has been filled",
+    "position is closed",
+    "position closed",
+    "no longer accepting applications",
+    "this job is no longer available",
+    "job posting has expired",
+    "application window has closed",
+    "this requisition is closed",
+    "sorry, this job is closed",
+    "the job you are trying to apply for has been filled",
+    "page not found",
+]
+
+SOCIAL_URLS = {
+    "whatsapp": "https://whatsapp.com/channel/0029Vb7Aot5GJP8AAbFgKH3F",
+    "telegram": "https://telegram.me/meganaukri",
+    "instagram": "https://www.instagram.com/offcampusjob/",
+}
+
+
+def wp_auth():
+    return (WP_USER, WP_APP_PASSWORD)
+
+
+def load_file(path):
+    with open(path, "r", encoding="utf-8") as f:
+        return f.read()
+
+
+def call_gemini_with_retry(client, system_instruction, user_prompt, use_search=True, max_retries=3):
+    """Call Gemini API with optional Google Search grounding and exponential backoff retry."""
+    tools = [types.Tool(google_search=types.GoogleSearch())] if use_search else None
+    config = types.GenerateContentConfig(
+        system_instruction=system_instruction,
+        tools=tools,
+        temperature=0.2,
+    )
+
+    last_err = None
+    for attempt in range(1, max_retries + 1):
+        try:
+            resp = client.models.generate_content(
+                model=GEMINI_MODEL,
+                contents=user_prompt,
+                config=config,
+            )
+            if not resp or not resp.text:
+                raise RuntimeError("Empty response from Gemini API")
+            return resp.text
+        except Exception as e:
+            last_err = e
+            wait_sec = 5 * (2 ** (attempt - 1))  # 5s, 10s, 20s
+            print(f"[RETRY {attempt}/{max_retries}] Gemini API error: {e}. Waiting {wait_sec}s...")
+            if attempt < max_retries:
+                time.sleep(wait_sec)
+    raise RuntimeError(f"Gemini API failed after {max_retries} attempts: {last_err}")
+
+
+def extract_json(raw_text):
+    """Safely extract JSON object or array from Gemini response text."""
+    text = raw_text.strip()
+    fence_match = re.search(r"```(?:json)?\s*(\{.*\}|\[.*\])\s*```", text, re.DOTALL)
+    if fence_match:
+        text = fence_match.group(1)
+    else:
+        start_obj = text.find("{")
+        start_arr = text.find("[")
+        starts = [i for i in (start_obj, start_arr) if i != -1]
+        if starts:
+            s = min(starts)
+            end = max(text.rfind("}"), text.rfind("]"))
+            if end > s:
+                text = text[s : end + 1]
+    return json.loads(text)
+
+
+def fetch_recent_wp_posts_30d():
+    """Fetch all published/draft posts from the last 30 days via WordPress REST API."""
+    posts = []
+    page = 1
+    while True:
+        # FIX: params= dict so "+05:30" gets URL-encoded. Raw "+" became a space,
+        # WordPress returned 400 and the old code silently disabled duplicate check.
+        r = requests.get(
+            f"{WP_URL}/wp-json/wp/v2/posts",
+            params={
+                "after": THIRTY_DAYS_AGO_ISO,
+                "per_page": 100,
+                "page": page,
+                "status": "publish,draft,future,pending",
+                "_fields": "id,slug,link,title,content",
+            },
+            auth=wp_auth(),
+            timeout=25,
+        )
+        if r.status_code == 400 and page > 1 and "rest_post_invalid_page_number" in r.text:
+            break  # genuinely past last page
+        r.raise_for_status()  # any other error = stop run loudly (no silent duplicates)
+        batch = r.json()
+        if not batch:
+            break
+        for p in batch:
+            title_clean = BeautifulSoup(p["title"]["rendered"], "html.parser").get_text(" ", strip=True)
+            content_clean = BeautifulSoup(p["content"]["rendered"], "html.parser").get_text(" ", strip=True)
+            posts.append({
+                "id": p["id"],
+                "slug": p["slug"].lower(),
+                "title": title_clean,
+                "url": p["link"],
+                "content_lower": content_clean.lower(),
+            })
+        if len(batch) < 100:
+            break
+        page += 1
+    return posts
+
+
+def fetch_wp_categories():
+    """Map category names & slugs to WordPress category IDs."""
+    url = f"{WP_URL}/wp-json/wp/v2/categories?per_page=100&_fields=id,name,slug"
+    r = requests.get(url, auth=wp_auth(), timeout=25)
+    r.raise_for_status()
+    cat_map = {}
+    for c in r.json():
+        # FIX: normalise ("Off-Campus Jobs" == "offcampus-jobs" == "Offcampus Jobs")
+        cat_map[norm_cat(html.unescape(c["name"]))] = c["id"]
+        cat_map[norm_cat(c["slug"])] = c["id"]
+    return cat_map
+
+
+def norm_cat(name):
+    n = re.sub(r"[^a-z0-9]", "", (name or "").lower())
+    return n[:-1] if n.endswith("s") else n  # "internships" == "internship"
+
+
+def is_duplicate_post(company, role, job_id, existing_posts):
+    """Check last 30 days of posts for same Job ID OR same company + role."""
+    comp_low = company.strip().lower()
+    role_tokens = set(re.findall(r"[a-z0-9]+", role.lower())) - {
+        "trainee", "engineer", "developer", "analyst", "associate", "2025", "2026", "2027", "for", "and", "in", "of"
+    }
+    full_role_tokens = set(re.findall(r"[a-z0-9]+", role.lower())) - {"2025", "2026", "2027", "for", "and", "in", "of"}
+    job_id_clean = (job_id or "").strip().lower()
+
+    for ep in existing_posts:
+        ep_title = ep["title"].lower()
+        # 1. Exact Job ID match (ignore generic placeholders)
+        if job_id_clean and len(job_id_clean) >= 4 and "not" not in job_id_clean:
+            if job_id_clean in ep["content_lower"] or job_id_clean in ep_title:
+                return True, f"Job ID '{job_id}' already in post #{ep['id']} ({ep['title']})"
+
+        # 2. Same company + same role match
+        if comp_low and comp_low in ep_title:
+            ep_tokens = set(re.findall(r"[a-z0-9]+", ep_title))
+            overlap = full_role_tokens.intersection(ep_tokens)
+            if full_role_tokens and len(overlap) >= max(2, len(full_role_tokens) - 1):
+                return True, f"Same company+role in post #{ep['id']} ({ep['title']})"
+            if role_tokens and role_tokens.issubset(ep_tokens):
+                return True, f"Same company+role keywords in post #{ep['id']} ({ep['title']})"
+    return False, None
+
+
+GENERIC_COMPANY_WORDS = {
+    "india", "pvt", "private", "ltd", "limited", "inc", "llc", "llp", "corp", "corporation",
+    "company", "technologies", "technology", "tech", "solutions", "services", "systems",
+    "software", "global", "group", "the", "and", "consulting", "labs", "digital", "infotech",
+}
+GENERIC_ROLE_WORDS = {
+    "senior", "junior", "fresher", "freshers", "trainee", "intern", "internship", "2025", "2026",
+    "2027", "for", "and", "the", "with", "role", "job", "jobs", "level", "entry", "associate",
+}
+MIN_REAL_TEXT = 700  # below this the page is a JavaScript shell (Workday, SmartRecruiters etc.)
+
+
+def fetch_page(url):
+    """Return (final_url, status, visible_text, raw_html) or raise."""
+    resp = requests.get(url, headers=HEADERS, timeout=25, allow_redirects=True)
+    soup = BeautifulSoup(resp.text, "html.parser")
+    for tag in soup(["script", "style", "noscript", "header", "footer", "nav"]):
+        tag.decompose()
+    text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
+    return resp.url, resp.status_code, text, resp.text
+
+
+def company_core_tokens(company):
+    toks = [t for t in re.findall(r"[a-z0-9]+", company.lower()) if len(t) >= 2]
+    core = [t for t in toks if t not in GENERIC_COMPANY_WORDS]
+    return core or toks
+
+
+def role_core_tokens(role):
+    return [t for t in re.findall(r"[a-z0-9]+", role.lower()) if len(t) >= 3 and t not in GENERIC_ROLE_WORDS]
+
+
+def text_matches_job(text_low, company, role):
+    """Company ka main naam + role ke kam se kam aadhe main words VISIBLE text me hone chahiye."""
+    core = company_core_tokens(company)
+    company_ok = bool(core) and core[0] in text_low
+    r_toks = role_core_tokens(role)
+    hits = sum(1 for t in r_toks if t in text_low)
+    role_ok = (not r_toks) or hits >= max(1, (len(r_toks) + 1) // 2)
+    return company_ok, role_ok
+
+
+def find_closed_phrase(text_low):
+    for phrase in CLOSED_PHRASES:
+        if phrase in text_low:
+            return phrase
+    return None
+
+
+def verify_apply_url_code_level(official_url, company, role, source_url=""):
+    """
+    Code-level verification BEFORE publishing (stricter than v2):
+    1) Official apply URL must return HTTP 200 and must not be a homepage / search page.
+    2) Closed/expired phrases rejected.
+    3) If the official page has real text: company core name AND role words must be in
+       VISIBLE text (old code matched any token like "india"/"software" anywhere in raw
+       HTML, so almost every page passed).
+    4) If the official page is a JavaScript shell (Workday, SmartRecruiters, Superset...),
+       requests can't read it. Then the portal source_url must be live, mention the company
+       + role, and not say closed. Content facts then come from that portal text, and
+       the log marks it so you know.
+    """
+    if not official_url or not official_url.startswith("http"):
+        return None, "Missing or invalid official_apply_url"
+
+    path = urlparse(official_url).path.strip("/")
+    if not path or path.lower() in {"careers", "jobs", "career", "en/careers", "join-us"}:
+        return None, "Apply URL is a generic careers homepage, not a specific job"
+
+    try:
+        final_url, status, text, raw = fetch_page(official_url)
+    except Exception as e:
+        return None, f"Request failed: {e}"
+
+    if status != 200:
+        return None, f"HTTP {status} (expected 200)"
+
+    low = text.lower()
+    closed = find_closed_phrase(low)
+    if closed:
+        return None, f"Vacancy closed/expired ('{closed}')"
+
+    if len(text) >= MIN_REAL_TEXT:
+        company_ok, role_ok = text_matches_job(low, company, role)
+        if not company_ok:
+            return None, f"Official page text does not mention company '{company}'"
+        if not role_ok:
+            return None, f"Official page text does not match role '{role}'"
+        return {"final_url": final_url, "page_text": text[:15000], "content_source": "official"}, None
+
+    # JavaScript-rendered official page -> fall back to portal page for facts
+    if not source_url:
+        return None, "Official page is JavaScript-only and no source_url to cross-check"
+    try:
+        _, s_status, s_text, _ = fetch_page(source_url)
+    except Exception as e:
+        return None, f"Official page JS-only; source_url request failed: {e}"
+    if s_status != 200 or len(s_text) < MIN_REAL_TEXT:
+        return None, f"Official page JS-only; source_url HTTP {s_status} / too little text"
+    s_low = s_text.lower()
+    closed = find_closed_phrase(s_low) or ("expired" in s_low[:3000] and "expired")
+    if closed:
+        return None, f"Source portal says closed/expired ('{closed}')"
+    company_ok, role_ok = text_matches_job(s_low, company, role)
+    if not (company_ok and role_ok):
+        return None, "Official page JS-only and source portal text does not match company+role"
+    return {"final_url": final_url, "page_text": s_text[:15000], "content_source": "portal"}, None
+
+
+def deadline_passed(valid_through):
+    """True if the official last date is already over (old code would publish expired jobs)."""
+    if not valid_through:
+        return False
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", str(valid_through))
+    if not m:
+        return False
+    try:
+        return datetime.strptime(m.group(1), "%Y-%m-%d").date() < NOW_IST.date()
+    except ValueError:
+        return False
+
+
+def discover_jobs_via_grounded_search(client, instructions, existing_posts):
+    """Use Gemini + Google Search grounding to find up to 10 latest big-company IT fresher jobs."""
+    recent_titles = "\n".join(f"- {p['title']}" for p in existing_posts[:25]) or "(none)"
+
+    prompt = f"""Use Google Search right now to find 10 of the LATEST active IT fresher / early-career (0-2 years) job openings in India posted recently on these 5 portals:
+1. https://jobsnet.in/
+2. https://commonjobs.in/
+3. https://offcampusjobs4u.com/
+4. https://www.freshersworld.com/
+5. https://www.freshersnow.com/
+
+RULES:
+- Today is {TODAY_DISPLAY} (IST). Prioritize the NEWEST posts and BIG / well-known companies.
+- For each job, find BOTH:
+  * source_url: the exact job post URL on one of the 5 portals above
+  * official_apply_url: the EXACT direct official company careers / Superset / Workday / SmartRecruiters / Keka / Amazon Jobs / Zoho Careers apply URL (NOT the portal URL!).
+- Skip any job that is already listed in these recent MegaNaukri posts:
+{recent_titles}
+
+Return ONLY a valid JSON array of up to 10 objects:
+[
+  {{
+    "company": "Company Name",
+    "role": "Exact Job Role",
+    "job_id": "Job ID or Not listed",
+    "city": "City / Cities",
+    "source_url": "https://...",
+    "official_apply_url": "https://..."
+  }}
+]
+"""
+    raw = call_gemini_with_retry(client, instructions, prompt, use_search=True, max_retries=3)
+    jobs = extract_json(raw)
+    if not isinstance(jobs, list):
+        raise ValueError("Discovery response was not a JSON list")
+    return jobs
+
+
+def generate_structured_post(client, instructions, cand, verified_page, existing_posts):
+    """Generate structured job post JSON strictly from the verified official page text."""
+    similar_choices = "\n".join(f"- {p['title']} => {p['url']}" for p in existing_posts[:20])
+
+    source_label = "OFFICIAL COMPANY PAGE TEXT" if verified_page.get("content_source") == "official" else "JOB PORTAL PAGE TEXT (official page was JavaScript-only)"
+    prompt = f"""Create a complete, verified MegaNaukri job post STRICTLY from the {source_label} below.
+If that text does not clearly describe this exact job, or shows the job is closed/expired, return {{"skip": true, "skip_reason": "..."}}.
+Today's date (IST): {TODAY_DISPLAY} (ISO: {TODAY_ISO}).
+Default validThrough if no last date is mentioned on the official page: {DEFAULT_VALID_THROUGH}.
+
+CANDIDATE INFO:
+- Company: {cand['company']}
+- Role: {cand['role']}
+- Job ID: {cand.get('job_id', 'Not listed')}
+- Source Portal URL: {cand['source_url']}
+- Official Apply URL: {verified_page['final_url']}
+
+{source_label} (ONLY source of facts):
+{verified_page['page_text']}
+
+EXISTING MEGANAUKRI POSTS (pick up to 4 real matching URLs ONLY from this list for similar_jobs):
+{similar_choices}
+
+Return ONLY valid JSON with these exact keys:
+{{
+  "skip": false,
+  "skip_reason": "",
+  "company": "Exact Company Name",
+  "role": "Exact Job Role",
+  "location": "City, State",
+  "city_short": "City",
+  "job_id": "Exact Job ID or Not listed",
+  "post_title": "[Company] [Role] 2026 | [City] | [Freshers/Experience]",
+  "seo_title": "Max 60 chars Rank Math SEO title",
+  "meta_description": "140-155 chars with company, role, city, eligibility",
+  "focus_keyword": "[Company] [Role]",
+  "slug": "company-role-city",
+  "categories": ["Off-Campus Jobs"],
+  "featured_image_text": "Company | Role | City",
+  "apply_button_text": "Apply Now",
+  "intro": "2-3 short simple sentences (40-60 words) strictly from official listing.",
+  "overview_rows": [
+    ["Company", "..."],
+    ["Job role", "..."],
+    ["Location", "..."],
+    ["Job ID", "..."],
+    ["Job type", "..."],
+    ["Key skills", "..."],
+    ["Salary", "Official salary or Not disclosed"],
+    ["Last date", "Official last date or Not mentioned (apply early)"]
+  ],
+  "role_summary": "2 short sentences from official listing.",
+  "responsibilities": ["bullet 1", "bullet 2", "bullet 3"],
+  "required_skills": ["skill 1", "skill 2", "skill 3"],
+  "who_suits": "1 clear sentence.",
+  "eligibility_items": [
+    ["Educational qualification:", "..."],
+    ["Experience:", "..."]
+  ],
+  "self_check": ["check 1", "check 2", "check 3"],
+  "salary_selection": "2-3 short sentences covering salary, last date, and selection rounds from official page.",
+  "key_skills_summary": "comma-separated key skills",
+  "prep_intro": "1-2 short sentences.",
+  "prep_topics": [
+    {{"title": "Topic 1", "points": ["point 1", "point 2", "point 3"]}},
+    {{"title": "Topic 2", "points": ["point 1", "point 2", "point 3"]}},
+    {{"title": "Topic 3", "points": ["point 1", "point 2", "point 3"]}}
+  ],
+  "faqs": [
+    {{"q": "What does a ... do at ...?", "a": "..."}},
+    {{"q": "Can freshers apply?", "a": "Yes. ... or No. ..."}},
+    {{"q": "Job-specific yes/no question?", "a": "Yes. ... or No. ..."}},
+    {{"q": "What is the salary and the last date?", "a": "..."}}
+  ],
+  "similar_jobs": [
+    {{"title": "Exact title from list", "url": "https://meganaukri.in/..."}}
+  ],
+  "job_posting_schema": {{
+    "@context": "https://schema.org/",
+    "@type": "JobPosting",
+    "title": "Exact Role",
+    "description": "Concise official summary",
+    "datePosted": "{TODAY_ISO}",
+    "validThrough": "{DEFAULT_VALID_THROUGH}",
+    "employmentType": "FULL_TIME",
+    "hiringOrganization": {{
+      "@type": "Organization",
+      "name": "Company Name",
+      "sameAs": "https://company-official-site"
+    }},
+    "jobLocation": {{
+      "@type": "Place",
+      "address": {{
+        "@type": "PostalAddress",
+        "addressLocality": "City",
+        "addressCountry": "IN"
+      }}
+    }}
+  }}
+}}
+"""
+    # FIX: no Google Search here. Facts must come ONLY from the verified page text;
+    # search let Gemini mix in other sites' (possibly wrong) details and wasted grounding quota.
+    raw = call_gemini_with_retry(client, instructions, prompt, use_search=False, max_retries=3)
+    return extract_json(raw)
+
+
+def esc(val):
+    return html.escape(str(val or ""), quote=True)
+
+
+def render_gutenberg_post(template_str, data, apply_url):
+    """Fill the clean Gutenberg block template (zero H1 in body, visual-editor friendly)."""
+    # Overview table rows
+    ov_rows = []
+    for k, v in data.get("overview_rows", []):
+        ov_rows.append(f"<tr><td><strong>{esc(k)}</strong></td><td>{esc(v)}</td></tr>")
+    ov_rows.append(
+        f'<tr><td><strong>Official listing</strong></td><td><a href="{esc(apply_url)}" target="_blank" rel="noopener noreferrer">{esc(data["company"])} Careers</a></td></tr>'
+    )
+
+    resp_li = "\n".join(f"<!-- wp:list-item --><li>{esc(x)}</li><!-- /wp:list-item -->" for x in data.get("responsibilities", []))
+    skill_li = "\n".join(f"<!-- wp:list-item --><li>{esc(x)}</li><!-- /wp:list-item -->" for x in data.get("required_skills", []))
+    elig_li = "\n".join(
+        f"<!-- wp:list-item --><li><strong>{esc(k)}</strong> {esc(v)}</li><!-- /wp:list-item -->"
+        for k, v in data.get("eligibility_items", [])
+    )
+    check_li = "\n".join(f"<!-- wp:list-item --><li>{esc(x)}</li><!-- /wp:list-item -->" for x in data.get("self_check", []))
+
+    prep_blocks = []
+    for idx, topic in enumerate(data.get("prep_topics", []), 1):
+        pts = "\n".join(f"<!-- wp:list-item --><li>{esc(p)}</li><!-- /wp:list-item -->" for p in topic.get("points", []))
+        prep_blocks.append(
+            f'<!-- wp:heading {{"level":3}} -->\n<h3 class="wp-block-heading">{idx}. {esc(topic.get("title", ""))}</h3>\n<!-- /wp:heading -->\n'
+            f'<!-- wp:list -->\n<ul class="wp-block-list">\n{pts}\n</ul>\n<!-- /wp:list -->'
+        )
+
+    faq_blocks = []
+    for fq in data.get("faqs", []):
+        faq_blocks.append(
+            f'<!-- wp:heading {{"level":3}} -->\n<h3 class="wp-block-heading">{esc(fq.get("q", ""))}</h3>\n<!-- /wp:heading -->\n'
+            f'<!-- wp:paragraph -->\n<p>{esc(fq.get("a", ""))}</p>\n<!-- /wp:paragraph -->'
+        )
+    faq_blocks.append(
+        f'<!-- wp:heading {{"level":3}} -->\n<h3 class="wp-block-heading">How do I apply?</h3>\n<!-- /wp:heading -->\n'
+        f'<!-- wp:paragraph -->\n<p>Click the Apply button on this page to open the official {esc(data["company"])} listing (Job ID {esc(data["job_id"])}), then follow the steps on the careers site to submit your resume and details.</p>\n<!-- /wp:paragraph -->'
+    )
+
+    sim_items = []
+    for sj in data.get("similar_jobs", [])[:4]:
+        u = sj.get("url", "")
+        if u.startswith("https://meganaukri.in/"):
+            sim_items.append(f'<!-- wp:list-item --><li><a href="{esc(u)}">{esc(sj.get("title", u))}</a></li><!-- /wp:list-item -->')
+    if not sim_items:
+        sim_items.append('<!-- wp:list-item --><li><a href="https://meganaukri.in/category/jobs/offcampus-jobs/">Latest Off-Campus Jobs on MegaNaukri</a></li><!-- /wp:list-item -->')
+
+    replacements = {
+        "[[COMPANY]]": esc(data["company"]),
+        "[[ROLE]]": esc(data["role"]),
+        "[[LOCATION]]": esc(data["location"]),
+        "[[CITY]]": esc(data.get("city_short", data["location"])),
+        "[[JOB_ID]]": esc(data.get("job_id", "Not listed")),
+        "[[INTRO]]": esc(data["intro"]),
+        "[[PUBLISH_DATE]]": esc(TODAY_DISPLAY),
+        "[[APPLY_URL]]": esc(apply_url),
+        "[[APPLY_BUTTON_TEXT]]": esc(data.get("apply_button_text", "Apply Now")),
+        "[[OVERVIEW_TABLE_ROWS]]": "\n".join(ov_rows),
+        "[[ROLE_SUMMARY]]": esc(data["role_summary"]),
+        "[[RESPONSIBILITY_ITEMS]]": resp_li,
+        "[[SKILL_ITEMS]]": skill_li,
+        "[[WHO_SUITS]]": esc(data["who_suits"]),
+        "[[ELIGIBILITY_ITEMS]]": elig_li,
+        "[[SELF_CHECK_ITEMS]]": check_li,
+        "[[SALARY_SELECTION]]": esc(data["salary_selection"]),
+        "[[KEY_SKILLS]]": esc(data.get("key_skills_summary", "relevant technical skills")),
+        "[[PREP_INTRO]]": esc(data.get("prep_intro", "")),
+        "[[PREP_SECTIONS]]": "\n\n".join(prep_blocks),
+        "[[FAQ_BLOCKS]]": "\n\n".join(faq_blocks),
+        "[[SIMILAR_JOB_ITEMS]]": "\n".join(sim_items),
+    }
+
+    output = template_str
+    for k, v in replacements.items():
+        output = output.replace(k, v)
+
+    # Guarantee zero <h1> tags inside post body
+    output = re.sub(r"<h1\b[^>]*>.*?</h1>", "", output, flags=re.IGNORECASE | re.DOTALL)
+    return output
+
+
+def normalize_schema(schema_obj, data):
+    """Guarantee datePosted and validThrough (today + 30d fallback) are always present."""
+    if not isinstance(schema_obj, dict):
+        schema_obj = {}
+    schema_obj["@context"] = "https://schema.org/"
+    schema_obj["@type"] = "JobPosting"
+    schema_obj.setdefault("title", data["role"])
+    schema_obj.setdefault("description", data["intro"])
+    schema_obj["datePosted"] = TODAY_ISO
+    if not schema_obj.get("validThrough"):
+        schema_obj["validThrough"] = DEFAULT_VALID_THROUGH
+    schema_obj.setdefault("employmentType", "FULL_TIME")
+    return schema_obj
+
+
+def publish_wp_post(post_data, gutenberg_content, schema_obj, cat_map):
+    """Publish Gutenberg post + Rank Math SEO + JobPosting Schema meta via WP REST API."""
+    cat_ids = []
+    for cname in post_data.get("categories", ["Off-Campus Jobs"]):
+        cid = cat_map.get(norm_cat(cname))
+        if cid and cid not in cat_ids:
+            cat_ids.append(cid)
+    if not cat_ids and norm_cat("offcampus jobs") in cat_map:
+        cat_ids.append(cat_map[norm_cat("offcampus jobs")])
+    if not cat_ids:
+        print(f"[WARN] No matching WordPress category for {post_data.get('categories')} -> post will be Uncategorized")
+
+    schema_json_str = json.dumps(schema_obj, ensure_ascii=False)
+
+    payload = {
+        "title": post_data["post_title"],
+        "slug": post_data["slug"],
+        "status": POST_STATUS,
+        "content": gutenberg_content,
+        "categories": cat_ids,
+        "meta": {
+            "rank_math_title": post_data["seo_title"][:60],
+            "rank_math_description": post_data["meta_description"][:160],
+            "rank_math_focus_keyword": post_data["focus_keyword"],
+            "meganaukri_job_schema": schema_json_str,
+        },
+    }
+
+    r = requests.post(f"{WP_URL}/wp-json/wp/v2/posts", auth=wp_auth(), json=payload, timeout=30)
+    r.raise_for_status()
+    return r.json()
+
+
+def main():
+    print(f"============================================================")
+    print(f"MegaNaukri Auto-Publisher Run | {TODAY_DISPLAY} (IST)")
+    print(f"Target: {MAX_POSTS} posts | Status: {POST_STATUS}")
+    print(f"============================================================")
+
+    instructions = load_file("instructions.txt")
+    template_str = load_file("meganaukri-template.html")
+    client = genai.Client(api_key=GEMINI_API_KEY)
+
+    existing_posts = fetch_recent_wp_posts_30d()
+    cat_map = fetch_wp_categories()
+    print(f"[INFO] Loaded {len(existing_posts)} posts from last 30 days & {len(cat_map)} categories.")
+
+    candidates = discover_jobs_via_grounded_search(client, instructions, existing_posts)
+    print(f"[INFO] Discovered {len(candidates)} candidate jobs via Google Search grounding.")
+
+    verified_count = 0
+    skipped = []
+    published = []
+
+    for cand in candidates:
+        if len(published) >= MAX_POSTS:
+            break
+
+        company = cand.get("company", "").strip()
+        role = cand.get("role", "").strip()
+        job_id = cand.get("job_id", "").strip()
+        official_url = cand.get("official_apply_url", "").strip()
+        source_url = cand.get("source_url", "").strip()
+
+        if not company or not role or not official_url or not source_url:
+            skipped.append((f"{company} - {role}", "Missing company, role, source_url, or official_apply_url"))
+            continue
+
+        # 1. Duplicate check (last 30 days)
+        dup, dup_reason = is_duplicate_post(company, role, job_id, existing_posts)
+        if dup:
+            skipped.append((f"{company} - {role}", f"Duplicate: {dup_reason}"))
+            continue
+
+        # 2. Code-level URL verification (HTTP 200 + not closed + company/role present)
+        verified_page, err = verify_apply_url_code_level(official_url, company, role, source_url)
+        if err:
+            skipped.append((f"{company} - {role}", f"Verification failed ({official_url}): {err}"))
+            continue
+
+        verified_count += 1
+        print(f"[VERIFIED #{verified_count}] {company} — {role} | {verified_page['final_url']} | facts from: {verified_page['content_source']}")
+
+        # 3. Generate structured post strictly from official page text
+        try:
+            post_data = generate_structured_post(client, instructions, cand, verified_page, existing_posts)
+            if post_data.get("skip"):
+                skipped.append((f"{company} - {role}", f"Skipped by content check: {post_data.get('skip_reason')}"))
+                continue
+
+            missing = [k for k in ("company", "role", "location", "post_title", "seo_title",
+                                   "meta_description", "focus_keyword", "slug", "intro",
+                                   "role_summary", "who_suits", "salary_selection") if not post_data.get(k)]
+            if missing:
+                skipped.append((f"{company} - {role}", f"Gemini output missing fields: {missing}"))
+                continue
+
+            schema_obj = normalize_schema(post_data.get("job_posting_schema"), post_data)
+            if deadline_passed(schema_obj.get("validThrough")):
+                skipped.append((f"{company} - {role}", f"Last date already passed ({schema_obj.get('validThrough')})"))
+                continue
+
+            gutenberg_html = render_gutenberg_post(template_str, post_data, verified_page["final_url"])
+
+            # 4. Publish via WordPress REST API
+            created = publish_wp_post(post_data, gutenberg_html, schema_obj, cat_map)
+            live_url = created.get("link", f"{WP_URL}/{post_data['slug']}/")
+
+            published.append({
+                "company": post_data["company"],
+                "role": post_data["role"],
+                "city": post_data.get("city_short", ""),
+                "post_title": post_data["post_title"],
+                "post_url": live_url,
+                "official_apply_url": verified_page["final_url"],
+                "source_url": source_url,
+                "featured_image_text": post_data.get("featured_image_text", f"{post_data['company']} | {post_data['role']} | {post_data.get('city_short', '')}"),
+            })
+
+            # Add to in-memory list to avoid duplicates within same run
+            existing_posts.insert(0, {
+                "id": created.get("id", 0),
+                "slug": post_data["slug"].lower(),
+                "title": post_data["post_title"],
+                "url": live_url,
+                "content_lower": gutenberg_html.lower(),
+            })
+        except Exception as e:
+            skipped.append((f"{company} - {role}", f"Generation/Publish error: {e}"))
+
+    # Save published list for optional Telegram auto-post step
+    with open("published_today.json", "w", encoding="utf-8") as f:
+        json.dump(published, f, indent=2, ensure_ascii=False)
+
+    # Structured Run Summary Log
+    print("\n================ RUN SUMMARY ================")
+    print(f"Total candidates found : {len(candidates)}")
+    print(f"Verified LIVE/OPEN     : {verified_count}")
+    print(f"Published ({POST_STATUS})     : {len(published)}")
+    print(f"Skipped                : {len(skipped)}")
+
+    if published:
+        print("\n--- Published Posts ---")
+        for i, p in enumerate(published, 1):
+            print(f"{i}. {p['post_title']}")
+            print(f"   Post URL   : {p['post_url']}")
+            print(f"   Apply URL  : {p['official_apply_url']}")
+            print(f"   Source URL : {p['source_url']}")
+            print(f"   Banner Text: {p['featured_image_text']}")
+
+    if skipped:
+        print("\n--- Skipped Jobs & Reasons ---")
+        for name, reason in skipped:
+            print(f"- {name} => {reason}")
+    print("=============================================")
+
+    # Fail workflow only if 0 posts could be published (so GitHub emails you)
+    if len(published) == 0:
+        print("[FATAL] 0 verified posts published. Failing workflow to alert owner.")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
