@@ -2,7 +2,7 @@
 MegaNaukri Hands-Free Daily IT Job Auto-Publisher (v2)
 ------------------------------------------------------
 - Loads editable rules from instructions.txt into Gemini system prompt
-- Uses Gemini API with Google Search grounding (live web research, never memory)
+- Finds latest jobs from job-portal RSS feeds (free), picks the official apply link with plain code
 - Code-level verification of every official apply URL (HTTP 200 + company/title present + not closed)
 - Checks last 30 days of WordPress posts via REST API to prevent duplicates (company + role or Job ID)
 - Publishes clean WordPress Gutenberg blocks (visual-editor editable, zero H1 in body, 2x social blocks)
@@ -38,7 +38,22 @@ WP_APP_PASSWORD = os.environ["WP_APP_PASSWORD"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 POST_STATUS = os.environ.get("POST_STATUS", "publish").strip().lower()
 MAX_POSTS = int(os.environ.get("MAX_POSTS", "5"))
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
+# Free-tier backups (AI Studio rate-limit page: Flash Lite = 15 RPM / 500 RPD). Used only if main model fails.
+FALLBACK_MODELS = [m.strip() for m in os.environ.get(
+    "GEMINI_FALLBACK_MODELS", "gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",") if m.strip()]
+MAX_GEMINI_CALLS = int(os.environ.get("MAX_GEMINI_CALLS", "12"))  # 3.8 Flash free = 20/day
+GEMINI_GAP_SECONDS = 13  # free tier = 5 requests/minute
+
+# Job portals: latest jobs are read from their RSS feeds (free, no Google Search quota needed)
+FEED_URLS = [u.strip() for u in os.environ.get("FEED_URLS", ",".join([
+    "https://jobsnet.in/feed/",
+    "https://commonjobs.in/feed/",
+    "https://offcampusjobs4u.com/feed/",
+    "https://www.freshersnow.com/feed/",
+    "https://www.freshersworld.com/feed/",
+])).split(",") if u.strip()]
+FEED_MAX_AGE_DAYS = 4
 
 HEADERS = {
     "User-Agent": (
@@ -78,33 +93,50 @@ def load_file(path):
         return f.read()
 
 
-def call_gemini_with_retry(client, system_instruction, user_prompt, use_search=True, max_retries=3):
-    """Call Gemini API with optional Google Search grounding and exponential backoff retry."""
-    tools = [types.Tool(google_search=types.GoogleSearch())] if use_search else None
-    config = types.GenerateContentConfig(
-        system_instruction=system_instruction,
-        tools=tools,
-        temperature=0.2,
-    )
+_gemini_state = {"calls": 0, "last": 0.0, "dead_models": set()}
+
+
+def call_gemini_with_retry(client, system_instruction, user_prompt, use_search=False, max_retries=3):
+    """
+    Gemini call with free-tier safety:
+    - no Google Search (search grounding quota is 0 on this account for Gemini 3+)
+    - 13s gap between calls (5 RPM limit), daily cap MAX_GEMINI_CALLS
+    - 404 (model gone) / daily 429 -> automatically tries the next fallback model
+    """
+    if _gemini_state["calls"] >= MAX_GEMINI_CALLS:
+        raise RuntimeError(f"Daily Gemini call cap reached ({MAX_GEMINI_CALLS})")
+    config = types.GenerateContentConfig(system_instruction=system_instruction, temperature=0.2)
 
     last_err = None
-    for attempt in range(1, max_retries + 1):
-        try:
-            resp = client.models.generate_content(
-                model=GEMINI_MODEL,
-                contents=user_prompt,
-                config=config,
-            )
-            if not resp or not resp.text:
-                raise RuntimeError("Empty response from Gemini API")
-            return resp.text
-        except Exception as e:
-            last_err = e
-            wait_sec = 5 * (2 ** (attempt - 1))  # 5s, 10s, 20s
-            print(f"[RETRY {attempt}/{max_retries}] Gemini API error: {e}. Waiting {wait_sec}s...")
-            if attempt < max_retries:
+    for model in [GEMINI_MODEL] + FALLBACK_MODELS:
+        if model in _gemini_state["dead_models"]:
+            continue
+        for attempt in range(1, max_retries + 1):
+            gap = GEMINI_GAP_SECONDS - (time.time() - _gemini_state["last"])
+            if gap > 0:
+                time.sleep(gap)
+            _gemini_state["last"] = time.time()
+            _gemini_state["calls"] += 1
+            try:
+                resp = client.models.generate_content(model=model, contents=user_prompt, config=config)
+                if not resp or not resp.text:
+                    raise RuntimeError("Empty response from Gemini API")
+                return resp.text
+            except Exception as e:
+                last_err = e
+                msg = str(e)
+                if "404" in msg or "NOT_FOUND" in msg:
+                    print(f"[MODEL] {model} not available -> trying next model")
+                    _gemini_state["dead_models"].add(model)
+                    break
+                if ("429" in msg or "RESOURCE_EXHAUSTED" in msg) and ("PerDay" in msg or "per day" in msg.lower() or attempt == max_retries):
+                    print(f"[MODEL] {model} quota exhausted -> trying next model")
+                    _gemini_state["dead_models"].add(model)
+                    break
+                wait_sec = 30 * attempt if "429" in msg else 5 * attempt
+                print(f"[RETRY {attempt}/{max_retries}] {model}: {msg[:200]} | waiting {wait_sec}s")
                 time.sleep(wait_sec)
-    raise RuntimeError(f"Gemini API failed after {max_retries} attempts: {last_err}")
+    raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
 
 
 def extract_json(raw_text):
@@ -333,42 +365,115 @@ def deadline_passed(valid_through):
         return False
 
 
-def discover_jobs_via_grounded_search(client, instructions, existing_posts):
-    """Use Gemini + Google Search grounding to find up to 10 latest big-company IT fresher jobs."""
-    recent_titles = "\n".join(f"- {p['title']}" for p in existing_posts[:25]) or "(none)"
-
-    prompt = f"""Use Google Search right now to find 10 of the LATEST active IT fresher / early-career (0-2 years) job openings in India posted recently on these 5 portals:
-1. https://jobsnet.in/
-2. https://commonjobs.in/
-3. https://offcampusjobs4u.com/
-4. https://www.freshersworld.com/
-5. https://www.freshersnow.com/
-
-RULES:
-- Today is {TODAY_DISPLAY} (IST). Prioritize the NEWEST posts and BIG / well-known companies.
-- For each job, find BOTH:
-  * source_url: the exact job post URL on one of the 5 portals above
-  * official_apply_url: the EXACT direct official company careers / Superset / Workday / SmartRecruiters / Keka / Amazon Jobs / Zoho Careers apply URL (NOT the portal URL!).
-- Skip any job that is already listed in these recent MegaNaukri posts:
-{recent_titles}
-
-Return ONLY a valid JSON array of up to 10 objects:
-[
-  {{
-    "company": "Company Name",
-    "role": "Exact Job Role",
-    "job_id": "Job ID or Not listed",
-    "city": "City / Cities",
-    "source_url": "https://...",
-    "official_apply_url": "https://..."
-  }}
+IT_WORDS = [
+    "software", "developer", "engineer", "analyst", "sde", "java", "python", "data", "cloud", "devops",
+    "tester", "testing", "qa ", "full stack", "frontend", "front end", "backend", "web ", "it ",
+    "graduate trainee", "technical", "tech ", "programmer", "cyber", "network", "sap", "salesforce",
+    "machine learning", "ai ", "support engineer", "associate", "intern", "off campus", "freshers",
 ]
-"""
-    raw = call_gemini_with_retry(client, instructions, prompt, use_search=True, max_retries=3)
-    jobs = extract_json(raw)
-    if not isinstance(jobs, list):
-        raise ValueError("Discovery response was not a JSON list")
-    return jobs
+NON_IT_WORDS = [
+    "govt", "government", "sarkari", "railway", "ssc", "upsc", "bank po", "police", "army", "navy",
+    "nursing", "teacher", "admit card", "result", "answer key", "syllabus", "exam date", "recruitment notification",
+]
+ATS_HINTS = [
+    "myworkdayjobs", "workday", "smartrecruiters", "lever.co", "greenhouse", "superset", "keka", "zoho",
+    "icims", "taleo", "successfactors", "oraclecloud", "amazon.jobs", "careers", "career", "jobs.",
+    "/jobs", "/job/", "apply", "hirist", "darwinbox", "freshteam", "ashbyhq", "eightfold", "phenom",
+]
+BLOCK_DOMAINS = [
+    "whatsapp", "telegram", "t.me", "instagram", "facebook", "twitter", "x.com", "linkedin.com/company",
+    "youtube", "google.com", "goo.gl", "play.google", "pinterest", "wa.me", "bit.ly/join",
+]
+
+
+BIG_COMPANIES = [
+    "tcs", "infosys", "wipro", "hcl", "tech mahindra", "accenture", "cognizant", "capgemini", "ibm", "deloitte",
+    "amazon", "microsoft", "google", "oracle", "sap", "cisco", "intel", "adobe", "salesforce", "dell", "hp ",
+    "ey ", "kpmg", "pwc", "ltimindtree", "lti", "mphasis", "persistent", "zoho", "freshworks", "paypal", "jp morgan",
+    "jpmorgan", "goldman", "morgan stanley", "walmart", "flipkart", "swiggy", "zomato", "paytm", "qualcomm",
+    "nvidia", "samsung", "siemens", "bosch", "honeywell", "ntt data", "virtusa", "hexaware", "genpact",
+    "barclays", "hsbc", "citi", "wells fargo", "american express", "visa", "mastercard", "uber", "atlassian",
+]
+
+
+def is_big_company(title):
+    t = f" {title.lower()} "
+    return any(f" {b.strip()} " in t or t.find(f" {b.strip()}") >= 0 for b in BIG_COMPANIES)
+
+
+def parse_feed(feed_url):
+    """Return list of {title, link, published(datetime)} from an RSS feed."""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    r = requests.get(feed_url, headers=HEADERS, timeout=25)
+    r.raise_for_status()
+    root = ET.fromstring(r.content)
+    items = []
+    for it in root.iter("item"):
+        title = html.unescape((it.findtext("title") or "").strip())
+        link = (it.findtext("link") or "").strip()
+        try:
+            pub = parsedate_to_datetime(it.findtext("pubDate") or "")
+        except Exception:
+            pub = None
+        if title and link:
+            items.append({"title": title, "link": link, "published": pub})
+    return items
+
+
+def looks_like_it_job(title):
+    t = f" {title.lower()} "
+    if any(w in t for w in NON_IT_WORDS):
+        return False
+    return any(w in t for w in IT_WORDS)
+
+
+def find_apply_link(portal_url, raw_html):
+    """Pick the official company apply link from a portal post (no AI, plain code)."""
+    soup = BeautifulSoup(raw_html, "html.parser")
+    portal_host = urlparse(portal_url).netloc.replace("www.", "")
+    best, best_score = None, 0
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        if not href.startswith("http"):
+            continue
+        host = urlparse(href).netloc.lower().replace("www.", "")
+        if not host or portal_host in host or any(b in href.lower() for b in BLOCK_DOMAINS):
+            continue
+        text = a.get_text(" ", strip=True).lower()
+        score = 0
+        if "apply" in text or "click here" in text or "official" in text:
+            score += 3
+        if any(h in href.lower() for h in ATS_HINTS):
+            score += 2
+        if score > best_score:
+            best, best_score = href, score
+    return best if best_score >= 2 else None
+
+
+def discover_jobs_from_feeds(existing_posts):
+    """Collect latest IT fresher jobs from portal RSS feeds (newest first)."""
+    cutoff = NOW_IST - timedelta(days=FEED_MAX_AGE_DAYS)
+    seen_titles = set()
+    found = []
+    for feed in FEED_URLS:
+        try:
+            items = parse_feed(feed)
+            print(f"[FEED] {feed} -> {len(items)} items")
+        except Exception as e:
+            print(f"[FEED] {feed} skipped: {e}")
+            continue
+        for it in items:
+            if it["published"] and it["published"] < cutoff:
+                continue
+            key = re.sub(r"[^a-z0-9]", "", it["title"].lower())[:60]
+            if key in seen_titles or not looks_like_it_job(it["title"]):
+                continue
+            seen_titles.add(key)
+            found.append(it)
+    # Rule: latest first, and big / well-known companies get preference
+    found.sort(key=lambda x: (is_big_company(x["title"]), (x["published"] or NOW_IST).date()), reverse=True)
+    return found
 
 
 def generate_structured_post(client, instructions, cand, verified_page, existing_posts):
@@ -382,11 +487,10 @@ Today's date (IST): {TODAY_DISPLAY} (ISO: {TODAY_ISO}).
 Default validThrough if no last date is mentioned on the official page: {DEFAULT_VALID_THROUGH}.
 
 CANDIDATE INFO:
-- Company: {cand['company']}
-- Role: {cand['role']}
-- Job ID: {cand.get('job_id', 'Not listed')}
-- Source Portal URL: {cand['source_url']}
+- Job portal headline (hint only, may be clickbait; trust the page text): {cand['title']}
+- Source Portal URL: {cand['link']}
 - Official Apply URL: {verified_page['final_url']}
+Read company name, exact role, Job ID and city from the page text yourself.
 
 {source_label} (ONLY source of facts):
 {verified_page['page_text']}
@@ -623,59 +727,116 @@ def main():
     cat_map = fetch_wp_categories()
     print(f"[INFO] Loaded {len(existing_posts)} posts from last 30 days & {len(cat_map)} categories.")
 
-    candidates = discover_jobs_via_grounded_search(client, instructions, existing_posts)
-    print(f"[INFO] Discovered {len(candidates)} candidate jobs via Google Search grounding.")
+    candidates = discover_jobs_from_feeds(existing_posts)
+    print(f"[INFO] Found {len(candidates)} recent IT/fresher jobs in portal feeds.")
 
     verified_count = 0
     skipped = []
     published = []
+    existing_text = " ".join(p["content_lower"] for p in existing_posts)
 
     for cand in candidates:
         if len(published) >= MAX_POSTS:
             break
+        if _gemini_state["calls"] >= MAX_GEMINI_CALLS:
+            skipped.append(("(remaining jobs)", f"Gemini daily cap {MAX_GEMINI_CALLS} reached, stopping"))
+            break
+        label = cand["title"][:90]
+        source_url = cand["link"]
 
-        company = cand.get("company", "").strip()
-        role = cand.get("role", "").strip()
-        job_id = cand.get("job_id", "").strip()
-        official_url = cand.get("official_apply_url", "").strip()
-        source_url = cand.get("source_url", "").strip()
-
-        if not company or not role or not official_url or not source_url:
-            skipped.append((f"{company} - {role}", "Missing company, role, source_url, or official_apply_url"))
+        # 1. Portal page -> official apply link (plain code, no AI)
+        try:
+            _, p_status, p_text, p_raw = fetch_page(source_url)
+        except Exception as e:
+            skipped.append((label, f"Portal page failed: {e}"))
+            continue
+        if p_status != 200:
+            skipped.append((label, f"Portal page HTTP {p_status}"))
+            continue
+        official_url = find_apply_link(source_url, p_raw)
+        if not official_url:
+            skipped.append((label, "No official apply link found on portal page"))
             continue
 
-        # 1. Duplicate check (last 30 days)
+        # 2. Cheap duplicate check before spending a Gemini call: same apply link already posted?
+        apply_key = official_url.lower().split("?")[0].rstrip("/")
+        if len(apply_key) > 25 and apply_key in existing_text:
+            skipped.append((label, "Duplicate: same apply link already on MegaNaukri"))
+            continue
+
+        # 3. Official link must be live and open
+        try:
+            final_url, o_status, o_text, _ = fetch_page(official_url)
+        except Exception as e:
+            skipped.append((label, f"Apply link request failed: {e}"))
+            continue
+        if o_status != 200:
+            skipped.append((label, f"Apply link HTTP {o_status}"))
+            continue
+        path = urlparse(final_url).path.strip("/").lower()
+        if not path or path in {"careers", "jobs", "career", "en/careers", "join-us"}:
+            skipped.append((label, "Apply link is a generic careers homepage"))
+            continue
+        closed = find_closed_phrase(o_text.lower()) or find_closed_phrase(p_text.lower())
+        if closed:
+            skipped.append((label, f"Vacancy closed/expired ('{closed}')"))
+            continue
+        official_readable = len(o_text) >= MIN_REAL_TEXT
+        verified_page = {
+            "final_url": final_url,
+            "page_text": (o_text if official_readable else p_text)[:15000],
+            "content_source": "official" if official_readable else "portal",
+        }
+
+        # 4. Gemini writes the post ONLY from that page text
+        try:
+            post_data = generate_structured_post(client, instructions, cand, verified_page, existing_posts)
+        except Exception as e:
+            skipped.append((label, f"Gemini error: {e}"))
+            if "All Gemini models failed" in str(e):
+                break
+            continue
+        if post_data.get("skip"):
+            skipped.append((label, f"Skipped by content check: {post_data.get('skip_reason')}"))
+            continue
+        company = (post_data.get("company") or "").strip()
+        role = (post_data.get("role") or "").strip()
+        job_id = (post_data.get("job_id") or "").strip()
+
+        # 5. Code check: company + role really present on the page text (anti-hallucination)
+        c_ok, r_ok = text_matches_job(verified_page["page_text"].lower(), company, role)
+        if official_readable and not (c_ok and r_ok):
+            c_ok, r_ok = text_matches_job(p_text.lower(), company, role)
+        if not (c_ok and r_ok):
+            skipped.append((label, f"Page text does not match Gemini's company/role ({company} / {role})"))
+            continue
+        # Rule: Job ID must match the page (if Gemini gave one, it must really be on the page)
+        if job_id and "not" not in job_id.lower():
+            all_text = (verified_page["page_text"] + " " + p_text + " " + final_url).lower()
+            if job_id.lower() not in all_text:
+                skipped.append((label, f"Job ID '{job_id}' not found on official/portal page"))
+                continue
+
+        # 6. Duplicate check by company + role / Job ID (last 30 days)
         dup, dup_reason = is_duplicate_post(company, role, job_id, existing_posts)
         if dup:
-            skipped.append((f"{company} - {role}", f"Duplicate: {dup_reason}"))
-            continue
-
-        # 2. Code-level URL verification (HTTP 200 + not closed + company/role present)
-        verified_page, err = verify_apply_url_code_level(official_url, company, role, source_url)
-        if err:
-            skipped.append((f"{company} - {role}", f"Verification failed ({official_url}): {err}"))
+            skipped.append((label, f"Duplicate: {dup_reason}"))
             continue
 
         verified_count += 1
-        print(f"[VERIFIED #{verified_count}] {company} — {role} | {verified_page['final_url']} | facts from: {verified_page['content_source']}")
+        print(f"[VERIFIED #{verified_count}] {company} — {role} | {final_url} | facts from: {verified_page['content_source']}")
 
-        # 3. Generate structured post strictly from official page text
         try:
-            post_data = generate_structured_post(client, instructions, cand, verified_page, existing_posts)
-            if post_data.get("skip"):
-                skipped.append((f"{company} - {role}", f"Skipped by content check: {post_data.get('skip_reason')}"))
-                continue
-
             missing = [k for k in ("company", "role", "location", "post_title", "seo_title",
                                    "meta_description", "focus_keyword", "slug", "intro",
                                    "role_summary", "who_suits", "salary_selection") if not post_data.get(k)]
             if missing:
-                skipped.append((f"{company} - {role}", f"Gemini output missing fields: {missing}"))
+                skipped.append((label, f"Gemini output missing fields: {missing}"))
                 continue
 
             schema_obj = normalize_schema(post_data.get("job_posting_schema"), post_data)
             if deadline_passed(schema_obj.get("validThrough")):
-                skipped.append((f"{company} - {role}", f"Last date already passed ({schema_obj.get('validThrough')})"))
+                skipped.append((label, f"Last date already passed ({schema_obj.get('validThrough')})"))
                 continue
 
             gutenberg_html = render_gutenberg_post(template_str, post_data, verified_page["final_url"])
@@ -703,6 +864,7 @@ def main():
                 "url": live_url,
                 "content_lower": gutenberg_html.lower(),
             })
+            existing_text += " " + gutenberg_html.lower()
         except Exception as e:
             skipped.append((f"{company} - {role}", f"Generation/Publish error: {e}"))
 
