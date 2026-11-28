@@ -1,0 +1,59 @@
+name: MegaNaukri Daily 5 IT Job Auto-Publisher
+
+on:
+  schedule:
+    - cron: '30 8 * * *'
+  workflow_dispatch:
+    inputs:
+      post_status:
+        description: 'WordPress post status (publish or draft)'
+        required: true
+        default: 'draft'
+        type: choice
+        options:
+          - draft
+          - publish
+      max_posts:
+        description: 'Maximum number of verified posts to publish (1-5)'
+        required: true
+        default: '5'
+        type: string
+
+concurrency:
+  group: meganaukri-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish-daily-jobs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Research, Verify & Publish Jobs to WordPress
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          POST_STATUS: ${{ github.event.inputs.post_status || 'publish' }}
+          MAX_POSTS: ${{ github.event.inputs.max_posts || '5' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: python publish_daily_jobs.py
+
+      - name: Auto-Post Combined Update to Telegram Channel (Optional)
+        if: success()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          POST_STATUS: ${{ github.event.inputs.post_status || 'publish' }}
+        run: python post_to_telegram.py
