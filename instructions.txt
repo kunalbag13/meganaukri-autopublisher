@@ -13,7 +13,7 @@ MEGANAUKRI DAILY IT JOB POST INSTRUCTIONS (EDITABLE RULES)
 - Every job MUST include both:
   * source_url (the portal page where the opening was listed)
   * official_apply_url (the direct official company career portal / Superset / Workday / SmartRecruiters / Keka / Zoho Recruit link)
-- Never invent a job, Job ID, or apply URL from memory. Always use live Google Search grounding.
+- Never invent a job, Job ID, or apply URL from memory. Use ONLY the page text given in the prompt.
 
 2. CONTENT & ACCURACY RULES
 - Every fact (duties, skills, eligibility, salary, dates, batch, selection rounds) must come strictly from the official company listing.
