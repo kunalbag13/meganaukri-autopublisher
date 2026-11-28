@@ -18,12 +18,20 @@ MEGANAUKRI DAILY IT JOB POST INSTRUCTIONS (EDITABLE RULES)
 2. CONTENT & ACCURACY RULES
 - Every fact (duties, skills, eligibility, salary, dates, batch, selection rounds) must come strictly from the official company listing.
 - If a detail is not mentioned on the official listing, do not guess.
+- Job ID = only an ID the page labels as Job ID / Req ID / Requisition. A long code from the URL (like 0e4dbdd7-9bef-...) is a tracking code, not a Job ID: use "Not listed".
 - Do NOT clutter the overview or eligibility sections with repeated "Not mentioned" rows. Omit optional rows (Academics, Batch, Work mode) if absent from the official listing, and keep "Not disclosed" / "Not mentioned (apply early)" only for essential fields candidates actively check (Salary and Last date).
+- No guessing words: never write "typically", "usually", "generally", "may include" about selection rounds, salary or process. If the page does not list selection rounds, write: "Selection rounds are not listed in the official posting."
+- Never write "(Not specified)" or "Not mentioned" inside a sentence or list item. If a detail is missing, leave that line out.
+- If the page names an eligible batch / graduation year (e.g. 2027 batch), put it in the intro, the title and the eligibility section.
+- Job type must match the page: an internship is "Internship", not "Full Time".
+- Required skills list = skills only. Degree / enrolment conditions go in Eligibility, not in Required skills.
 - Use today's date (IST) for "Last updated".
 - Never include an <h1> tag inside the post body (WordPress handles H1 via the Post Title field).
 
 3. TITLE, SLUG, CATEGORY & RANK MATH SEO RULES
 - Post Title (H1): "[Company] [Role] [Year] | [City] | [Freshers/Experience]"
+  * Last part must be true: "Freshers", "[YYYY] Batch Freshers" (if batch given), "Internship" (for current students), or "X-Y Years Exp".
+  * Role: rewrite messy ATS titles into the plain name the company means (e.g. "Intern Bachelors Software Eng" -> "Software Engineering Intern"). Keep the official title once in the overview table.
   * Use "Off Campus Drive" ONLY if the company itself calls it a drive.
   * Plain text only, no HTML tags.
 - Rank Math SEO Title: max 60 characters.
@@ -47,7 +55,8 @@ MEGANAUKRI DAILY IT JOB POST INSTRUCTIONS (EDITABLE RULES)
 - Simple English for Indian freshers: short, direct sentences.
 - Avoid filler words like "explicitly", "centers on", "leverage", "seamless".
 - Do not repeat the same fact in more than 3 places.
-- All Yes/No FAQs must start with "Yes." or "No.".
+- All Yes/No FAQs must start with "Yes." or "No.", and the answer must be literally true. Example: an internship only for currently enrolled students -> "Can freshers apply?" answer starts with "No." (graduates are not eligible), not "Yes.".
+- Salary and last date: say them in the overview table, the salary section and one FAQ only (not in the intro). Max 3 places.
 - Similar Jobs section must use ONLY real existing meganaukri.in URLs provided in the runtime prompt. Never invent URLs.
 - Social Channels block must appear TWICE in every post (once right after the intro/highlights, and once near the end of the post) with these exact URLs:
   * WhatsApp: https://whatsapp.com/channel/0029Vb7Aot5GJP8AAbFgKH3F
