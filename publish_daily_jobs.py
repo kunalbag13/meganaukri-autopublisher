@@ -118,7 +118,9 @@ def call_gemini_with_retry(client, system_instruction, user_prompt, use_search=F
             _gemini_state["last"] = time.time()
             _gemini_state["calls"] += 1
             try:
+                t0 = time.time()
                 resp = client.models.generate_content(model=model, contents=user_prompt, config=config)
+                print(f"[GEMINI] {model} answered in {int(time.time() - t0)}s (call #{_gemini_state['calls']})")
                 if not resp or not resp.text:
                     raise RuntimeError("Empty response from Gemini API")
                 return resp.text
@@ -407,13 +409,23 @@ def parse_feed(feed_url):
     from email.utils import parsedate_to_datetime
     r = requests.get(feed_url, headers=HEADERS, timeout=25)
     r.raise_for_status()
-    root = ET.fromstring(r.content)
     items = []
-    for it in root.iter("item"):
-        title = html.unescape((it.findtext("title") or "").strip())
-        link = (it.findtext("link") or "").strip()
+    try:
+        root = ET.fromstring(r.content)
+        raw_items = [(it.findtext("title"), it.findtext("link"), it.findtext("pubDate")) for it in root.iter("item")]
+    except ET.ParseError:
+        # Broken XML (plugin junk inside feed) -> read <item> blocks with regex instead
+        txt = r.content.decode("utf-8", "ignore")
+        def grab(tag, block):
+            m = re.search(rf"<{tag}[^>]*>(.*?)</{tag}>", block, re.S)
+            return re.sub(r"<!\[CDATA\[|\]\]>", "", m.group(1)).strip() if m else ""
+        raw_items = [(grab("title", b), grab("link", b), grab("pubDate", b))
+                     for b in re.findall(r"<item\b.*?</item>", txt, re.S)]
+    for title, link, pub_raw in raw_items:
+        title = html.unescape((title or "").strip())
+        link = (link or "").strip()
         try:
-            pub = parsedate_to_datetime(it.findtext("pubDate") or "")
+            pub = parsedate_to_datetime(pub_raw or "")
         except Exception:
             pub = None
         if title and link:
@@ -721,7 +733,11 @@ def main():
 
     instructions = load_file("instructions.txt")
     template_str = load_file("meganaukri-template.html")
-    client = genai.Client(api_key=GEMINI_API_KEY)
+    try:
+        client = genai.Client(api_key=GEMINI_API_KEY, http_options=types.HttpOptions(timeout=180000))
+    except Exception:
+        client = genai.Client(api_key=GEMINI_API_KEY)
+    run_start = time.time()
 
     existing_posts = fetch_recent_wp_posts_30d()
     cat_map = fetch_wp_categories()
@@ -743,6 +759,10 @@ def main():
             break
         label = cand["title"][:90]
         source_url = cand["link"]
+        if time.time() - run_start > 32 * 60:
+            skipped.append(("(remaining jobs)", "Stopped at 32 min to stay inside the GitHub time limit"))
+            break
+        print(f"[JOB] {label} | t={int(time.time() - run_start)}s")
 
         # 1. Portal page -> official apply link (plain code, no AI)
         try:
@@ -802,6 +822,10 @@ def main():
         company = (post_data.get("company") or "").strip()
         role = (post_data.get("role") or "").strip()
         job_id = (post_data.get("job_id") or "").strip()
+        if re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F-]{20,}", job_id) or len(job_id) > 24:
+            job_id = "Not listed"  # URL tracking code, not a real Job ID
+            post_data["job_id"] = job_id
+            post_data["overview_rows"] = [r for r in post_data.get("overview_rows", []) if str(r[0]).lower() != "job id"]
 
         # 5. Code check: company + role really present on the page text (anti-hallucination)
         c_ok, r_ok = text_matches_job(verified_page["page_text"].lower(), company, role)
