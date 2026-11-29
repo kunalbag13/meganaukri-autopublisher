@@ -216,13 +216,18 @@ def fetch_recent_wp_posts_30d():
     return posts
 
 
+CAT_PARENT = {}  # category id -> parent id (Off-Campus Jobs -> Jobs)
+
+
 def fetch_wp_categories():
     """Map category names & slugs to WordPress category IDs."""
-    url = f"{WP_URL}/wp-json/wp/v2/categories?per_page=100&_fields=id,name,slug"
+    url = f"{WP_URL}/wp-json/wp/v2/categories?per_page=100&_fields=id,name,slug,parent"
     r = requests.get(url, auth=wp_auth(), timeout=25)
     r.raise_for_status()
     cat_map = {}
+    CAT_PARENT.clear()
     for c in r.json():
+        CAT_PARENT[c["id"]] = c.get("parent", 0)
         # FIX: normalise ("Off-Campus Jobs" == "offcampus-jobs" == "Offcampus Jobs")
         cat_map[norm_cat(html.unescape(c["name"]))] = c["id"]
         cat_map[norm_cat(c["slug"])] = c["id"]
@@ -654,7 +659,10 @@ def render_gutenberg_post(template_str, data, apply_url):
     """
     a = 'target="_blank" rel="noopener noreferrer"'
     company, role = esc(data["company"]), esc(data["role"])
-    city = esc(data.get("city_short") or data["location"])
+    city_raw = str(data.get("city_short") or data["location"])
+    if city_raw.strip().lower() in GENERIC_PLACES and data.get("location"):
+        city_raw = data["location"] if str(data["location"]).strip().lower() not in GENERIC_PLACES else city_raw
+    city = esc(city_raw)
     jid = esc(data.get("job_id")) if has_job_id(data) else ""
     apply_u = esc(apply_url)
     apply_btn = f'<a href="{apply_u}" {a} style="{BTN.format(bg=C_BLUE)}">Apply on {company} Careers</a>'
@@ -689,6 +697,7 @@ def render_gutenberg_post(template_str, data, apply_url):
 
     # overview card table
     rows = [(k, esc(v)) for k, v in ov if not (k.lower() == "job id" and not jid)]
+    rows = [(k, esc(data.get("company_full") or v) if k.lower() == "company" else v) for k, v in rows]
     rows.append(("Official listing", f'<a href="{apply_u}" {a}>{company} Careers</a>'))
     trs = []
     for i, (k, v) in enumerate(rows):
@@ -779,6 +788,29 @@ def render_gutenberg_post(template_str, data, apply_url):
     return output
 
 
+TRACKING_PARAMS = re.compile(r"^(utm_[a-z]+|cmpid|ss|ref|refid|src|source|trk|gclid|fbclid|lipi|campaign)$", re.I)
+LEGAL_SUFFIX = re.compile(r"\s*,?\s*\b(software\s+)?(private\s+limited|pvt\.?\s*ltd\.?|limited|ltd\.?|inc\.?|llc|llp)\s*$", re.I)
+GENERIC_PLACES = {"multiple locations", "across india", "pan india", "various locations", "india", "multiple cities"}
+
+
+def clean_apply_url(url):
+    """Remove LinkedIn / ad tracking junk (utm_*, cmpid, ss=paid ...) from official links."""
+    from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+    try:
+        p = urlsplit(url)
+        q = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True) if not TRACKING_PARAMS.match(k)]
+        return urlunsplit((p.scheme, p.netloc, p.path, urlencode(q), p.fragment))
+    except Exception:
+        return url
+
+
+def short_company(name):
+    """'Razorpay Software Private Limited' -> 'Razorpay' for headings/buttons (full name stays in table)."""
+    n = str(name or "").strip()
+    short = LEGAL_SUFFIX.sub("", n).strip(" ,")
+    return short or n
+
+
 GUESS_WORDS = re.compile(r"\b(typically|usually|generally|normally|likely|may include|often)\b", re.I)
 JUNK_SALARY = re.compile(r"(high in (the )?industry|best in (the )?industry|attractive|as per (company|industry) (norms|standards)|competitive|negotiable|good package)", re.I)
 BAD_BUTTONS = {"click here", "here", "link", "apply link", "click", "apply here link", ""}
@@ -820,6 +852,20 @@ def clean_post_data(d):
     # remote / work-from-home rule: only "Work From Home Jobs"
     if is_remote(d):
         d["categories"] = ["Work From Home Jobs"]
+    # eligibility lines that only say "Not specified" -> drop (rule: no "Not mentioned" clutter)
+    d["eligibility_items"] = [
+        [k, re.sub(r"\s*\((not specified|not mentioned)[^)]*\)", "", str(v), flags=re.I).strip()]
+        for k, v in d.get("eligibility_items", [])
+        if not re.match(r"^\s*(not specified|not mentioned|n/?a)\b", str(v), re.I)
+    ]
+    # salary / package belongs in table + salary section + FAQ, not in the intro
+    intro_s = [s for s in re.split(r"(?<=[.!?])\s+", str(d.get("intro", ""))) if s]
+    if len(intro_s) > 1:
+        d["intro"] = " ".join(s for s in intro_s if not re.search(r"(LPA|₹|INR|salary|stipend|package|CTC)", s, re.I)) or d["intro"]
+    # short brand name for headings and buttons; full legal name stays in the overview table
+    full = str(d.get("company", ""))
+    d["company_full"] = full
+    d["company"] = short_company(full)
     return d
 
 
@@ -853,6 +899,12 @@ def publish_wp_post(post_data, gutenberg_content, schema_obj, cat_map):
             cat_ids.append(cid)
     if not cat_ids and norm_cat("offcampus jobs") in cat_map:
         cat_ids.append(cat_map[norm_cat("offcampus jobs")])
+    # Rule: always tick the parent too (e.g. "Jobs" with "Off-Campus Jobs")
+    for cid in list(cat_ids):
+        parent = CAT_PARENT.get(cid, 0)
+        while parent and parent not in cat_ids:
+            cat_ids.append(parent)
+            parent = CAT_PARENT.get(parent, 0)
     if not cat_ids:
         print(f"[WARN] No matching WordPress category for {post_data.get('categories')} -> post will be Uncategorized")
 
@@ -960,7 +1012,7 @@ def main():
             continue
         official_readable = len(o_text) >= MIN_REAL_TEXT
         verified_page = {
-            "final_url": final_url,
+            "final_url": clean_apply_url(final_url),
             "page_text": (o_text if official_readable else p_text)[:15000],
             "content_source": "official" if official_readable else "portal",
         }
