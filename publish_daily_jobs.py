@@ -41,8 +41,11 @@ MAX_POSTS = int(os.environ.get("MAX_POSTS", "5"))
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
 # Free-tier backups (AI Studio rate-limit page: Flash Lite = 15 RPM / 500 RPD). Used only if main model fails.
 FALLBACK_MODELS = [m.strip() for m in os.environ.get(
-    "GEMINI_FALLBACK_MODELS", "gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",") if m.strip()]
-MAX_GEMINI_CALLS = int(os.environ.get("MAX_GEMINI_CALLS", "12"))  # 3.8 Flash free = 20/day
+    "GEMINI_FALLBACK_MODELS", "gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",") if m.strip()]
+# Free daily limits (AI Studio rate-limit page): 3.8 Flash 20, 3.6 Flash 20, 3.5/3.1 Flash Lite 500.
+MODEL_DAILY_CAP = {"gemini-3.8-flash": 18, "gemini-3.6-flash": 18, "gemini-3.5-flash-lite": 200, "gemini-3.1-flash-lite": 200}
+MAX_GEMINI_CALLS = int(os.environ.get("MAX_GEMINI_CALLS", "15"))  # successful post-writing calls per run
+MAX_GEMINI_ATTEMPTS = 40  # all tries incl. failures (overload 503s etc.)
 GEMINI_GAP_SECONDS = 13  # free tier = 5 requests/minute
 
 # Job portals: latest jobs are read from their RSS feeds (free, no Google Search quota needed)
@@ -93,15 +96,17 @@ def load_file(path):
         return f.read()
 
 
-_gemini_state = {"calls": 0, "last": 0.0, "dead_models": set()}
+_gemini_state = {"calls": 0, "attempts": 0, "last": 0.0, "dead_models": set(), "per_model": {}}
 
 
-def call_gemini_with_retry(client, system_instruction, user_prompt, use_search=False, max_retries=3):
+def call_gemini_with_retry(client, system_instruction, user_prompt, use_search=False, max_retries=2):
     """
-    Gemini call with free-tier safety:
-    - no Google Search (search grounding quota is 0 on this account for Gemini 3+)
-    - 13s gap between calls (5 RPM limit), daily cap MAX_GEMINI_CALLS
-    - 404 (model gone) / daily 429 -> automatically tries the next fallback model
+    Free-tier safe Gemini call.
+    - Only SUCCESSFUL answers count toward the per-run cap (old code counted every failed
+      503 retry, so a busy model ate the cap and the run stopped at 3 posts).
+    - Model overloaded (503/504): one quick retry, then jump to the next model for this job.
+      The main model is tried again on the next job (overload is usually temporary).
+    - 404 (model removed) or daily 429 -> model switched off for the rest of the run.
     """
     if _gemini_state["calls"] >= MAX_GEMINI_CALLS:
         raise RuntimeError(f"Daily Gemini call cap reached ({MAX_GEMINI_CALLS})")
@@ -111,32 +116,42 @@ def call_gemini_with_retry(client, system_instruction, user_prompt, use_search=F
     for model in [GEMINI_MODEL] + FALLBACK_MODELS:
         if model in _gemini_state["dead_models"]:
             continue
+        if _gemini_state["per_model"].get(model, 0) >= MODEL_DAILY_CAP.get(model, 15):
+            continue
         for attempt in range(1, max_retries + 1):
+            if _gemini_state["attempts"] >= MAX_GEMINI_ATTEMPTS:
+                raise RuntimeError("All Gemini models failed: too many failed attempts this run")
             gap = GEMINI_GAP_SECONDS - (time.time() - _gemini_state["last"])
             if gap > 0:
                 time.sleep(gap)
             _gemini_state["last"] = time.time()
-            _gemini_state["calls"] += 1
+            _gemini_state["attempts"] += 1
             try:
                 t0 = time.time()
                 resp = client.models.generate_content(model=model, contents=user_prompt, config=config)
-                print(f"[GEMINI] {model} answered in {int(time.time() - t0)}s (call #{_gemini_state['calls']})")
                 if not resp or not resp.text:
                     raise RuntimeError("Empty response from Gemini API")
+                _gemini_state["calls"] += 1
+                _gemini_state["per_model"][model] = _gemini_state["per_model"].get(model, 0) + 1
+                print(f"[GEMINI] {model} answered in {int(time.time() - t0)}s (post #{_gemini_state['calls']})")
                 return resp.text
             except Exception as e:
                 last_err = e
                 msg = str(e)
                 if "404" in msg or "NOT_FOUND" in msg:
-                    print(f"[MODEL] {model} not available -> trying next model")
+                    print(f"[MODEL] {model} not available -> next model")
                     _gemini_state["dead_models"].add(model)
                     break
                 if ("429" in msg or "RESOURCE_EXHAUSTED" in msg) and ("PerDay" in msg or "per day" in msg.lower() or attempt == max_retries):
-                    print(f"[MODEL] {model} quota exhausted -> trying next model")
+                    print(f"[MODEL] {model} quota exhausted -> next model")
                     _gemini_state["dead_models"].add(model)
                     break
-                wait_sec = 30 * attempt if "429" in msg else 5 * attempt
-                print(f"[RETRY {attempt}/{max_retries}] {model}: {msg[:200]} | waiting {wait_sec}s")
+                busy = any(x in msg for x in ("503", "UNAVAILABLE", "504", "DEADLINE", "timed out", "Timeout"))
+                if busy and attempt == max_retries:
+                    print(f"[MODEL] {model} busy -> next model for this job")
+                    break
+                wait_sec = 30 if "429" in msg else 8
+                print(f"[RETRY {attempt}/{max_retries}] {model}: {msg[:160]} | waiting {wait_sec}s")
                 time.sleep(wait_sec)
     raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
 
@@ -876,7 +891,7 @@ def main():
     instructions = load_file("instructions.txt")
     template_str = load_file("meganaukri-template.html")
     try:
-        client = genai.Client(api_key=GEMINI_API_KEY, http_options=types.HttpOptions(timeout=180000))
+        client = genai.Client(api_key=GEMINI_API_KEY, http_options=types.HttpOptions(timeout=100000))
     except Exception:
         client = genai.Client(api_key=GEMINI_API_KEY)
     run_start = time.time()
