@@ -47,7 +47,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           POST_STATUS: ${{ github.event.inputs.post_status || 'publish' }}
           MAX_POSTS: ${{ github.event.inputs.max_posts || '5' }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          WP_AUTHOR_ID: ${{ vars.WP_AUTHOR_ID }}
         run: python publish_daily_jobs.py
 
       - name: Auto-Post Combined Update to Telegram Channel (Optional)
