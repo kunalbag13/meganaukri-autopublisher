@@ -548,6 +548,8 @@ Return ONLY valid JSON with these exact keys:
   "slug": "company-role-city",
   "categories": ["Off-Campus Jobs"],
   "featured_image_text": "Company | Role | City",
+  "telegram_eligibility": "max 80 chars, who can apply, e.g. 'B.E/B.Tech CS/IT, 2025-2026 Batch' or '0-2 Years, Any Graduate (Night Shift)'",
+  "telegram_job_type": "max 40 chars, e.g. 'Full-time', 'Full-time (Hybrid)', '6-Month Internship', 'Full-time (Remote)'",
   "apply_button_text": "Exact apply button text on the official page if visible (e.g. Apply Now, I'm interested), else Apply",
   "intro": "2-3 short simple sentences (40-60 words) strictly from official listing.",
   "overview_rows": [
@@ -1100,6 +1102,11 @@ def main():
                 "official_apply_url": verified_page["final_url"],
                 "source_url": source_url,
                 "featured_image_text": post_data.get("featured_image_text", f"{post_data['company']} | {post_data['role']} | {post_data.get('city_short', '')}"),
+                "location": post_data.get("location", ""),
+                "eligibility": post_data.get("telegram_eligibility", ""),
+                "job_type": post_data.get("telegram_job_type") or next(
+                    (str(v) for k, v in post_data.get("overview_rows", []) if str(k).lower() == "job type"), ""),
+                "categories": post_data.get("categories", []),
             })
 
             # Add to in-memory list to avoid duplicates within same run
