@@ -173,7 +173,7 @@ def fetch_recent_wp_posts_30d():
                 "per_page": 100,
                 "page": page,
                 "status": "publish,draft,future,pending",
-                "_fields": "id,slug,link,title,content",
+                "_fields": "id,slug,link,title,content,status",
             },
             auth=wp_auth(),
             timeout=25,
@@ -192,7 +192,8 @@ def fetch_recent_wp_posts_30d():
                 "slug": p["slug"].lower(),
                 "title": title_clean,
                 "url": p["link"],
-                "content_lower": content_clean.lower(),
+                "content_lower": content_clean.lower() + " " + p["content"]["rendered"].lower(),
+                "status": p.get("status", "publish"),
             })
         if len(batch) < 100:
             break
@@ -490,7 +491,8 @@ def discover_jobs_from_feeds(existing_posts):
 
 def generate_structured_post(client, instructions, cand, verified_page, existing_posts):
     """Generate structured job post JSON strictly from the verified official page text."""
-    similar_choices = "\n".join(f"- {p['title']} => {p['url']}" for p in existing_posts[:20])
+    live = [p for p in existing_posts if p.get("status") == "publish" and "?p=" not in p["url"]]
+    similar_choices = "\n".join(f"- {p['title']} => {p['url']}" for p in live[:20])
 
     source_label = "OFFICIAL COMPANY PAGE TEXT" if verified_page.get("content_source") == "official" else "JOB PORTAL PAGE TEXT (official page was JavaScript-only)"
     prompt = f"""Create a complete, verified MegaNaukri job post STRICTLY from the {source_label} below.
@@ -519,20 +521,22 @@ Return ONLY valid JSON with these exact keys:
   "location": "City, State",
   "city_short": "City",
   "job_id": "Exact Job ID or Not listed",
-  "post_title": "[Company] [Role] 2026 | [City] | [Freshers/Experience]",
+  "post_title": "[Company] [Role] 2026 | [City] | [Freshers / YYYY Batch Freshers / Internship / X-Y Years Exp] (never repeat a word like Freshers; batch goes ONLY in the last part)",
   "seo_title": "Max 60 chars Rank Math SEO title",
   "meta_description": "140-155 chars with company, role, city, eligibility",
   "focus_keyword": "[Company] [Role]",
   "slug": "company-role-city",
   "categories": ["Off-Campus Jobs"],
   "featured_image_text": "Company | Role | City",
-  "apply_button_text": "Apply Now",
+  "apply_button_text": "Exact apply button text on the official page if visible (e.g. Apply Now, I'm interested), else Apply",
   "intro": "2-3 short simple sentences (40-60 words) strictly from official listing.",
   "overview_rows": [
     ["Company", "..."],
     ["Job role", "..."],
     ["Location", "..."],
-    ["Job ID", "..."],
+    ["Job ID", "... (omit this row if not listed)"],
+    ["Shifts", "... (only if the page mentions shifts)"],
+    ["Eligible batch", "... (only if the page names a batch)"],
     ["Job type", "..."],
     ["Key skills", "..."],
     ["Salary", "Official salary or Not disclosed"],
@@ -553,7 +557,8 @@ Return ONLY valid JSON with these exact keys:
   "prep_topics": [
     {{"title": "Topic 1", "points": ["point 1", "point 2", "point 3"]}},
     {{"title": "Topic 2", "points": ["point 1", "point 2", "point 3"]}},
-    {{"title": "Topic 3", "points": ["point 1", "point 2", "point 3"]}}
+    {{"title": "Topic 3", "points": ["point 1", "point 2", "point 3"]}},
+    {{"title": "HR & Readiness (or another topic)", "points": ["point 1", "point 2", "point 3"]}}
   ],
   "faqs": [
     {{"q": "What does a ... do at ...?", "a": "..."}},
@@ -598,81 +603,162 @@ def esc(val):
     return html.escape(str(val or ""), quote=True)
 
 
+C_DARK, C_MUTED, C_BLUE, C_LINE, C_SOFT = "#0b2447", "#566782", "#1d4ed8", "#d5e2f6", "#f2f7ff"
+BTN = "display:inline-block;margin:0 10px 10px 0;padding:13px 24px;background:{bg};color:#ffffff;border-radius:10px;font-weight:700;text-decoration:none;text-align:center;"
+H2 = f"margin:34px 0 14px;padding-left:12px;border-left:4px solid {C_BLUE};color:{C_DARK};font-size:1.45rem;line-height:1.3;scroll-margin-top:84px;"
+H3 = f"margin:20px 0 8px;color:{C_DARK};font-size:1.15rem;line-height:1.3;"
+PILL = f"display:inline-block;margin:0 8px 8px 0;padding:3px 12px;background:#ffffff;border:1px solid {C_LINE};border-radius:999px;color:{C_DARK};font-size:.9rem;"
+JUMP = f"display:inline-block;margin:0 6px 8px 0;padding:6px 13px;background:{C_SOFT};border:1px solid {C_LINE};border-radius:999px;color:{C_DARK};font-size:.92rem;font-weight:600;text-decoration:none;"
+SOCIAL_WA = "https://www.whatsapp.com/channel/0029Vb7Aot5GJP8AAbFgKH3F"
+
+
+def has_job_id(data):
+    j = str(data.get("job_id") or "").strip().lower()
+    return bool(j) and "not" not in j
+
+
+def social_box(heading, sub):
+    a = 'target="_blank" rel="noopener noreferrer"'
+    return (
+        f'<div style="margin:24px 0;padding:22px;background:#ffffff;border:2px solid {C_LINE};border-radius:16px;">\n'
+        f'<p style="margin:0 0 6px;color:{C_DARK};font-size:1.3rem;font-weight:700;line-height:1.3;">{heading}</p>\n'
+        f'<p style="margin:0 0 16px;color:{C_MUTED};">{sub}</p>\n'
+        f'<div><a href="{SOCIAL_WA}" {a} style="{BTN.format(bg="#0f7a3d")}">Join WhatsApp Channel</a>'
+        f'<a href="https://telegram.me/meganaukri" {a} style="{BTN.format(bg="#1778a8")}">Join Telegram Channel</a>'
+        f'<a href="https://www.instagram.com/offcampusjob/" {a} style="{BTN.format(bg="#c13584")}">Follow on Instagram</a></div>\n'
+        f'</div>'
+    )
+
+
 def render_gutenberg_post(template_str, data, apply_url):
-    """Fill the clean Gutenberg block template (zero H1 in body, visual-editor friendly)."""
-    # Overview table rows
-    ov_rows = []
-    for k, v in data.get("overview_rows", []):
-        ov_rows.append(f"<tr><td><strong>{esc(k)}</strong></td><td>{esc(v)}</td></tr>")
-    ov_rows.append(
-        f'<tr><td><strong>Official listing</strong></td><td><a href="{esc(apply_url)}" target="_blank" rel="noopener noreferrer">{esc(data["company"])} Careers</a></td></tr>'
+    """
+    Builds the post in the SAME inline-styled HTML as the hand-made MegaNaukri posts
+    (hero card + pills, jump-to links, accent H2s, card table, tap-to-open prep topics,
+    orange safety box, two social boxes). Theme CSS can't override inline styles, so the
+    look matches old posts. WordPress shows it as a Classic block = editable in visual editor.
+    """
+    a = 'target="_blank" rel="noopener noreferrer"'
+    company, role = esc(data["company"]), esc(data["role"])
+    city = esc(data.get("city_short") or data["location"])
+    jid = esc(data.get("job_id")) if has_job_id(data) else ""
+    apply_u = esc(apply_url)
+    apply_btn = f'<a href="{apply_u}" {a} style="{BTN.format(bg=C_BLUE)}">Apply on {company} Careers</a>'
+    ul = lambda items: "<ul>\n" + "\n".join(f"<li>{esc(x)}</li>" for x in items) + "\n</ul>"
+
+    # pills: company, city, role, job type (+ shift) from overview rows
+    ov = [(str(k), str(v)) for k, v in data.get("overview_rows", []) if str(v).strip()]
+    job_type = next((v for k, v in ov if k.lower() == "job type"), "")
+    shift = next((v for k, v in ov if k.lower() in ("shift", "shifts")), "")
+    tag4 = " · ".join(x for x in [job_type, shift] if x)
+    pills = "".join(f'<span style="{PILL}">{esc(p)}</span>' for p in [data["company"], data.get("city_short") or data["location"], data["role"], tag4] if p)
+
+    head_line = f"{company} | {esc(data['location'])}" + (f" | Job ID {jid}" if jid else "")
+    parts = []
+    parts.append(
+        f'<div style="margin:0 0 20px;padding:24px;background:{C_SOFT};border:1px solid {C_LINE};border-radius:16px;">\n'
+        f'<div style="margin:0 0 12px;"><span style="display:inline-block;padding:4px 12px;background:#ffffff;border:1px solid {C_LINE};border-radius:999px;color:{C_BLUE};font-size:.9rem;font-weight:600;">MegaNaukri Job Update</span></div>\n'
+        f'<div style="margin:0 0 12px;color:{C_DARK};font-size:1.12rem;font-weight:700;">{head_line}</div>\n'
+        f'<p style="margin:0 0 14px;">{esc(data["intro"])}</p>\n'
+        f'<div style="margin:0 0 8px;">{pills}</div>\n'
+        f'<div style="margin:8px 0 0;color:{C_MUTED};font-size:.92rem;">Last updated: {esc(TODAY_DISPLAY)}</div>\n</div>'
+    )
+    parts.append(social_box("Get job alerts on WhatsApp, Telegram and Instagram",
+                            "We post fresher jobs, off-campus drives and internship updates every day. Follow the channel you use most."))
+    jumps = [("overview", "Overview"), ("eligibility", "Eligibility"), ("apply", "How to apply"), ("prepare", "Interview prep"),
+             ("faqs", "FAQs"), ("resume-check", "Resume check"), ("more-jobs", "Similar jobs")]
+    parts.append(
+        f'<div style="margin:0 0 20px;padding:16px 18px;border:1px solid {C_LINE};border-radius:14px;">\n'
+        f'<div style="margin:0 0 10px;color:{C_DARK};font-weight:700;">Jump to</div>\n<div>'
+        + "".join(f'<a href="#{i}" style="{JUMP}">{t}</a>' for i, t in jumps) + "</div>\n</div>"
     )
 
-    resp_li = "\n".join(f"<!-- wp:list-item --><li>{esc(x)}</li><!-- /wp:list-item -->" for x in data.get("responsibilities", []))
-    skill_li = "\n".join(f"<!-- wp:list-item --><li>{esc(x)}</li><!-- /wp:list-item -->" for x in data.get("required_skills", []))
-    elig_li = "\n".join(
-        f"<!-- wp:list-item --><li><strong>{esc(k)}</strong> {esc(v)}</li><!-- /wp:list-item -->"
-        for k, v in data.get("eligibility_items", [])
-    )
-    check_li = "\n".join(f"<!-- wp:list-item --><li>{esc(x)}</li><!-- /wp:list-item -->" for x in data.get("self_check", []))
-
-    prep_blocks = []
-    for idx, topic in enumerate(data.get("prep_topics", []), 1):
-        pts = "\n".join(f"<!-- wp:list-item --><li>{esc(p)}</li><!-- /wp:list-item -->" for p in topic.get("points", []))
-        prep_blocks.append(
-            f'<!-- wp:heading {{"level":3}} -->\n<h3 class="wp-block-heading">{idx}. {esc(topic.get("title", ""))}</h3>\n<!-- /wp:heading -->\n'
-            f'<!-- wp:list -->\n<ul class="wp-block-list">\n{pts}\n</ul>\n<!-- /wp:list -->'
+    # overview card table
+    rows = [(k, esc(v)) for k, v in ov if not (k.lower() == "job id" and not jid)]
+    rows.append(("Official listing", f'<a href="{apply_u}" {a}>{company} Careers</a>'))
+    trs = []
+    for i, (k, v) in enumerate(rows):
+        bb = f"border-bottom:1px solid {C_LINE};" if i < len(rows) - 1 else ""
+        trs.append(
+            f'<div style="display:flex;{bb}">\n'
+            f'<div style="flex:0 0 38%;max-width:200px;padding:10px 12px;background:{C_SOFT};color:{C_DARK};font-weight:600;font-size:.95rem;">{esc(k)}</div>\n'
+            f'<div style="flex:1 1 0;min-width:0;padding:10px 12px;font-size:.95rem;overflow-wrap:anywhere;">{v}</div>\n</div>'
         )
+    parts.append(f'<h2 id="overview" style="{H2}">{company} {role}: job overview</h2>')
+    parts.append(f'<div style="border:1px solid {C_LINE};border-radius:12px;overflow:hidden;margin:0 0 18px;">\n' + "\n".join(trs) + "\n</div>")
+    parts.append(f'<p style="margin:0;">{apply_btn}</p>')
+    parts.append(f'<p style="margin:0 0 8px;font-size:.95rem;color:{C_MUTED};">Not sure your profile fits? <a href="#resume-check" style="font-weight:600;">Check your free resume match score ↓</a></p>')
 
-    faq_blocks = []
+    parts.append(f'<h2 id="role" style="{H2}">What the {role} role involves</h2>')
+    parts.append(f'<p>{esc(data["role_summary"])}</p>')
+    parts.append(f'<h3 style="{H3}">Day-to-day work</h3>\n' + ul(data.get("responsibilities", [])))
+    parts.append(f'<h3 style="{H3}">Required skills</h3>\n' + ul(data.get("required_skills", [])))
+    parts.append(f'<p><strong>Who this role suits:</strong> {esc(data["who_suits"])}</p>')
+
+    parts.append(f'<h2 id="eligibility" style="{H2}">Eligibility criteria</h2>')
+    parts.append("<ul>\n" + "\n".join(
+        f"<li><strong>{esc(str(k).rstrip(':'))}:</strong> {esc(v)}</li>" for k, v in data.get("eligibility_items", [])) + "\n</ul>")
+    if data.get("self_check"):
+        parts.append(f'<h3 style="{H3}">Quick self-check before you apply</h3>\n' + ul(data["self_check"]))
+
+    parts.append(f'<h2 id="salary" style="{H2}">Salary, last date and selection process</h2>')
+    parts.append(f'<p>{esc(data["salary_selection"])}</p>')
+
+    step2 = f"Check that the title is {role}, the location shows {city}" + (f", and the Job ID is {jid}." if jid else ".")
+    parts.append(f'<h2 id="apply" style="{H2}">How to apply for {company} {role}</h2>')
+    parts.append(
+        "<ol>\n"
+        f'<li>Open the <a href="{apply_u}" {a}>official {company} careers listing</a>.</li>\n'
+        f"<li>{step2}</li>\n<li>Read the eligibility and required skills once more.</li>\n"
+        f"<li>Click <strong>{esc(data.get('apply_button_text') or 'Apply')}</strong>, upload your resume, and fill in your details carefully.</li>\n"
+        "<li>Submit the form and save the confirmation email or message.</li>\n</ol>"
+    )
+    parts.append(f'<p style="margin:14px 0;">{apply_btn}</p>')
+    parts.append(
+        f'<p style="margin:0 0 14px;padding:12px 16px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;font-size:.95rem;">'
+        f"<strong>Stay safe:</strong> MegaNaukri never charges any fee. Apply only on {company}’s official careers site, and never pay money or send documents to anyone who calls or messages you claiming to offer this job.</p>"
+    )
+
+    parts.append(f'<h2 id="documents" style="{H2}">Documents to keep ready</h2>')
+    parts.append(ul([
+        f"Updated resume (PDF) highlighting {data.get('key_skills_summary') or 'your relevant skills and projects'}",
+        "Marksheets of all academic levels",
+        "Certifications, internship letters, or project links, if you have them",
+    ]))
+    parts.append(f"<p>Share ID proof or certificates only when {company}’s HR team asks for them during the official hiring process.</p>")
+
+    parts.append(f'<h2 id="prepare" style="{H2}">How to prepare for this {role} role</h2>')
+    prep_intro = esc(data.get("prep_intro") or "")
+    parts.append(f"<p>{prep_intro} Tap each topic to see what to revise.</p>".replace("<p> ", "<p>"))
+    for idx, t in enumerate(data.get("prep_topics", []), 1):
+        pts = "\n".join(f"<li>{esc(p)}</li>" for p in t.get("points", []))
+        parts.append(
+            f'<details style="margin:0 0 10px;padding:12px 16px;border:1px solid {C_LINE};border-radius:10px;background:#ffffff;">\n'
+            f'<summary style="cursor:pointer;font-weight:700;color:{C_DARK};">{idx}. {esc(t.get("title", ""))}</summary>\n'
+            f'<ul style="margin:10px 0 0;padding-left:22px;">\n{pts}\n</ul>\n</details>'
+        )
+    parts.append('<p>Want more practice? Browse free <a href="https://meganaukri.in/category/placement-materials/">placement materials on MegaNaukri</a>.</p>')
+
+    parts.append(f'<h2 id="faqs" style="{H2}">Frequently asked questions</h2>')
     for fq in data.get("faqs", []):
-        faq_blocks.append(
-            f'<!-- wp:heading {{"level":3}} -->\n<h3 class="wp-block-heading">{esc(fq.get("q", ""))}</h3>\n<!-- /wp:heading -->\n'
-            f'<!-- wp:paragraph -->\n<p>{esc(fq.get("a", ""))}</p>\n<!-- /wp:paragraph -->'
-        )
-    faq_blocks.append(
-        f'<!-- wp:heading {{"level":3}} -->\n<h3 class="wp-block-heading">How do I apply?</h3>\n<!-- /wp:heading -->\n'
-        f'<!-- wp:paragraph -->\n<p>Click the Apply button on this page to open the official {esc(data["company"])} listing (Job ID {esc(data["job_id"])}), then follow the steps on the careers site to submit your resume and details.</p>\n<!-- /wp:paragraph -->'
-    )
+        if "how do i apply" in str(fq.get("q", "")).lower():
+            continue
+        parts.append(f'<h3 style="{H3}">{esc(fq.get("q", ""))}</h3>\n<p>{esc(fq.get("a", ""))}</p>')
+    id_txt = f" (Job ID {jid})" if jid else ""
+    parts.append(f'<h3 style="{H3}">How do I apply?</h3>\n<p>Click the Apply button on this page to open the official {company} listing{id_txt}, then follow the steps on the careers site to submit your resume and details.</p>')
 
-    sim_items = []
-    for sj in data.get("similar_jobs", [])[:4]:
-        u = sj.get("url", "")
-        if u.startswith("https://meganaukri.in/"):
-            sim_items.append(f'<!-- wp:list-item --><li><a href="{esc(u)}">{esc(sj.get("title", u))}</a></li><!-- /wp:list-item -->')
-    if not sim_items:
-        sim_items.append('<!-- wp:list-item --><li><a href="https://meganaukri.in/category/jobs/offcampus-jobs/">Latest Off-Campus Jobs on MegaNaukri</a></li><!-- /wp:list-item -->')
+    sims = [sj for sj in data.get("similar_jobs", []) if str(sj.get("url", "")).startswith("https://meganaukri.in/") and "?p=" not in sj.get("url", "")][:4]
+    parts.append(f'<h2 id="more-jobs" style="{H2}">Similar jobs you may like</h2>')
+    if sims:
+        parts.append("<ul>\n" + "\n".join(f'<li><a href="{esc(s["url"])}">{esc(s.get("title", s["url"]))}</a></li>' for s in sims) + "\n</ul>")
+    parts.append('<p>Browse more: <a href="https://meganaukri.in/category/jobs/offcampus-jobs/">Off-campus jobs</a> | <a href="https://meganaukri.in/category/jobs/internship/">Internships</a> | <a href="https://meganaukri.in/category/placement-materials/">Placement materials</a></p>')
+    parts.append(f'<p style="margin:16px 0;padding:14px 18px;background:{C_SOFT};border:1px solid {C_LINE};border-radius:12px;"><strong>Applied for this job?</strong> Tell other candidates in the comments which rounds you faced and how long {company} took to reply. Your update helps the next applicant.</p>')
+    parts.append('<p>Spotted a mistake in this post? Tell us on the <a href="https://meganaukri.in/contact-us/">Contact Us</a> page.</p>')
+    parts.append(social_box("Do not miss the next opening", "New jobs are posted on all three channels every day."))
+    src_txt = f"{company} Careers, {role}" + (f", Job ID {jid}" if jid else "")
+    parts.append(f'<p style="margin:0;padding:14px 18px;background:{C_SOFT};border:1px solid {C_LINE};border-radius:12px;font-size:.96rem;">Source: <a href="{apply_u}" {a}>{src_txt}</a></p>')
+    parts.append('<div id="resume-check" style="scroll-margin-top:84px;"></div>')
 
-    replacements = {
-        "[[COMPANY]]": esc(data["company"]),
-        "[[ROLE]]": esc(data["role"]),
-        "[[LOCATION]]": esc(data["location"]),
-        "[[CITY]]": esc(data.get("city_short", data["location"])),
-        "[[JOB_ID]]": esc(data.get("job_id", "Not listed")),
-        "[[INTRO]]": esc(data["intro"]),
-        "[[PUBLISH_DATE]]": esc(TODAY_DISPLAY),
-        "[[APPLY_URL]]": esc(apply_url),
-        "[[APPLY_BUTTON_TEXT]]": esc(data.get("apply_button_text", "Apply Now")),
-        "[[OVERVIEW_TABLE_ROWS]]": "\n".join(ov_rows),
-        "[[ROLE_SUMMARY]]": esc(data["role_summary"]),
-        "[[RESPONSIBILITY_ITEMS]]": resp_li,
-        "[[SKILL_ITEMS]]": skill_li,
-        "[[WHO_SUITS]]": esc(data["who_suits"]),
-        "[[ELIGIBILITY_ITEMS]]": elig_li,
-        "[[SELF_CHECK_ITEMS]]": check_li,
-        "[[SALARY_SELECTION]]": esc(data["salary_selection"]),
-        "[[KEY_SKILLS]]": esc(data.get("key_skills_summary", "relevant technical skills")),
-        "[[PREP_INTRO]]": esc(data.get("prep_intro", "")),
-        "[[PREP_SECTIONS]]": "\n\n".join(prep_blocks),
-        "[[FAQ_BLOCKS]]": "\n\n".join(faq_blocks),
-        "[[SIMILAR_JOB_ITEMS]]": "\n".join(sim_items),
-    }
-
-    output = template_str
-    for k, v in replacements.items():
-        output = output.replace(k, v)
-
-    # Guarantee zero <h1> tags inside post body
+    output = "\n".join(parts)
     output = re.sub(r"<h1\b[^>]*>.*?</h1>", "", output, flags=re.IGNORECASE | re.DOTALL)
     return output
 
@@ -821,6 +907,16 @@ def main():
             continue
         company = (post_data.get("company") or "").strip()
         role = (post_data.get("role") or "").strip()
+        t = post_data.get("post_title", "")
+        segs = [s.strip() for s in t.split("|")]
+        if len(segs) >= 3 and "freshers" in segs[0].lower():
+            mb = re.search(r"(\d{4})\s*Batch", segs[0], re.I)
+            if mb:
+                segs[-1] = f"{mb.group(1)} Batch Freshers"
+            segs[0] = re.sub(r"\s*(\d{4}\s*Batch\s*)?Freshers", "", segs[0], flags=re.I).strip()
+            if not re.search(r"20\d\d", segs[0]):
+                segs[0] += f" {NOW_IST.year}"
+            post_data["post_title"] = " | ".join(segs)
         job_id = (post_data.get("job_id") or "").strip()
         if re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F-]{20,}", job_id) or len(job_id) > 24:
             job_id = "Not listed"  # URL tracking code, not a real Job ID
