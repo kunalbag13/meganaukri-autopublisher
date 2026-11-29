@@ -24,6 +24,12 @@ MEGANAUKRI DAILY IT JOB POST INSTRUCTIONS (EDITABLE RULES)
 - Never write "(Not specified)" or "Not mentioned" inside a sentence or list item. If a detail is missing, leave that line out.
 - If the page names an eligible batch / graduation year (e.g. 2027 batch), put it in the intro, the title and the eligibility section.
 - Job type must match the page: an internship is "Internship", not "Full Time".
+- Write in MegaNaukri's voice (third person). Never copy the company's "we / our / you will join our team" lines word for word: "within our Cloud Platform team" -> "in Akamai's Cloud Platform team".
+- Portal hype like "High in Industry", "Best in industry", "Attractive package" is NOT a salary. Use "Not disclosed".
+- Remote / work-from-home jobs: categories = ["Work From Home Jobs"] only, and location = "Remote (India)" (add a city only if the page names one).
+- Quick self-check items must be things the reader checks about themselves (degree, batch, skills), not steps like "submit your application".
+- Similar jobs: pick posts that match the same role type, skills or city first; do not always pick the same 4 posts.
+- apply_button_text: the real button on the official company page (e.g. "Apply Now", "I'm interested"). Never "Click Here".
 - Required skills list = skills only. Degree / enrolment conditions go in Eligibility, not in Required skills.
 - Use today's date (IST) for "Last updated".
 - Never include an <h1> tag inside the post body (WordPress handles H1 via the Post Title field).

@@ -703,7 +703,8 @@ def render_gutenberg_post(template_str, data, apply_url):
     parts.append(f'<h2 id="salary" style="{H2}">Salary, last date and selection process</h2>')
     parts.append(f'<p>{esc(data["salary_selection"])}</p>')
 
-    step2 = f"Check that the title is {role}, the location shows {city}" + (f", and the Job ID is {jid}." if jid else ".")
+    step2 = (f"Check that the title is {role}, the location shows {city}, and the Job ID is {jid}." if jid
+             else f"Check that the title is {role} and the location shows {city}.")
     parts.append(f'<h2 id="apply" style="{H2}">How to apply for {company} {role}</h2>')
     parts.append(
         "<ol>\n"
@@ -763,6 +764,50 @@ def render_gutenberg_post(template_str, data, apply_url):
     return output
 
 
+GUESS_WORDS = re.compile(r"\b(typically|usually|generally|normally|likely|may include|often)\b", re.I)
+JUNK_SALARY = re.compile(r"(high in (the )?industry|best in (the )?industry|attractive|as per (company|industry) (norms|standards)|competitive|negotiable|good package)", re.I)
+BAD_BUTTONS = {"click here", "here", "link", "apply link", "click", "apply here link", ""}
+NO_ROUNDS = "Selection rounds are not listed in the official posting."
+
+
+def is_remote(d):
+    blob = " ".join([str(d.get("location", "")), str(d.get("city_short", "")), str(d.get("intro", "")), str(d.get("post_title", ""))]).lower()
+    return any(w in blob for w in ["remote", "work from home", "wfh"])
+
+
+def drop_guess_sentences(text):
+    sents = re.split(r"(?<=[.!?])\s+", str(text or "").strip())
+    kept = [s for s in sents if s and not GUESS_WORDS.search(s)]
+    return " ".join(kept), len(kept) != len(sents)
+
+
+def clean_post_data(d):
+    """Code-level guard for rules Gemini sometimes ignores."""
+    # junk salary phrases from portals ("High in Industry") are not official salary
+    for row in d.get("overview_rows", []):
+        if str(row[0]).lower() == "salary" and JUNK_SALARY.search(str(row[1])):
+            row[1] = "Not disclosed"
+    sal = str(d.get("salary_selection", ""))
+    sents = [s for s in re.split(r"(?<=[.!?])\s+", sal) if s and not JUNK_SALARY.search(s)]
+    sal, dropped = drop_guess_sentences(" ".join(sents))
+    if dropped and "round" not in sal.lower():
+        sal = (sal + " " + NO_ROUNDS).strip()
+    d["salary_selection"] = sal or NO_ROUNDS
+    for fq in d.get("faqs", []):
+        a = str(fq.get("a", ""))
+        if JUNK_SALARY.search(a):
+            a = re.sub(r"[^.]*" + JUNK_SALARY.pattern + r"[^.]*\.?", " The salary is not disclosed in the official listing.", a, flags=re.I)
+        a2, _ = drop_guess_sentences(a)
+        fq["a"] = re.sub(r"\s+", " ", a2 or a).strip()
+    # apply button text
+    if str(d.get("apply_button_text", "")).strip().lower() in BAD_BUTTONS:
+        d["apply_button_text"] = "Apply"
+    # remote / work-from-home rule: only "Work From Home Jobs"
+    if is_remote(d):
+        d["categories"] = ["Work From Home Jobs"]
+    return d
+
+
 def normalize_schema(schema_obj, data):
     """Guarantee datePosted and validThrough (today + 30d fallback) are always present."""
     if not isinstance(schema_obj, dict):
@@ -775,6 +820,12 @@ def normalize_schema(schema_obj, data):
     if not schema_obj.get("validThrough"):
         schema_obj["validThrough"] = DEFAULT_VALID_THROUGH
     schema_obj.setdefault("employmentType", "FULL_TIME")
+    if is_remote(data):
+        schema_obj["jobLocationType"] = "TELECOMMUTE"
+        schema_obj["applicantLocationRequirements"] = {"@type": "Country", "name": "India"}
+    bs = json.dumps(schema_obj.get("baseSalary", "")).lower()
+    if JUNK_SALARY.search(bs):
+        schema_obj.pop("baseSalary", None)
     return schema_obj
 
 
@@ -914,9 +965,12 @@ def main():
             if mb:
                 segs[-1] = f"{mb.group(1)} Batch Freshers"
             segs[0] = re.sub(r"\s*(\d{4}\s*Batch\s*)?Freshers", "", segs[0], flags=re.I).strip()
-            if not re.search(r"20\d\d", segs[0]):
-                segs[0] += f" {NOW_IST.year}"
             post_data["post_title"] = " | ".join(segs)
+        segs = [s.strip() for s in post_data.get("post_title", "").split("|")]
+        if segs and segs[0] and not re.search(r"20\d\d", segs[0]):
+            segs[0] += f" {NOW_IST.year}"
+            post_data["post_title"] = " | ".join(segs)
+        clean_post_data(post_data)
         job_id = (post_data.get("job_id") or "").strip()
         if re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F-]{20,}", job_id) or len(job_id) > 24:
             job_id = "Not listed"  # URL tracking code, not a real Job ID
