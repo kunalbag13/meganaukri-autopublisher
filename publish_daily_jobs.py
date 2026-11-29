@@ -856,6 +856,11 @@ def publish_wp_post(post_data, gutenberg_content, schema_obj, cat_map):
             "meganaukri_job_schema": schema_json_str,
         },
     }
+    # Show posts under a real person (e.g. Kunal Bagde) instead of the bot user.
+    # Set repo variable WP_AUTHOR_ID = that user's numeric ID. Editors are allowed to set author.
+    author_id = os.environ.get("WP_AUTHOR_ID", "").strip()
+    if author_id.isdigit():
+        payload["author"] = int(author_id)
 
     r = requests.post(f"{WP_URL}/wp-json/wp/v2/posts", auth=wp_auth(), json=payload, timeout=30)
     r.raise_for_status()
