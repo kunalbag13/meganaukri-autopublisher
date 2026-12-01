@@ -111,7 +111,7 @@ def remove_gemini_mark(im):
 
 def background(raw_path, shift=40):
     """Gemini image -> canvas. Hides Gemini's small sparkle watermark (bottom-right)."""
-    src = remove_gemini_mark(Image.open(raw_path).convert("RGB")).resize((W, W), Image.LANCZOS)
+    src = Image.open(raw_path).convert("RGB").resize((W, W), Image.LANCZOS)  # raw is already cleaned
     img = Image.new("RGBA", (W, H), BG + (255,))
     bottom = src.crop((0, W - 4, W, W)).resize((W, shift * S + 4))
     img.paste(bottom, (0, H - shift * S - 4))
@@ -273,27 +273,48 @@ def make(raw_path, out_path, label, hook, sub="", tag="", box="", points=(), chi
     return out_path
 
 
+def raw_path_for(pid):
+    return next((os.path.join(RAW_DIR, pid + e) for e in (".jpg", ".png") if os.path.exists(os.path.join(RAW_DIR, pid + e))), None)
+
+
+def card_for(post, out_path, label="Career Intelligence"):
+    """Build one card for a post block from career.md (used by the batch AND by the 9 PM run,
+    which passes the real number: 'Career Intelligence #17')."""
+    raw = raw_path_for(post["id"])
+    if not raw:
+        return None
+    f = post["fields"]
+    return make(raw, out_path, label, f.get("hook", ""), f.get("card_sub", ""), f.get("card_tag", post["tag"]),
+                f.get("card_box", ""), [x.strip() for x in f.get("card_points", "").split("|") if x.strip()],
+                f.get("card_chip", ""), int(f.get("card_shift", 40)),
+                tuple(int(v) for v in f["card_chip_pos"].split(",")) if f.get("card_chip_pos") else None)
+
+
+def clean_raw(pid):
+    """Run once after downloading a new Gemini image: removes the sparkle watermark in place."""
+    p = raw_path_for(pid)
+    remove_gemini_mark(Image.open(p).convert("RGB")).save(p, quality=95)
+    print(f"[CLEAN] {p}")
+
+
 def build_from_bank(ids):
+    """Preview cards (no number) into content/cards/ - the 9 PM run makes the numbered version itself."""
     from night_post import CAREER_FILE, parse_bank
     bank = {p["id"]: p for p in parse_bank(CAREER_FILE)}
     done = []
-    for i, pid in enumerate(bank if ids == ["all"] else ids):
-        p = bank[pid]
-        f = p["fields"]
-        raw = next((os.path.join(RAW_DIR, pid + e) for e in (".jpg", ".png") if os.path.exists(os.path.join(RAW_DIR, pid + e))), None)
-        if not raw:
+    for pid in (bank if ids == ["all"] else ids):
+        out = card_for(bank[pid], os.path.join(OUT_DIR, pid + ".png"))
+        if out:
+            done.append(out)
+            print(f"[CARD] {out}")
+        else:
             print(f"[SKIP] {pid}: no raw illustration")
-            continue
-        no = int(pid.split("-")[1])
-        out = make(raw, os.path.join(OUT_DIR, pid + ".png"), "Career Intelligence", f.get("hook", ""),
-                   f.get("card_sub", ""), f.get("card_tag", p["tag"]), f.get("card_box", ""),
-                   [x.strip() for x in f.get("card_points", "").split("|") if x.strip()], f.get("card_chip", ""),
-                   int(f.get("card_shift", 40)),
-                   tuple(int(v) for v in f["card_chip_pos"].split(",")) if f.get("card_chip_pos") else None)
-        done.append(out)
-        print(f"[CARD] {out}")
     return done
 
 
 if __name__ == "__main__":
-    build_from_bank(sys.argv[1:] or ["all"])
+    if sys.argv[1:2] == ["clean"]:
+        for pid in sys.argv[2:]:
+            clean_raw(pid)
+    else:
+        build_from_bank(sys.argv[1:] or ["all"])

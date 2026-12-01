@@ -308,6 +308,16 @@ def ready_card(pid):
     return p if os.path.exists(p) else None
 
 
+def numbered_card(post, no):
+    """Premium card with the real number (#N) printed on it, built tonight from the 3D illustration."""
+    try:
+        from card_maker import card_for
+        return card_for(post, CARD_PATH, f"Career Intelligence  #{no}")
+    except Exception as e:
+        print(f"[WARN] numbered card failed ({e}), using the ready card")
+        return None
+
+
 def career_plan(st, pillar=None):
     bank = [p for p in parse_bank(CAREER_FILE) if p["id"] not in st["used_career"]]
     if not bank:
@@ -323,8 +333,8 @@ def career_plan(st, pillar=None):
         st["used_career"].append(pick["id"])
         st["career_no"] = no + 1
     return {"kind": "career", "label": f"Career Intelligence #{no} ({pick['id']}, {pick['tag']})",
-            "card": ready_card(pick["id"]) or (f"Career Intelligence #{no}", hook, "career"), "text": text, "commit": commit,
-            "media_key": pick["id"],
+            "card": numbered_card(pick, no) or ready_card(pick["id"]) or (f"Career Intelligence #{no}", hook, "career"),
+            "text": text, "commit": commit, "media_key": f"{pick['id']}-n{no}",
             "left": len(bank) - 1}
 
 
