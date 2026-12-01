@@ -1,12 +1,28 @@
-name: MegaNaukri 9PM Night Post (Closing Soon + Quiz)
+name: MegaNaukri 9PM Night Post (Career / Quiz / Resource / Weekend / Poll)
 
 on:
-  # Triggered daily at 21:00 IST by cron-job.org (same token as the daily job)
+  # Triggered daily at 21:00 IST by cron-job.org (same token as the daily job), body: {"ref":"main"}
   workflow_dispatch:
+    inputs:
+      force_type:
+        description: 'Testing only: force a post type (leave empty for the normal weekday plan)'
+        required: false
+        default: ''
+        type: choice
+        options:
+          - ''
+          - career
+          - quiz
+          - resource
+          - weekend
+          - poll
 
 concurrency:
   group: meganaukri-night
   cancel-in-progress: false
+
+permissions:
+  contents: write   # to save state.json (which posts are already used) back to the repo
 
 jobs:
   night-post:
@@ -24,14 +40,28 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Post Closing-Soon / Weekly list + Quiz to Telegram
+      - name: Post tonight's 9 PM content to Telegram
         env:
           WP_URL: ${{ secrets.WP_URL }}
           WP_USER: ${{ secrets.WP_USER }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          WP_AUTHOR_ID: ${{ vars.WP_AUTHOR_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_CHAT_IDS: ${{ secrets.TELEGRAM_CHAT_IDS }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+          FORCE_TYPE: ${{ github.event.inputs.force_type }}
         run: python night_post.py
+
+      - name: Save memory (state.json)
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain state.json)" ]; then
+            git config user.name "meganaukri-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add state.json
+            git commit -m "9 PM post: update state [skip ci]"
+            git pull --rebase origin main && git push origin HEAD:main
+          fi

@@ -1,25 +1,32 @@
 """
-MegaNaukri 9 PM Night Post (Telegram)
--------------------------------------
-Mon-Sat : "Closing Soon" list (jobs whose REAL last date is in the next 3 days) + Quiz of the Day
-Sunday  : "Top Jobs of the Week" recap + Quiz of the Day
+MegaNaukri 9 PM Night Post (Telegram, all channels) — ONE post per night
+------------------------------------------------------------------------
+Mon  🔥 Career Intelligence  (topic = winner of Sunday's poll)
+Tue  🧠 Placement Quiz       (Gemini writes it)
+Wed  🎁 Free Resource        (from content/resources.md; if none ready -> Career Intelligence)
+Thu  🔥 Career Intelligence  (next unused post)
+Fri  🧠 Placement Quiz
+Sat  ✅ Weekend Apply List   (this week's jobs, apply links re-checked) + next-week preview to Kunal
+Sun  🗳️ "Tum Decide Karo" poll (decides Monday's topic)
 
-- Job data comes from MegaNaukri's own published posts (no new research, no extra risk).
-- Posts without an official last date (auto "+30 days" schema date / "Not mentioned") are ignored,
-  so no fake deadlines are ever shown.
-- Quiz is a real Telegram quiz poll written by Gemini (free tier, 1-2 calls per night).
+Your own post always wins: put content/override/YYYY-MM-DD.md (+ optional .png/.jpg with the same
+name) in the repo and that text is posted that night instead.
 
-Uses the same secrets as the daily workflow:
-WP_URL, WP_USER, WP_APP_PASSWORD, GEMINI_API_KEY, GEMINI_MODEL (variable),
-TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_IDS
+Memory (which posts were used, numbering, poll message ids) is kept in state.json, which the
+workflow commits back to the repo after each run.
+
+Secrets: WP_URL, WP_USER, WP_APP_PASSWORD, GEMINI_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_IDS,
+         ADMIN_CHAT_ID (optional: Kunal's personal chat id for previews / alerts)
+Variables: GEMINI_MODEL. Workflow input FORCE_TYPE (career/quiz/resource/weekend/poll) for testing.
 """
 
+import html
 import json
 import os
+import random
 import re
 import sys
 import time
-import html
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -27,35 +34,114 @@ import requests
 from post_to_telegram import (BOT_TOKEN, GAP_SECONDS, INSTAGRAM_URL, MAIN_TELEGRAM, SEP, WHATSAPP_URL,
                               bold, chat_ids, send, utf16_len)
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+STATE_FILE = os.path.join(HERE, "state.json")
+CAREER_FILE = os.path.join(HERE, "content", "career.md")
+RESOURCE_FILE = os.path.join(HERE, "content", "resources.md")
+OVERRIDE_DIR = os.path.join(HERE, "content", "override")
+CARD_PATH = os.path.join(HERE, "tonight_card.png")
+
 WP_URL = os.environ.get("WP_URL", "https://meganaukri.in").rstrip("/")
 WP_USER = os.environ.get("WP_USER", "")
 WP_APP_PASSWORD = os.environ.get("WP_APP_PASSWORD", "")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
 FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
+ADMIN_CHAT_ID = os.environ.get("ADMIN_CHAT_ID", "").strip()
+FORCE_TYPE = os.environ.get("FORCE_TYPE", "").strip().lower()
+DRY_RUN = os.environ.get("DRY_RUN", "") == "1"   # build everything, send nothing (local tests)
 
 IST = timezone(timedelta(hours=5, minutes=30))
 NOW = datetime.now(IST)
 TODAY = NOW.date()
-CLOSING_DAYS = 3
+LOW_BANK = 4  # warn Kunal when fewer unused career posts are left
 
-QUIZ_TOPICS = [  # rotates by day of year, so topics keep changing
-    "Quantitative aptitude: percentages", "Logical reasoning: blood relations", "Python output prediction",
-    "SQL query basics", "Quantitative aptitude: time and work", "Verbal ability: synonyms in context",
-    "Data structures: arrays and strings", "Logical reasoning: number series", "HR interview situation",
-    "Quantitative aptitude: profit and loss", "Java basics (OOP)", "Operating system basics",
-    "Logical reasoning: coding-decoding", "Computer networks basics", "Quantitative aptitude: averages",
-    "C programming output prediction", "DBMS normalization and keys", "Logical reasoning: seating arrangement (short)",
-    "Quantitative aptitude: ratio and proportion", "Git and software basics", "Verbal ability: error spotting",
-    "Data structures: stacks and queues", "Quantitative aptitude: speed, time and distance", "Cloud and AI basics",
-    "Logical reasoning: direction sense", "Excel and MS Office basics (for non-IT roles)", "Time complexity (Big O)",
-    "Quantitative aptitude: simple and compound interest", "Email and workplace etiquette", "Probability basics",
+# Sunday poll options -> career pillar used on Monday
+POLL_OPTIONS = [
+    ("📄 Resume shortlist kaise ho", "resume"),
+    ("🤝 Referral & HR reply kaise aaye", "replies"),
+    ("🎤 Interview answers", "interview"),
+    ("🛡️ Fake job / offer letter check", "safety"),
 ]
 
+DEFAULT_STATE = {"career_no": 15, "quiz_no": 0, "used_career": [], "used_resources": [],
+                 "resource_urls": {}, "poll": {}, "log": []}
 
-def wp_get(path, params=None):
-    r = requests.get(f"{WP_URL}/wp-json/wp/v2/{path}", params=params or {},
-                     auth=(WP_USER, WP_APP_PASSWORD) if WP_USER else None, timeout=30)
+
+# ---------------------------------------------------------------- state & content
+def load_state():
+    st = dict(DEFAULT_STATE)
+    if os.path.exists(STATE_FILE):
+        with open(STATE_FILE, encoding="utf-8") as f:
+            st.update(json.load(f))
+    return st
+
+
+def save_state(st):
+    st["log"] = st.get("log", [])[-60:]
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(st, f, indent=2, ensure_ascii=False)
+
+
+def parse_bank(path):
+    """Read career.md / resources.md blocks: '=== id | tag' then 'key: value' lines, blank line, body."""
+    if not os.path.exists(path):
+        return []
+    items, cur = [], None
+    for line in open(path, encoding="utf-8").read().splitlines():
+        if line.startswith("=== "):
+            if cur:
+                items.append(cur)
+            pid, _, tag = line[4:].partition("|")
+            cur = {"id": pid.strip(), "tag": tag.strip(), "fields": {}, "body": [], "in_body": False}
+            continue
+        if cur is None or (line.startswith("#") and not cur["in_body"]):
+            continue
+        if not cur["in_body"]:
+            m = re.match(r"^([a-z_]+):\s*(.*)$", line)
+            if m:
+                cur["fields"][m.group(1)] = m.group(2).strip()
+                continue
+            if not line.strip():
+                cur["in_body"] = True
+                continue
+            cur["in_body"] = True
+        cur["body"].append(line)
+    if cur:
+        items.append(cur)
+    for it in items:
+        it["body"] = "\n".join(it["body"]).strip()
+        del it["in_body"]
+    return items
+
+
+def render_body(body):
+    """'**Heading**' lines -> Telegram unicode bold. Everything else as written."""
+    out = []
+    for line in body.splitlines():
+        m = re.match(r"^\*\*(.+)\*\*\s*$", line.strip())
+        out.append(bold(m.group(1)) if m else line)
+    return "\n".join(out)
+
+
+def plain_hook(hook):
+    return hook.replace("*", "")
+
+
+def footer(short=False):
+    lines = ["", SEP, f"🌐 {bold('Daily verified jobs (11 AM & 7 PM):')} https://meganaukri.in"]
+    if not short:
+        lines += [f"💬 {bold('WhatsApp:')} {WHATSAPP_URL}",
+                  f"✈️ {bold('Telegram:')} {MAIN_TELEGRAM}",
+                  f"📸 {bold('Instagram:')} {INSTAGRAM_URL}"]
+    lines += ["", "#meganaukri #FresherJobs #PlacementPrep #CareerTips"]
+    return lines
+
+
+# ---------------------------------------------------------------- WordPress
+def wp(method, path, **kw):
+    r = requests.request(method, f"{WP_URL}/wp-json/wp/v2/{path}", timeout=40,
+                         auth=(WP_USER, WP_APP_PASSWORD) if WP_USER else None, **kw)
     r.raise_for_status()
     return r.json()
 
@@ -65,12 +151,12 @@ def recent_posts(days):
     out, page = [], 1
     while True:
         try:
-            batch = wp_get("posts", {"after": after, "per_page": 100, "page": page, "status": "publish",
-                                     "_fields": "id,date,link,title,content,meta"})
-        except requests.HTTPError as e:
+            batch = wp("GET", "posts", params={"after": after, "per_page": 100, "page": page, "status": "publish",
+                                               "_fields": "id,date,link,title,content,meta,categories"})
+        except requests.HTTPError:
             if page > 1:
                 break
-            raise e
+            raise
         out += batch
         if len(batch) < 100:
             break
@@ -85,7 +171,7 @@ def text_of(htm):
 def real_deadline(post):
     """Official last date from the JobPosting schema, or None when it was only the auto +30 days."""
     content = (post.get("content") or {}).get("rendered", "")
-    if "Not mentioned (apply early)" in content or "not mentioned" in text_of(content).lower().split("last date", 1)[-1][:80]:
+    if "Not mentioned (apply early)" in content:
         return None
     meta = post.get("meta") or {}
     raw = meta.get("meganaukri_job_schema") if isinstance(meta, dict) else None
@@ -95,7 +181,7 @@ def real_deadline(post):
     except Exception:
         return None
     posted = datetime.strptime(post["date"][:10], "%Y-%m-%d").date()
-    if 28 <= (d - posted).days <= 31:  # auto "+30 days" default (company gave no last date)
+    if 28 <= (d - posted).days <= 31:
         return None
     return d
 
@@ -106,151 +192,474 @@ def short_title(post):
     return " | ".join(parts[:2]) if len(parts) > 1 else t
 
 
-def footer():
-    return ["", f"🌐 {bold('More Jobs:')} https://meganaukri.in", "",
-            f"💬 {bold('WhatsApp:')} {WHATSAPP_URL}",
-            f"✈️ {bold('Telegram:')} {MAIN_TELEGRAM}",
-            f"📸 {bold('Instagram:')} {INSTAGRAM_URL}", "",
-            "#meganaukri #JobSearch #offcampusjobs #FresherJobs"]
+SKIP_HOSTS = ("meganaukri.in", "whatsapp.com", "telegram.me", "t.me/", "instagram.com", "wa.me")
 
 
-def closing_soon_message():
-    posts = recent_posts(45)
-    rows = []
-    for p in posts:
-        d = real_deadline(p)
-        if d and TODAY <= d <= TODAY + timedelta(days=CLOSING_DAYS):
-            rows.append((d, p))
-    rows.sort(key=lambda x: x[0])
-    if not rows:
-        print("[INFO] No jobs with a real last date in the next 3 days.")
-        return None
-    lines = [f"⏰ {bold('Last Chance to Apply!')} | {NOW.strftime('%d %b %Y')}", "",
-             f"{bold('These jobs close soon. Apply today:')} 👇", "", SEP, ""]
-    for i, (d, p) in enumerate(rows[:10], 1):
-        left = (d - TODAY).days
-        when = "Today" if left == 0 else ("Tomorrow" if left == 1 else d.strftime("%d %b"))
-        lines += [f"{i}️⃣ 🏢 {bold(short_title(p))}", f"📅 {bold('Last date:')} {when}", f"🔗 {p['link']}", ""]
-    lines += [SEP] + footer()
-    return "\n".join(lines)
-
-
-def weekly_message():
-    posts = recent_posts(7)
-    if not posts:
-        return None
-
-    def build(n):
-        lines = [f"🏆 {bold('Top Jobs of the Week')} | {(TODAY - timedelta(days=6)).strftime('%d %b')} – {TODAY.strftime('%d %b %Y')}", "",
-                 f"{bold('Missed any? Here are this week’s verified jobs')} 👇", "", SEP, ""]
-        for i, p in enumerate(posts[:n], 1):
-            num = f"{i}️⃣" if i < 10 else "🔟"
-            lines += [f"{num} {bold(short_title(p))}", f"🔗 {p['link']}", ""]
-        return "\n".join(lines + [SEP] + footer())
-
-    n = min(10, len(posts))
-    msg = build(n)
-    while utf16_len(msg) > 4000 and n > 3:  # Telegram limit 4096
-        n -= 1
-        msg = build(n)
-    return msg
-
-
-def gemini_quiz():
-    from google import genai
-    from google.genai import types
-    topic = QUIZ_TOPICS[TODAY.timetuple().tm_yday % len(QUIZ_TOPICS)]
-    prompt = f"""Create ONE multiple-choice quiz question for Indian freshers preparing for placements.
-Topic: {topic}. Difficulty: easy-to-medium (campus placement level).
-Rules:
-- Exactly 4 options, only ONE correct. Options must be short (max 80 characters) and all different.
-- Question max 250 characters. Plain text, no markdown, no code fences (for code questions put short code inline).
-- First solve it yourself step by step in "working", then make sure correct_index matches your working.
-- explanation: max 180 characters, says why the answer is right.
-Return ONLY JSON:
-{{"working": "...", "question": "...", "options": ["...","...","...","..."], "correct_index": 0, "explanation": "..."}}"""
-    client = genai.Client(api_key=GEMINI_API_KEY)
-    config = types.GenerateContentConfig(temperature=0.4)
-    last = None
-    for model in [GEMINI_MODEL] + FALLBACK_MODELS:
-        for _ in range(2):
-            try:
-                txt = client.models.generate_content(model=model, contents=prompt, config=config).text or ""
-                m = re.search(r"\{.*\}", txt, re.S)
-                q = json.loads(m.group(0))
-                opts = [str(o).strip()[:100] for o in q["options"]]
-                ci = int(q["correct_index"])
-                if len(opts) != 4 or len(set(o.lower() for o in opts)) != 4 or not 0 <= ci <= 3 or not q["question"].strip():
-                    raise ValueError("invalid quiz shape")
-                print(f"[GEMINI] quiz by {model} | topic: {topic}")
-                return {"question": str(q["question"]).strip()[:300], "options": opts, "correct": ci,
-                        "explanation": str(q.get("explanation", "")).strip()[:200], "topic": topic}
-            except Exception as e:
-                last = e
-                time.sleep(8)
-    print(f"[WARN] Quiz skipped, Gemini failed: {last}")
+def official_link(post):
+    """The 'Apply on X Careers' button link inside our own post."""
+    content = (post.get("content") or {}).get("rendered", "")
+    for href, label in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', content, re.S):
+        if href.startswith("http") and not any(h in href for h in SKIP_HOSTS) and "apply" in label.lower():
+            return html.unescape(href)
     return None
 
 
-def send_quiz(chat_id, quiz):
-    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendPoll"
-    body = {"chat_id": chat_id, "question": f"🧠 Quiz of the Day: {quiz['question']}"[:300],
-            "options": json.dumps(quiz["options"]), "type": "quiz", "correct_option_id": quiz["correct"],
-            "is_anonymous": True, "explanation": quiz["explanation"] or None}
+def still_open(url):
+    """True / False / None(unknown). Only a clear 404/410 or a 'closed' message counts as closed."""
+    if not url:
+        return None
+    try:
+        from publish_daily_jobs import CLOSED_PHRASES, HEADERS
+    except Exception:
+        CLOSED_PHRASES, HEADERS = ["no longer accepting", "position has been filled", "job has expired"], {}
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=20, allow_redirects=True)
+    except Exception:
+        return None
+    if r.status_code in (404, 410):
+        return False
+    low = re.sub(r"\s+", " ", text_of(r.text)).lower()
+    if any(p in low for p in CLOSED_PHRASES):
+        return False
+    return True if r.status_code == 200 else None
+
+
+# ---------------------------------------------------------------- Telegram helpers
+def tg(method, **data):
+    files = data.pop("files", None)
     for _ in range(3):
-        r = requests.post(url, data={k: v for k, v in body.items() if v is not None}, timeout=20)
-        if r.status_code == 200:
-            return True, ""
-        if r.status_code == 429:
-            time.sleep(min(int(r.json().get("parameters", {}).get("retry_after", 10)) + 1, 60))
+        try:
+            r = requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/{method}", data=data, files=files, timeout=60)
+        except Exception as e:
+            err = str(e)
+            time.sleep(5)
             continue
-        return False, f"{r.status_code} {r.text[:150]}"
+        js = {}
+        try:
+            js = r.json()
+        except Exception:
+            pass
+        if r.status_code == 200 and js.get("ok"):
+            return True, js.get("result")
+        if r.status_code == 429:
+            time.sleep(min(int(js.get("parameters", {}).get("retry_after", 10)) + 1, 60))
+            continue
+        return False, f"{r.status_code} {js.get('description', r.text[:150])}"
     return False, "failed after 3 tries"
 
 
+class Broadcaster:
+    """Sends the same photo (uploaded once, then re-used by file_id) + text to every channel."""
+
+    def __init__(self):
+        self.photo_id = None
+
+    def photo(self, cid, path, caption=""):
+        if self.photo_id:
+            return tg("sendPhoto", chat_id=cid, photo=self.photo_id, caption=caption)
+        with open(path, "rb") as f:
+            ok, res = tg("sendPhoto", chat_id=cid, caption=caption, files={"photo": f})
+        if ok:
+            self.photo_id = res["photo"][-1]["file_id"]
+        return ok, res
+
+
+def admin_note(text):
+    print(f"[ADMIN] {text[:300]}")
+    if ADMIN_CHAT_ID and not DRY_RUN:
+        ok, res = tg("sendMessage", chat_id=ADMIN_CHAT_ID, text=text[:4000], disable_web_page_preview=True)
+        if not ok:
+            print(f"[WARN] admin message failed: {res}")
+
+
+# ---------------------------------------------------------------- post builders
+# Every builder returns a "plan": {"kind", "label", "card": (label, hook, theme) or image path,
+#                                   "text": str, "poll"/"quiz": dict}
+
+
+def career_plan(st, pillar=None):
+    bank = [p for p in parse_bank(CAREER_FILE) if p["id"] not in st["used_career"]]
+    if not bank:
+        return None
+    pick = next((p for p in bank if pillar and p["tag"] == pillar), bank[0])
+    no = st["career_no"]
+    hook = pick["fields"].get("hook", "")
+    text = "\n".join([f"🔥 {bold(f'Career Intelligence #{no}')}", "", bold(plain_hook(hook)), "",
+                      render_body(pick["body"]), "",
+                      "💾 Save this post. Share it with one friend who is job hunting."] + footer())
+
+    def commit():
+        st["used_career"].append(pick["id"])
+        st["career_no"] = no + 1
+    return {"kind": "career", "label": f"Career Intelligence #{no} ({pick['id']}, {pick['tag']})",
+            "card": (f"Career Intelligence #{no}", hook, "career"), "text": text, "commit": commit,
+            "left": len(bank) - 1}
+
+
+def resource_plan(st):
+    ready = [r for r in parse_bank(RESOURCE_FILE)
+             if r["id"] not in st["used_resources"] and r["fields"].get("status", "").lower() == "ready"]
+    if not ready:
+        return None
+    r = ready[0]
+    f = r["fields"]
+    url = f.get("url") or st["resource_urls"].get(r["id"])
+    if not url and f.get("page"):  # publish the website page first, then link it
+        url = publish_resource_page(r, st)
+    if not url:
+        return None
+    text = "\n".join([f"🎁 {bold('Free Resource | MegaNaukri')}", "", bold(f.get("title", plain_hook(f.get('hook', '')))), "",
+                      render_body(r["body"]), "",
+                      f"👉 {bold('Get it free here:')} {url}", "",
+                      "💾 Save this. Share it with your placement group."] + footer(short=True))
+
+    def commit():
+        st["used_resources"].append(r["id"])
+    return {"kind": "resource", "label": f"Free Resource ({r['id']})",
+            "card": (f.get("card_label", "Free Resource"), f.get("hook", f.get("title", "")), "resource"),
+            "text": text, "commit": commit}
+
+
+def publish_resource_page(r, st):
+    """content/resources/<page>.html -> WordPress post in 'Placement Materials'. Returns its link."""
+    path = os.path.join(HERE, "content", "resources", r["fields"]["page"])
+    if DRY_RUN or not WP_USER or not os.path.exists(path):
+        print(f"[INFO] resource page not published (dry run / no WP login / missing {path})")
+        return None
+    try:
+        cats = wp("GET", "categories", params={"search": "placement", "per_page": 20})
+        cat = next((c["id"] for c in cats if "placement" in c["slug"]), None)
+        body = {"title": r["fields"].get("title", r["id"]), "content": open(path, encoding="utf-8").read(),
+                "status": "publish", "slug": r["fields"].get("slug", r["id"])}
+        if cat:
+            body["categories"] = [cat]
+        if os.environ.get("WP_AUTHOR_ID"):
+            body["author"] = int(os.environ["WP_AUTHOR_ID"])
+        post = wp("POST", "posts", json=body)
+        st["resource_urls"][r["id"]] = post["link"]
+        print(f"[WP] resource page published: {post['link']}")
+        return post["link"]
+    except Exception as e:
+        print(f"[WARN] resource page publish failed: {e}")
+        return None
+
+
+def weekend_plan(st):
+    posts = recent_posts(7)
+    rows = []
+    for p in posts:
+        d = real_deadline(p)
+        if d and d < TODAY:
+            continue
+        ok = still_open(official_link(p))
+        print(f"[CHECK] {'OPEN ' if ok else ('CLOSED' if ok is False else 'UNSURE')} {short_title(p)}")
+        if ok is False:
+            continue
+        rows.append((d, p))
+        if len(rows) >= 10:
+            break
+    if len(rows) < 3:
+        print(f"[INFO] Only {len(rows)} open jobs this week, Weekend list skipped.")
+        return None
+    rows.sort(key=lambda x: (x[0] is None, x[0] or TODAY))
+
+    def build(n):
+        lines = [f"✅ {bold('Weekend Apply List')} | {TODAY.strftime('%d %b %Y')}", "",
+                 bold("This week's verified jobs that are still open. Use the weekend to apply") + " 👇", "", SEP, ""]
+        for i, (d, p) in enumerate(rows[:n], 1):
+            num = f"{i}️⃣" if i < 10 else "🔟"
+            tag = ""
+            if d:
+                left = (d - TODAY).days
+                tag = "  ⏰ " + ("Closes today" if left == 0 else "Closes tomorrow" if left == 1 else f"Closes {d.strftime('%d %b')}")
+            lines += [f"{num} {bold(short_title(p))}{tag}", f"🔗 {p['link']}", ""]
+        return "\n".join(lines + ["Apply links re-checked today. Apply early, many close without notice."] + footer())
+
+    n = len(rows)
+    msg = build(n)
+    while utf16_len(msg) > 4000 and n > 3:
+        n -= 1
+        msg = build(n)
+    return {"kind": "weekend", "label": f"Weekend Apply List ({n} jobs)",
+            "card": ("Weekend Apply List", f"*{n} jobs* from this week are still open. Apply before Monday.", "weekend"),
+            "text": msg, "commit": lambda: None}
+
+
+def poll_plan(st):
+    q = "🗳️ Tum Decide Karo: Monday ka Career Intelligence post kis topic pe chahiye?"
+    text = "\n".join([f"🗳️ {bold('Tum Decide Karo!')}", "",
+                      "Next Monday ka 9 PM post aap choose karoge. Jis topic ko sabse zyada votes milenge, "
+                      "uspe detailed post + ready-to-copy template aayega.", "",
+                      "👇 Vote karo (anonymous hai)"])
+
+    def commit():
+        pass
+    return {"kind": "poll", "label": "Sunday poll", "card": None, "text": text, "commit": commit,
+            "poll": {"question": q, "options": [o for o, _ in POLL_OPTIONS]}}
+
+
+def poll_winner(st):
+    """Close last Sunday's polls in every channel, add up the votes, return the winning pillar."""
+    saved = st.get("poll") or {}
+    msgs = saved.get("messages") or {}
+    if not msgs or DRY_RUN:
+        return None
+    votes = [0] * len(POLL_OPTIONS)
+    for cid, mid in msgs.items():
+        ok, res = tg("stopPoll", chat_id=cid, message_id=mid)
+        if ok:
+            for i, o in enumerate(res.get("options", [])[:len(votes)]):
+                votes[i] += o.get("voter_count", 0)
+        time.sleep(0.5)
+    st["poll"] = {"closed": TODAY.isoformat(), "votes": votes}
+    print(f"[POLL] votes: {dict(zip([o for o, _ in POLL_OPTIONS], votes))}")
+    if not any(votes):
+        return None
+    return POLL_OPTIONS[votes.index(max(votes))][1]
+
+
+def quiz_plan(st):
+    QUIZ_TOPICS = [
+        ("TCS NQT Style | Aptitude", "percentages or profit & loss, numbers small enough to solve in 30 seconds"),
+        ("Infosys Style | Reasoning", "number series or letter series"),
+        ("Python Output", "predict the output of 2-3 lines of Python (lists, strings, loops)"),
+        ("Accenture Style | Cognitive", "blood relations or direction sense, 2-3 short sentences"),
+        ("SQL Interview", "what a short SQL query returns, or which clause to use"),
+        ("Wipro Style | Aptitude", "time & work or pipes & cisterns"),
+        ("HR Interview", "best way to answer a common fresher HR question (choose the most professional option)"),
+        ("Capgemini Style | Pseudo-code", "output of a 3-4 line pseudo-code with a loop or condition"),
+        ("Java Basics", "OOP concept: inheritance, overloading, static, or String immutability"),
+        ("Cognizant GenC Style | Aptitude", "speed, time & distance or trains"),
+        ("TCS NQT Style | Verbal", "pick the correct word to fill the blank in one sentence"),
+        ("DBMS Interview", "keys, normalization, joins or ACID"),
+        ("Infosys Style | Puzzle", "a short logical puzzle or coding-decoding"),
+        ("C Programming Output", "output of 2-3 lines of C (operators, increment, printf)"),
+        ("Accenture Style | Aptitude", "averages or ratio & proportion"),
+        ("OS Interview", "process vs thread, deadlock, paging or scheduling"),
+        ("DSA Basics", "stack, queue, array or linked list behaviour"),
+        ("Capgemini Style | Aptitude", "simple / compound interest"),
+        ("Networking Interview", "OSI layers, TCP vs UDP, IP or DNS basics"),
+        ("Time Complexity", "Big-O of a short loop or common algorithm"),
+    ]
+    BANNED = ("highlight", "underline", "bold", "italic", "image", "figure", "diagram", "passage", "below", "graph")
+    no = st["quiz_no"] + 1
+    label, ask = QUIZ_TOPICS[(no - 1) % len(QUIZ_TOPICS)]
+    prompt = f"""You write ONE placement quiz question for Indian freshers (Telegram quiz poll).
+Category: {label}
+Ask about: {ask}
+Level: campus placement test, solvable in under 60 seconds.
+
+STRICT RULES
+- Telegram shows PLAIN TEXT only. Never write "highlighted", "underlined", "bold", "below", "figure", "passage".
+  To point at a word, write it in CAPITALS or inside quotes.
+- Question: max 160 characters, direct. For code, write it inline separated by ; e.g. x=[1,2,3]; print(x[-1]*2)
+- Exactly 4 options, each max 40 characters, all different, only ONE correct. Wrong options = common mistakes.
+- First solve it step by step in "working", then re-check the correct option matches the working.
+- explanation: max 150 characters, shows the quick method.
+- Write a fresh question, do not copy a real past paper.
+
+Return ONLY JSON:
+{{"working": "...", "question": "...", "options": ["...","...","...","..."], "correct_index": 0, "explanation": "..."}}"""
+    if DRY_RUN and not GEMINI_API_KEY:
+        q = {"question": "x=[1,2,3]; print(x[-1]*2)", "options": ["6", "2", "3", "Error"], "correct_index": 0,
+             "explanation": "x[-1] is the last item 3, and 3*2 = 6."}
+        model = "dry-run"
+    else:
+        q = model = None
+        from google import genai
+        from google.genai import types
+        client = genai.Client(api_key=GEMINI_API_KEY)
+        last = None
+        for m in [GEMINI_MODEL] + FALLBACK_MODELS:
+            for _ in range(2):
+                try:
+                    txt = client.models.generate_content(model=m, contents=prompt,
+                                                         config=types.GenerateContentConfig(temperature=0.5)).text or ""
+                    cand = json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
+                    question = re.sub(r"\s+", " ", str(cand["question"])).strip()
+                    opts = [re.sub(r"\s+", " ", str(o)).strip() for o in cand["options"]]
+                    ci = int(cand["correct_index"])
+                    if (len(opts) != 4 or len({o.lower() for o in opts}) != 4 or not 0 <= ci <= 3 or not question
+                            or len(question) > 220 or any(not o or len(o) > 60 for o in opts)
+                            or any(b in question.lower() for b in BANNED)):
+                        raise ValueError("quiz rejected (shape/length/banned word)")
+                    q, model = cand, m
+                    break
+                except Exception as e:
+                    last = e
+                    time.sleep(8)
+            if q:
+                break
+        if not q:
+            print(f"[WARN] Quiz failed: {last}")
+            return None
+    opts = [re.sub(r"\s+", " ", str(o)).strip() for o in q["options"]]
+    correct = opts[int(q["correct_index"])]
+    random.shuffle(opts)
+    expl = str(q.get("explanation", "")).strip()[:170]
+    print(f"[QUIZ] by {model} | #{no} | {label}")
+
+    def commit():
+        st["quiz_no"] = no
+    return {"kind": "quiz", "label": f"Quiz #{no} ({label})", "card": None, "text": None, "commit": commit,
+            "quiz": {"question": f"🧠 Placement Quiz #{no} | {label}\n\n{re.sub(chr(10), ' ', str(q['question']))}"[:300],
+                     "options": opts, "correct": opts.index(correct),
+                     "explanation": (expl + " | Daily jobs: meganaukri.in")[:200]}}
+
+
+def override_plan(st):
+    base = os.path.join(OVERRIDE_DIR, TODAY.isoformat())
+    if not os.path.exists(base + ".md"):
+        return None
+    raw = open(base + ".md", encoding="utf-8").read().strip()
+    hook = None
+    m = re.match(r"^hook:\s*(.+)\n", raw)
+    if m:
+        hook, raw = m.group(1).strip(), raw[m.end():].strip()
+    img = next((base + e for e in (".png", ".jpg", ".jpeg") if os.path.exists(base + e)), None)
+    card = img or (("MegaNaukri", hook, "custom") if hook else None)
+    return {"kind": "override", "label": f"Your own post ({TODAY.isoformat()}.md)", "card": card,
+            "text": render_body(raw), "commit": lambda: None}
+
+
+# ---------------------------------------------------------------- planning
+WEEKDAY_TYPE = {0: "career", 1: "quiz", 2: "resource", 3: "career", 4: "quiz", 5: "weekend", 6: "poll"}
+
+
+def make_plan(st):
+    p = None if FORCE_TYPE else override_plan(st)
+    if p:
+        return p
+    kind = FORCE_TYPE or WEEKDAY_TYPE[TODAY.weekday()]
+    tries = {"career": ["career", "quiz"], "quiz": ["quiz", "career"], "resource": ["resource", "career", "quiz"],
+             "weekend": ["weekend", "career", "quiz"], "poll": ["poll"]}[kind]
+    pillar = poll_winner(st) if (kind == "career" and TODAY.weekday() == 0) else None
+    for k in tries:
+        try:
+            p = {"career": lambda: career_plan(st, pillar), "quiz": lambda: quiz_plan(st),
+                 "resource": lambda: resource_plan(st), "weekend": lambda: weekend_plan(st),
+                 "poll": lambda: poll_plan(st)}[k]()
+        except Exception as e:
+            print(f"[WARN] {k} failed: {e}")
+            p = None
+        if p:
+            if k != kind:
+                print(f"[INFO] '{kind}' not possible today, posting '{k}' instead.")
+            return p
+    return None
+
+
+def preview_next_week(st):
+    """Saturday: tell Kunal what goes out next week (nothing is consumed)."""
+    bank = [p for p in parse_bank(CAREER_FILE) if p["id"] not in st["used_career"]]
+    res = [r for r in parse_bank(RESOURCE_FILE)
+           if r["id"] not in st["used_resources"] and r["fields"].get("status", "").lower() == "ready"]
+    no = st["career_no"]
+    d = TODAY + timedelta(days=2)  # Monday
+    lines = ["📅 MegaNaukri 9 PM plan for next week", "",
+             f"Mon {d.strftime('%d %b')}: Career Intelligence #{no} (topic = Sunday poll winner)",
+             f"Tue: Placement Quiz",
+             f"Wed: " + (f"Free Resource: {res[0]['fields'].get('title', res[0]['id'])}" if res
+                         else f"Career Intelligence (no resource marked ready)"),
+             f"Thu: Career Intelligence #{no + 1}: " + (plain_hook(bank[1]['fields'].get('hook', '')) if len(bank) > 1 else "⚠️ bank empty"),
+             "Fri: Placement Quiz", "Sat: Weekend Apply List", "Sun: Tum Decide Karo poll", "",
+             f"Career posts left in bank: {len(bank)} | Resources ready: {len(res)}",
+             "Want your own post on a day? Add content/override/YYYY-MM-DD.md in GitHub."]
+    if len(bank) < LOW_BANK:
+        lines += ["", "⚠️ Career bank is low. Ask Claude for next month's batch."]
+    admin_note("\n".join(lines))
+
+
+# ---------------------------------------------------------------- main
 def main():
     ids = chat_ids()
     if not BOT_TOKEN or not ids:
         print("[INFO] Telegram secrets not set. Nothing to do.")
         return
-    is_sunday = TODAY.weekday() == 6
-    try:
-        text = weekly_message() if is_sunday else closing_soon_message()
-    except Exception as e:
-        print(f"[WARN] Could not build job message: {e}")
-        text = None
-    quiz = gemini_quiz()
-    if not text and not quiz:
-        print("[FATAL] Nothing to post (no message, quiz failed).")
+    st = load_state()
+    plan = make_plan(st)
+    if not plan:
+        admin_note("⚠️ MegaNaukri 9 PM: nothing could be posted tonight (all options failed). Check GitHub Actions log.")
+        save_state(st)
         sys.exit(1)
+    print(f"[PLAN] {TODAY} {TODAY.strftime('%A')}: {plan['label']}")
 
-    sent, failed = 0, []
+    card = plan.get("card")
+    photo = None
+    if isinstance(card, str):
+        photo = card
+    elif card and card[1]:
+        from cards import make_card
+        photo = make_card(card[0], card[1], card[2], CARD_PATH)
+
+    text = plan.get("text")
+    if text and utf16_len(text) > 4096:
+        text = text[:3900] + "\n\n🌐 https://meganaukri.in"
+    caption_mode = bool(photo and text and utf16_len(text) <= 1024)
+
+    if DRY_RUN:
+        print("=" * 60)
+        print(f"[DRY RUN] photo: {photo} | caption_mode: {caption_mode}")
+        print(text or json.dumps(plan.get("quiz") or plan.get("poll"), ensure_ascii=False, indent=1))
+        print("=" * 60)
+        plan["commit"]()
+        print(f"[DRY RUN] state after: career_no={st['career_no']} quiz_no={st['quiz_no']} used={st['used_career'][-3:]}")
+        return
+
+    bc = Broadcaster()
+    poll_msgs, ok_n, failed = {}, 0, []
     for i, cid in enumerate(ids):
         if i:
             time.sleep(GAP_SECONDS)
-        ok_all = True
-        if text:
+        errs = []
+        if photo:
+            ok, res = bc.photo(cid, photo, text if caption_mode else "")
+            if not ok:
+                errs.append(f"photo: {res}")
+        if text and not caption_mode:
             ok, err = send(cid, text)
             if not ok:
-                ok_all = False
-                failed.append((cid, "text: " + err))
-            time.sleep(1)
-        if quiz:
-            ok, err = send_quiz(cid, quiz)
+                errs.append(f"text: {err}")
+        if plan.get("quiz"):
+            qz = plan["quiz"]
+            ok, res = tg("sendPoll", chat_id=cid, question=qz["question"], options=json.dumps(qz["options"]),
+                         type="quiz", correct_option_id=qz["correct"], is_anonymous=True, explanation=qz["explanation"])
             if not ok:
-                ok_all = False
-                failed.append((cid, "quiz: " + err))
-        sent += ok_all
-        print(f"[{'SENT' if ok_all else 'PARTIAL'}] {cid}")
+                errs.append(f"quiz: {res}")
+        if plan.get("poll"):
+            pl = plan["poll"]
+            ok, res = tg("sendPoll", chat_id=cid, question=pl["question"], options=json.dumps(pl["options"]),
+                         is_anonymous=True)
+            if ok:
+                poll_msgs[cid] = res["message_id"]
+            else:
+                errs.append(f"poll: {res}")
+        if errs:
+            failed.append((cid, "; ".join(errs)))
+            print(f"[FAILED] {cid} -> {'; '.join(errs)}")
+        else:
+            ok_n += 1
+            print(f"[SENT] {cid}")
+
+    if ok_n:
+        plan["commit"]()
+        if poll_msgs:
+            st["poll"] = {"sent": TODAY.isoformat(), "messages": poll_msgs}
+    st["log"].append(f"{TODAY} {plan['label']} -> {ok_n}/{len(ids)}")
+
+    if TODAY.weekday() == 5:
+        preview_next_week(st)
+    left = plan.get("left")
+    if left is not None and left < LOW_BANK and TODAY.weekday() != 5:
+        admin_note(f"⚠️ Only {left} Career Intelligence posts left in the bank. Ask Claude for next month's batch.")
+    save_state(st)
 
     print("\n========== NIGHT POST SUMMARY ==========")
-    print(f"Type: {'Weekly recap' if is_sunday else 'Closing soon'} {'(posted)' if text else '(none today)'} | "
-          f"Quiz: {quiz['topic'] if quiz else 'skipped'}")
-    print(f"Channels: {len(ids)} | Fully sent: {sent} | Problems: {len(failed)}")
+    print(f"Posted: {plan['label']} | Channels: {len(ids)} | OK: {ok_n} | Problems: {len(failed)}")
     for cid, err in failed:
         print(f"- {cid}: {err}")
     print("========================================")
-    if sent == 0:
+    if ok_n == 0:
         sys.exit(1)
 
 
