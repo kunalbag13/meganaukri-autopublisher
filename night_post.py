@@ -116,12 +116,8 @@ def parse_bank(path):
 
 
 def render_body(body):
-    """'**Heading**' lines -> Telegram unicode bold. Everything else as written."""
-    out = []
-    for line in body.splitlines():
-        m = re.match(r"^\*\*(.+)\*\*\s*$", line.strip())
-        out.append(bold(m.group(1)) if m else line)
-    return "\n".join(out)
+    """'**text**' anywhere in a line -> Telegram unicode bold. Everything else as written."""
+    return re.sub(r"\*\*(.+?)\*\*", lambda m: bold(m.group(1)), body)
 
 
 def plain_hook(hook):
@@ -411,6 +407,21 @@ def publish_resource_page(r, st):
         return None
 
 
+def weekend_card(n, companies):
+    """Premium blue card on the fixed 3D background (content/cards/raw/weekend.jpg)."""
+    raw = os.path.join(HERE, "content", "cards", "raw", "weekend.jpg")
+    if not os.path.exists(raw):
+        return None
+    try:
+        from card_maker import make
+        return make(raw, CARD_PATH, "Weekend Apply List", f"*{n} jobs* from this week are still open.",
+                    "Links re-checked today. Apply before Monday.", TODAY.strftime("%d %b"),
+                    "Hiring this week", companies, theme="blue")
+    except Exception as e:
+        print(f"[WARN] weekend card failed ({e})")
+        return None
+
+
 def weekend_plan(st):
     posts = recent_posts(7)
     rows = []
@@ -447,8 +458,16 @@ def weekend_plan(st):
     while utf16_len(msg) > 4000 and n > 3:
         n -= 1
         msg = build(n)
+    companies = []
+    for _, p in rows[:n]:
+        c = short_title(p).split("|")[0].strip()
+        c = re.split(r"\s+(?:Hiring|Off Campus|Recruitment)\b", c)[0]
+        c = " ".join(c.split()[:3])
+        if c and c not in companies:
+            companies.append(c)
     return {"kind": "weekend", "label": f"Weekend Apply List ({n} jobs)",
-            "card": ("Weekend Apply List", f"*{n} jobs* from this week are still open. Apply before Monday.", "weekend"),
+            "card": weekend_card(n, companies[:3]) or ("Weekend Apply List", f"*{n} jobs* from this week are still open. Apply before Monday.", "weekend"),
+            "media_key": f"weekend-{TODAY.isoformat()}",
             "text": msg, "commit": lambda: None}
 
 

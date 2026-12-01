@@ -259,7 +259,8 @@ def footer(img):
     img.alpha_composite(l)
 
 
-THEMES = {"orange": ((255, 122, 26), (255, 196, 70)), "green": ((34, 197, 94), (134, 239, 172))}
+THEMES = {"orange": ((255, 122, 26), (255, 196, 70)), "green": ((34, 197, 94), (134, 239, 172)),
+          "blue": ((59, 130, 246), (125, 211, 252))}
 
 
 def make(raw_path, out_path, label, hook, sub="", tag="", box="", points=(), chip_text="", shift=40, chip_pos=None,
