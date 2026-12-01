@@ -105,9 +105,10 @@ seo_desc: 30 common HR interview questions for freshers with honest sample answe
 hook: *30 HR questions* with sample answers
 card_sub: Honest answers in 60 seconds.
 card_box: Covers questions on
-card_points: Strengths, weakness, why us|Salary, shifts, bond|Gaps and projects
+card_points: Sample answer for each|Salary, shifts, bond|STAR + interview checklist
 card_tag: Interview
 page: res-004.html
+files: MegaNaukri_30_HR_Interview_Questions.pdf, MegaNaukri_30_HR_Interview_Questions.docx
 categories: 11, 55
 status: ready
 
@@ -116,7 +117,8 @@ HR rounds are not about perfect English. They check if you are honest, clear abo
 **What you get**
 ✅ 30 real HR questions freshers face
 ✅ What HR is checking + how to answer
+✅ A ready sample answer for every question
 ✅ Tricky ones: salary, shifts, bond, education gap
-✅ STAR method for "tell me about a time" questions
+✅ STAR method + night-before-interview checklist
 
-Read once before every interview.
+📄 Printable 5-page guide (Google Docs, Word, PDF). Read once before every interview.
