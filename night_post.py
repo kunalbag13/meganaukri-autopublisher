@@ -324,11 +324,13 @@ def career_plan(st, pillar=None):
 
 def resource_plan(st):
     ready = [r for r in parse_bank(RESOURCE_FILE)
-             if r["id"] not in st["used_resources"] and r["fields"].get("status", "").lower() == "ready"
-             and r["fields"].get("from", "") <= TODAY.isoformat()]  # optional "from: YYYY-MM-DD"
+             if r["id"] not in st["used_resources"] and r["fields"].get("status", "").lower() == "ready"]
     if not ready:
         return None
-    r = ready[0]
+    r = ready[0]  # strictly in file order
+    if r["fields"].get("from", "") > TODAY.isoformat():  # optional "from: YYYY-MM-DD" = not before this date
+        print(f"[INFO] next resource {r['id']} starts {r['fields']['from']}")
+        return None
     f = r["fields"]
     url = f.get("url") or st["resource_urls"].get(r["id"])
     if not url and f.get("page"):  # publish the website page first, then link it
