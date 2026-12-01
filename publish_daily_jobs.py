@@ -51,11 +51,16 @@ GEMINI_GAP_SECONDS = 13  # free tier = 5 requests/minute
 # Job portals: latest jobs are read from their RSS feeds (free, no Google Search quota needed)
 # Job portals (WordPress sites). Script reads their latest posts via the WordPress REST API
 # (20-30 posts) and falls back to the RSS /feed/ (~10 posts) if REST is blocked.
-# Tested 01-Dec-2026: freshershunt, fresheroffcampus, freshersvoice post official company links.
+# Tested 01-Dec-2026 (active + official company links): fresheroffcampus, freshershunt,
+# findmyjobss, freshersvoice, freshersdunia, fresheroffcamp. Rejected: fresheropenings, apuzz
+# (no posts for weeks), jobcore (very few posts), fresherslaunch (not WordPress), freshersworld (blocks GitHub).
 FEED_URLS = [u.strip() for u in (os.environ.get("FEED_URLS", "").strip() or ",".join([
     "https://www.fresheroffcampus.com/feed/",
     "https://freshershunt.in/feed/",
+    "https://findmyjobss.com/feed/",
     "https://www.freshersvoice.com/feed/",
+    "https://freshersdunia.in/feed/",
+    "https://fresheroffcamp.in/feed/",
     "https://jobsnet.in/feed/",
     "https://commonjobs.in/feed/",
     "https://offcampusjobs4u.com/feed/",
@@ -414,6 +419,8 @@ BLOCK_DOMAINS = [
     # job boards are not the company's official page
     "naukri.com", "indeed.", "foundit.", "monsterindia", "shine.com", "glassdoor", "linkedin.com/jobs",
     "timesjobs", "apna.co", "workindia", "hirist.", "instahyre", "cutshort",
+    # link shorteners / ad links hide the real page
+    "tinyurl.com", "bit.ly", "cutt.ly", "shorturl", "rb.gy", "is.gd", "linktr.ee",
 ]
 
 
