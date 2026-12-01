@@ -82,6 +82,7 @@ card_box: Templates inside
 card_points: LinkedIn referral asks|Cold email to HR|Follow-up + thank-you
 card_tag: Referral
 page: res-003.html
+files: MegaNaukri_Referral_Email_Templates.docx, MegaNaukri_Referral_Email_Templates.pdf
 categories: 54, 52
 status: ready
 
@@ -94,7 +95,7 @@ status: ready
 ✅ Cold email to HR
 ✅ Thank-you, status check and after-rejection emails
 
-Copy, fill the brackets, send.
+📄 Get them as a Google Doc / Word file with 2 filled examples, where to find the right people and mistakes to avoid.
 
 === res-004 | guide
 title: 30 HR Interview Questions with Sample Answers for Freshers
