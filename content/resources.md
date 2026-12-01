@@ -12,6 +12,8 @@
 #              {{res:res-001}} = link to an earlier resource page)
 #   files:     files to upload, comma separated
 #   from:      (optional) first date it may go out, YYYY-MM-DD
+#   categories: WordPress category IDs (55 Placement Prep, 56 Resume & CV, 57 Aptitude & Materials,
+#               11 Placement Materials, 52 Career Intelligence, 54 Career Guides, 53 Hiring Insights)
 #   status:    ready | planned
 #   (blank line, then the Telegram teaser text, **Heading** = bold)
 
@@ -28,6 +30,7 @@ card_tag: Resume Kit
 page: res-001.html
 files: MegaNaukri_Sample_1_Software_Developer_Fresher_Modern.docx, MegaNaukri_Sample_2_Data_Analyst_Fresher_Modern.docx, MegaNaukri_Sample_3_IT_Support_NonCoding_Fresher_Modern.docx, MegaNaukri_Sample_4_Experienced_1-3_Years_Modern.docx, MegaNaukri_Sample_1_Software_Developer_Fresher_Classic.docx, MegaNaukri_Blank_Template_Modern.docx, MegaNaukri_Blank_Template_Classic.docx, MegaNaukri_Resume_Cheat_Sheet.docx, MegaNaukri_Resume_Kit_Preview.pdf
 from: 2026-12-09
+categories: 56, 55
 status: ready
 
 Most fresher resumes get skipped because the top of the page does not match the job. So we made a complete resume kit, free.
@@ -52,6 +55,7 @@ card_box: The checklist covers
 card_points: Top section + summary|Skills and projects|Format + final checks
 card_tag: Resume
 page: res-002.html
+categories: 56, 55
 status: ready
 
 Small mistakes get resumes skipped: a broken LinkedIn link, a skill you cannot explain, a design ATS cannot read.
@@ -76,6 +80,7 @@ card_box: Templates inside
 card_points: LinkedIn referral asks|Cold email to HR|Follow-up + thank-you
 card_tag: Referral
 page: res-003.html
+categories: 54, 52
 status: ready
 
 "Sir please refer me" gets ignored. A specific message with the Job ID and one real proof gets read.
@@ -100,6 +105,7 @@ card_box: Covers questions on
 card_points: Strengths, weakness, why us|Salary, shifts, bond|Gaps and projects
 card_tag: Interview
 page: res-004.html
+categories: 11, 55
 status: ready
 
 HR rounds are not about perfect English. They check if you are honest, clear about the role, and likely to stay.

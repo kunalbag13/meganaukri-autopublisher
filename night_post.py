@@ -384,14 +384,16 @@ def publish_resource_page(r, st):
             m.group(1), "https://meganaukri.in/category/placement-materials/"), html_body)
         if "{{" in html_body:
             raise ValueError("unfilled {{...}} placeholder left in page")
-        cats = wp("GET", "categories", params={"search": "placement", "per_page": 20})
-        cat = next((c["id"] for c in cats if "placement" in c["slug"]), None)
+        cat_ids = [int(x) for x in re.findall(r"\d+", f.get("categories", ""))]  # explicit IDs from resources.md
+        if not cat_ids:
+            cats = wp("GET", "categories", params={"slug": "placement-materials"})
+            cat_ids = [c["id"] for c in cats][:1]
         body = {"title": f.get("title", r["id"]), "content": html_body, "status": "publish",
                 "slug": f.get("slug", r["id"]),
                 "meta": {"rank_math_title": f.get("seo_title", ""), "rank_math_description": f.get("seo_desc", ""),
                          "rank_math_focus_keyword": f.get("seo_title", "").split(":")[0].split("(")[0].strip()}}
-        if cat:
-            body["categories"] = [cat]
+        if cat_ids:
+            body["categories"] = cat_ids
         if os.environ.get("WP_AUTHOR_ID"):
             body["author"] = int(os.environ["WP_AUTHOR_ID"])
         try:
