@@ -15,31 +15,31 @@
 #   status:    ready | planned
 #   (blank line, then the Telegram teaser text, **Heading** = bold)
 
-=== res-001 | template
-title: ATS-Friendly Fresher Resume Template (Free Word + PDF Download)
-slug: ats-friendly-fresher-resume-template
-seo_title: Free ATS Resume Template for Freshers (Word + PDF)
-seo_desc: Download a free one-page ATS-friendly resume template for freshers in Word and PDF, with a summary formula, bullet formula and step-by-step filling guide.
-hook: Free *ATS-friendly* fresher resume template
-card_sub: One page. Word + PDF. Fill in 15 minutes.
-card_box: Inside the template
-card_points: Summary formula|Project bullet formula|Step-by-step guide
-card_tag: Resume
+=== res-001 | kit
+title: Free Fresher Resume Kit: 4 Sample Resumes + 2 Templates + Cheat Sheet (Word & Google Docs)
+slug: free-fresher-resume-kit-templates
+seo_title: Free Fresher Resume Kit: Samples + Templates (Word)
+seo_desc: Free fresher resume kit: 4 filled sample resumes (developer, data analyst, IT support, experienced), 2 ATS-friendly templates and a cheat sheet in Word and Google Docs.
+hook: Free *Fresher Resume Kit*: 4 samples + 2 templates
+card_sub: Editable Word + Google Docs. One page, ATS-friendly.
+card_box: Inside the kit
+card_points: 4 filled sample resumes|Modern + Classic templates|1-page cheat sheet
+card_tag: Resume Kit
 page: res-001.html
-files: MegaNaukri_ATS_Fresher_Resume_Template.docx, MegaNaukri_ATS_Fresher_Resume_Template.pdf
+files: MegaNaukri_Sample_1_Software_Developer_Fresher_Modern.docx, MegaNaukri_Sample_2_Data_Analyst_Fresher_Modern.docx, MegaNaukri_Sample_3_IT_Support_NonCoding_Fresher_Modern.docx, MegaNaukri_Sample_4_Experienced_1-3_Years_Modern.docx, MegaNaukri_Sample_1_Software_Developer_Fresher_Classic.docx, MegaNaukri_Blank_Template_Modern.docx, MegaNaukri_Blank_Template_Classic.docx, MegaNaukri_Resume_Cheat_Sheet.docx, MegaNaukri_Resume_Kit_Preview.pdf
 from: 2026-12-09
 status: ready
 
-Most fresher resumes get skipped because the top of the page does not match the job. This one-page template fixes that.
+Most fresher resumes get skipped because the top of the page does not match the job. So we made a complete resume kit, free.
 
 **What you get**
-✅ Word file you can edit (MS Word / Google Docs / WPS)
-✅ One column, no tables or icons, so ATS can read it
-✅ Ready Summary formula + project bullet formula
-✅ Page 2 = how to fill it in 15 minutes
+✅ 4 filled sample resumes: Software Developer, Data Analyst, IT Support / Non-coding, 1-3 yrs Experienced
+✅ 2 blank templates: Modern + Classic
+✅ 1-page cheat sheet: action verbs, role keywords, before/after bullets
+✅ Editable in Word AND Google Docs (works on mobile)
+✅ One page, ATS-friendly, no sign-up
 
-**Do not add**
-❌ Photo, date of birth, father's name, hobbies, "Declaration"
+Pick the sample closest to your role, copy the style, put your own true details.
 
 === res-002 | checklist
 title: Resume Mistakes Checklist: 25 Checks Before You Apply
