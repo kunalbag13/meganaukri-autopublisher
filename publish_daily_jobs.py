@@ -49,12 +49,17 @@ MAX_GEMINI_ATTEMPTS = 40  # all tries incl. failures (overload 503s etc.)
 GEMINI_GAP_SECONDS = 13  # free tier = 5 requests/minute
 
 # Job portals: latest jobs are read from their RSS feeds (free, no Google Search quota needed)
-FEED_URLS = [u.strip() for u in os.environ.get("FEED_URLS", ",".join([
+# Job portals (WordPress sites). Script reads their latest posts via the WordPress REST API
+# (20-30 posts) and falls back to the RSS /feed/ (~10 posts) if REST is blocked.
+# Tested 01-Dec-2026: freshershunt, fresheroffcampus, freshersvoice post official company links.
+FEED_URLS = [u.strip() for u in (os.environ.get("FEED_URLS", "").strip() or ",".join([
+    "https://www.fresheroffcampus.com/feed/",
+    "https://freshershunt.in/feed/",
+    "https://www.freshersvoice.com/feed/",
     "https://jobsnet.in/feed/",
     "https://commonjobs.in/feed/",
     "https://offcampusjobs4u.com/feed/",
     "https://www.freshersnow.com/feed/",
-    "https://www.freshersworld.com/feed/",
 ])).split(",") if u.strip()]
 FEED_MAX_AGE_DAYS = 4
 
@@ -406,6 +411,9 @@ ATS_HINTS = [
 BLOCK_DOMAINS = [
     "whatsapp", "telegram", "t.me", "instagram", "facebook", "twitter", "x.com", "linkedin.com/company",
     "youtube", "google.com", "goo.gl", "play.google", "pinterest", "wa.me", "bit.ly/join",
+    # job boards are not the company's official page
+    "naukri.com", "indeed.", "foundit.", "monsterindia", "shine.com", "glassdoor", "linkedin.com/jobs",
+    "timesjobs", "apna.co", "workindia", "hirist.", "instahyre", "cutshort",
 ]
 
 
@@ -422,6 +430,32 @@ BIG_COMPANIES = [
 def is_big_company(title):
     t = f" {title.lower()} "
     return any(f" {b.strip()} " in t or t.find(f" {b.strip()}") >= 0 for b in BIG_COMPANIES)
+
+
+def fetch_wp_rest(feed_url):
+    """Latest 30 posts via WordPress REST API (more than RSS). Returns None if not available."""
+    from email.utils import parsedate_to_datetime  # noqa: F401 (keeps import style)
+    base = feed_url.split("/feed")[0].rstrip("/")
+    try:
+        r = requests.get(f"{base}/wp-json/wp/v2/posts", headers=HEADERS, timeout=25,
+                         params={"per_page": 30, "_fields": "date_gmt,link,title"})
+        if r.status_code != 200:
+            return None
+        data = r.json()
+        if not isinstance(data, list):
+            return None
+    except Exception:
+        return None
+    items = []
+    for p in data:
+        title = html.unescape(re.sub(r"<[^>]+>", "", (p.get("title") or {}).get("rendered", ""))).strip()
+        try:
+            pub = datetime.strptime(p.get("date_gmt", ""), "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+        except Exception:
+            pub = None
+        if title and p.get("link"):
+            items.append({"title": title, "link": p["link"], "published": pub})
+    return items
 
 
 def parse_feed(feed_url):
@@ -491,8 +525,12 @@ def discover_jobs_from_feeds(existing_posts):
     found = []
     for feed in FEED_URLS:
         try:
-            items = parse_feed(feed)
-            print(f"[FEED] {feed} -> {len(items)} items")
+            items = fetch_wp_rest(feed)
+            how = "REST"
+            if not items:
+                items = parse_feed(feed)
+                how = "RSS"
+            print(f"[FEED] {feed} -> {len(items)} items ({how})")
         except Exception as e:
             print(f"[FEED] {feed} skipped: {e}")
             continue
@@ -1147,10 +1185,16 @@ def main():
             print(f"- {name} => {reason}")
     print("=============================================")
 
-    # Fail workflow only if 0 posts could be published (so GitHub emails you)
+    # Fail (-> GitHub email) only when something is really broken.
+    # "0 posts because every job was already posted / closed" is a normal quiet day, not an error.
     if len(published) == 0:
-        print("[FATAL] 0 verified posts published. Failing workflow to alert owner.")
-        sys.exit(1)
+        reasons = " ".join(r for _, r in skipped).lower()
+        broken = (not candidates) or any(x in reasons for x in (
+            "gemini error", "all gemini models failed", "generation/publish error", "401", "403 forbidden"))
+        if broken:
+            print("[FATAL] 0 posts published because of an error (see reasons above). Failing workflow to alert owner.")
+            sys.exit(1)
+        print("[INFO] No NEW verified jobs today (all were duplicates / closed / blocked). Nothing to publish. Run marked OK.")
 
 
 if __name__ == "__main__":
