@@ -1,0 +1,24 @@
+name: Admin ping (test Kunal's personal Telegram)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tests/admin_ping.txt'
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send test message to ADMIN_CHAT_ID
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN: ${{ secrets.ADMIN_CHAT_ID }}
+        run: |
+          if [ -z "$ADMIN" ]; then echo "ADMIN_CHAT_ID secret is empty"; exit 1; fi
+          curl -s -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${ADMIN}" \
+            --data-urlencode "text=✅ MegaNaukri bot test: alerts aur Saturday preview ab yahin aayenge." \
+            | tee out.json
+          grep -q '"ok":true' out.json
