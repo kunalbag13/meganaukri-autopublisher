@@ -307,6 +307,7 @@ def career_plan(st, pillar=None):
     hook = pick["fields"].get("hook", "")
     text = "\n".join([f"🔥 {bold(f'Career Intelligence #{no}')}", "", bold(plain_hook(hook)), "",
                       render_body(pick["body"]), "",
+                      "{{WEB}}",
                       "💾 Save this post. Share it with one friend who is job hunting."] + footer())
 
     def commit():
@@ -315,7 +316,78 @@ def career_plan(st, pillar=None):
     return {"kind": "career", "label": f"Career Intelligence #{no} ({pick['id']}, {pick['tag']})",
             "card": numbered_card(pick, no) or ready_card(pick["id"]) or (f"Career Intelligence #{no}", hook, "career"),
             "text": text, "commit": commit, "media_key": f"{pick['id']}-n{no}",
-            "left": len(bank) - 1}
+            "left": len(bank) - 1,
+            "web": {"title": plain_hook(hook), "label": f"Career Intelligence #{no}", "body": pick["body"],
+                    "slug": re.sub(r"[^a-z0-9]+", "-", plain_hook(hook).lower()).strip("-")[:70],
+                    "categories": [54, 52], "key": pick["id"]}}
+
+
+def body_to_html(label, body):
+    """career.md body -> simple styled HTML for meganaukri.in."""
+    E = html.escape
+    out = [f'<p style="display:inline-block;background:#fff4ec;color:#e8590c;font-weight:800;padding:4px 12px;'
+           f'border-radius:999px;font-size:14px;">🔥 {E(label)}</p>']
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", body) if b.strip()]
+    copy_next = False
+    for b in blocks:
+        lines = b.splitlines()
+        m = re.match(r"^\*\*(.+)\*\*$", lines[0].strip())
+        if m:
+            title = re.sub(r"^[^A-Za-z0-9]+", "", m.group(1)).strip()
+            out.append(f'<h2 style="color:#0f2a4a;border-left:5px solid #ff7a1a;padding-left:12px;">{E(title)}</h2>')
+            copy_next = "copy" in title.lower()
+            lines = lines[1:]
+            if not lines:
+                continue
+        bul = [l for l in lines if l.strip().startswith("•")]
+        if copy_next:
+            txt = "<br>".join(E(l) for l in lines)
+            out.append('<div style="background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:16px;'
+                       f'font-family:Consolas,monospace;line-height:1.6;">{txt}</div>')
+            copy_next = False
+        elif bul and len(bul) == len(lines):
+            out.append("<ul>" + "".join(f"<li>{E(l.strip().lstrip('•').strip())}</li>" for l in lines) + "</ul>")
+        else:
+            out.append("<p>" + "<br>".join(E(l) for l in lines) + "</p>")
+    out.append('<div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:16px;margin-top:20px;">'
+               '<p style="margin:0 0 8px;font-weight:700;">Get daily verified fresher jobs + a new career post every Mon & Thu:</p>'
+               '<a href="https://telegram.me/meganaukri" style="display:inline-block;background:#1778a8;color:#fff;padding:8px 14px;border-radius:9px;margin:4px;text-decoration:none;font-weight:700;">Telegram</a>'
+               '<a href="https://www.whatsapp.com/channel/0029Vb7Aot5GJP8AAbFgKH3F" style="display:inline-block;background:#0f7a3d;color:#fff;padding:8px 14px;border-radius:9px;margin:4px;text-decoration:none;font-weight:700;">WhatsApp</a>'
+               '<a href="https://www.instagram.com/offcampusjob/" style="display:inline-block;background:#c13584;color:#fff;padding:8px 14px;border-radius:9px;margin:4px;text-decoration:none;font-weight:700;">Instagram</a></div>')
+    out.append('<p>More: <a href="https://meganaukri.in/category/career-intelligence/">Career Intelligence</a> | '
+               '<a href="https://meganaukri.in/category/jobs/offcampus-jobs/">Off-campus jobs</a> | '
+               '<a href="https://meganaukri.in/category/placement-prep/">Placement prep</a></p>')
+    return "\n".join(out)
+
+
+def publish_web_post(web, card_path, st):
+    """Career post -> meganaukri.in (Career Intelligence > Career Guides), card as featured image. Returns link."""
+    if DRY_RUN or not WP_USER:
+        return None
+    try:
+        media_id = None
+        if card_path and upload_media(card_path, f"{web['key']}-web", st):
+            media_id = st.get("media_ids", {}).get(f"{web['key']}-web.png")
+        first = re.sub(r"\s+", " ", re.sub(r"\*\*.+?\*\*", "", web["body"])).strip()
+        desc = (first[:150].rsplit(" ", 1)[0] + "...") if len(first) > 155 else first
+        body = {"title": web["title"], "slug": web["slug"], "status": "publish",
+                "content": body_to_html(web["label"], web["body"]), "categories": web["categories"],
+                "meta": {"rank_math_title": web["title"][:60], "rank_math_description": desc,
+                         "rank_math_focus_keyword": " ".join(web["title"].split()[:4])}}
+        if media_id:
+            body["featured_media"] = media_id
+        if os.environ.get("WP_AUTHOR_ID"):
+            body["author"] = int(os.environ["WP_AUTHOR_ID"])
+        try:
+            post = wp("POST", "posts", json=body)
+        except requests.HTTPError:
+            body.pop("meta", None)
+            post = wp("POST", "posts", json=body)
+        print(f"[WP] career post published: {post['link']}")
+        return post["link"]
+    except Exception as e:
+        print(f"[WARN] website copy of career post failed: {e}")
+        return None
 
 
 def resource_plan(st):
@@ -363,6 +435,7 @@ def wp_upload(path, st, key=None, ctype=None):
     r.raise_for_status()
     url = r.json().get("source_url")
     cache[key] = url
+    st.setdefault("media_ids", {})[key] = r.json().get("id")
     print(f"[WP] uploaded {os.path.basename(path)} -> {url}")
     return url
 
@@ -681,6 +754,9 @@ def main():
         photo = make_card(card[0], card[1], card[2], CARD_PATH)
 
     text = plan.get("text")
+    if text and "{{WEB}}" in text:
+        link = publish_web_post(plan["web"], photo, st) if plan.get("web") else None
+        text = text.replace("{{WEB}}", f"📖 {bold('Full post + templates:')} {link}\n" if link else "").replace("\n\n\n", "\n\n")
     if text and utf16_len(text) > 4096:
         text = text[:3900] + "\n\n🌐 https://meganaukri.in"
     caption_mode = bool(photo and text and utf16_len(text) <= 1024)
