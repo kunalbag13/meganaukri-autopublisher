@@ -65,7 +65,7 @@ POLL_OPTIONS = [
 ]
 
 DEFAULT_STATE = {"career_no": 15, "quiz_no": 0, "used_career": [], "used_resources": [],
-                 "resource_urls": {}, "poll": {}, "log": []}
+                 "resource_urls": {}, "media": {}, "poll": {}, "log": []}
 
 
 # ---------------------------------------------------------------- state & content
@@ -224,6 +224,31 @@ def still_open(url):
     return True if r.status_code == 200 else None
 
 
+def upload_media(path, key, st):
+    """Put the card on meganaukri.in (media library) so Telegram can show it above the text.
+    Same card is uploaded only once (URL remembered in state.json)."""
+    cache = st.setdefault("media", {})
+    if key and key in cache:
+        return cache[key]
+    if not WP_USER or DRY_RUN:
+        return None
+    name = (key or f"card-{TODAY.isoformat()}") + ".png"
+    try:
+        with open(path, "rb") as f:
+            r = requests.post(f"{WP_URL}/wp-json/wp/v2/media", auth=(WP_USER, WP_APP_PASSWORD), timeout=60,
+                              headers={"Content-Disposition": f'attachment; filename="{name}"', "Content-Type": "image/png"},
+                              data=f.read())
+        r.raise_for_status()
+        url = r.json().get("source_url")
+        if url and key:
+            cache[key] = url
+        print(f"[WP] card uploaded: {url}")
+        return url
+    except Exception as e:
+        print(f"[WARN] card upload failed ({e}); will send photo + text as 2 messages")
+        return None
+
+
 # ---------------------------------------------------------------- Telegram helpers
 def tg(method, **data):
     files = data.pop("files", None)
@@ -277,6 +302,12 @@ def admin_note(text):
 #                                   "text": str, "poll"/"quiz": dict}
 
 
+def ready_card(pid):
+    """Premium card made in the monthly batch (content/cards/<id>.png), if it exists."""
+    p = os.path.join(HERE, "content", "cards", pid + ".png")
+    return p if os.path.exists(p) else None
+
+
 def career_plan(st, pillar=None):
     bank = [p for p in parse_bank(CAREER_FILE) if p["id"] not in st["used_career"]]
     if not bank:
@@ -292,7 +323,8 @@ def career_plan(st, pillar=None):
         st["used_career"].append(pick["id"])
         st["career_no"] = no + 1
     return {"kind": "career", "label": f"Career Intelligence #{no} ({pick['id']}, {pick['tag']})",
-            "card": (f"Career Intelligence #{no}", hook, "career"), "text": text, "commit": commit,
+            "card": ready_card(pick["id"]) or (f"Career Intelligence #{no}", hook, "career"), "text": text, "commit": commit,
+            "media_key": pick["id"],
             "left": len(bank) - 1}
 
 
@@ -596,10 +628,14 @@ def main():
     if text and utf16_len(text) > 4096:
         text = text[:3900] + "\n\n🌐 https://meganaukri.in"
     caption_mode = bool(photo and text and utf16_len(text) <= 1024)
+    # Best look: ONE message = big image on top (link preview of the card on meganaukri.in) + full text below.
+    preview_url = None
+    if photo and text and not caption_mode and os.environ.get("PREVIEW_MODE", "on") != "off":
+        preview_url = upload_media(photo, plan.get("media_key"), st)
 
     if DRY_RUN:
         print("=" * 60)
-        print(f"[DRY RUN] photo: {photo} | caption_mode: {caption_mode}")
+        print(f"[DRY RUN] photo: {photo} | caption_mode: {caption_mode} | preview: {preview_url}")
         print(text or json.dumps(plan.get("quiz") or plan.get("poll"), ensure_ascii=False, indent=1))
         print("=" * 60)
         plan["commit"]()
@@ -612,11 +648,16 @@ def main():
         if i:
             time.sleep(GAP_SECONDS)
         errs = []
-        if photo:
+        if preview_url:
+            ok, res = tg("sendMessage", chat_id=cid, text=text, link_preview_options=json.dumps(
+                {"url": preview_url, "prefer_large_media": True, "show_above_text": True}))
+            if not ok:
+                errs.append(f"text+preview: {res}")
+        elif photo:
             ok, res = bc.photo(cid, photo, text if caption_mode else "")
             if not ok:
                 errs.append(f"photo: {res}")
-        if text and not caption_mode:
+        if text and not caption_mode and not preview_url:
             ok, err = send(cid, text)
             if not ok:
                 errs.append(f"text: {err}")

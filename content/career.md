@@ -7,12 +7,19 @@
 # Format of each post:
 #   === <id> | <pillar>            pillars: resume, replies, interview, safety, proof, strategy
 #   hook: text on the image card (*word* = orange colour)
+#   card_sub / card_box / card_points (a|b|c) / card_tag / card_chip: extra text on the premium card
+#   (illustration: content/cards/raw/<id>.jpg from Gemini -> python card_maker.py <id> -> content/cards/<id>.png)
 #   (blank line, then the Telegram text. A line in **double stars** becomes a bold heading.)
 #
 # To add posts: copy a block, give it a new id, write it. Keep each post under ~2500 characters.
 
 === ci-015 | resume
 hook: Your resume is not getting rejected. It is not getting *read*.
+card_sub: Fix the top third of your resume today.
+card_box: Top 1/3 should show
+card_points: Your target role|Skills from the job post|Proof: what you built
+card_tag: Resume
+card_chip: Not read. Skipped.
 
 Most fresher resumes are rejected in the first few seconds. Not because the student is weak, but because the top of the resume says nothing useful.
 
@@ -33,6 +40,12 @@ Open one job post you want. Write down 5 skills it asks for. Check if at least 3
 
 === ci-016 | replies
 hook: "Sir please refer me" gets *ignored*. Send this instead.
+card_sub: Make the referral a 30-second job for them.
+card_box: A good referral ask has
+card_points: Exact job link or Job ID|2 lines on why you fit|Resume link + polite exit
+card_tag: Referral
+card_chip: Seen. No reply.
+card_chip_pos: 540,885
 
 Employees get many referral requests every week. Most are one line with no job link, no resume and no reason. They are ignored because they create work for the employee.
 
@@ -53,6 +66,11 @@ Pick 1 company, find 3 employees on LinkedIn (same college or same city first), 
 
 === ci-017 | interview
 hook: "Tell me about yourself" is not your *biography*.
+card_shift: 110
+card_sub: Answer in 60 seconds, not 3 minutes.
+card_box: Use this order
+card_points: Present: who you are now|Past: 1-2 proofs|Future: why this role
+card_tag: Interview
 
 Most freshers start with their name, father's job, school marks and hobbies. The interviewer already has your resume. They want to know why you fit this job.
 
@@ -75,6 +93,11 @@ Write your answer using this structure. Say it out loud with a timer. Cut it unt
 
 === ci-018 | safety
 hook: If a company asks you for *money*, it is not a job.
+card_sub: Real companies never charge you to hire you.
+card_box: Before you share anything
+card_points: Job on official careers page|Email from company domain|Search: company + fraud
+card_tag: Safety
+card_chip: Pay ₹ to join? Scam.
 
 Fake job offers are rising, and freshers are the main target because they are hopeful and in a hurry.
 
@@ -99,6 +122,10 @@ Forward this post to one friend who is applying for jobs right now. This one mes
 
 === ci-019 | proof
 hook: No experience? Show *proof* instead.
+card_sub: One finished project beats 10 tutorials.
+card_box: Your README should show
+card_points: Problem it solves|Tech you used|Live link + screenshots
+card_tag: Projects
 
 "Experience required" scares freshers. But for fresher roles, what most recruiters really want is proof that you can do the work.
 
@@ -121,6 +148,10 @@ Pick your best project. Write this README for it today, even if the project is s
 
 === ci-020 | resume
 hook: Stop writing "hardworking team player". Write *results*.
+card_sub: Write actions and results, not adjectives.
+card_box: Every bullet point
+card_points: Action verb|What you did + tool|Result (only if true)
+card_tag: Resume
 
 Every fresher resume says "hardworking, quick learner, team player". So the recruiter skips those words completely.
 
@@ -144,6 +175,10 @@ Rewrite 3 bullets in your resume using the formula. Never add a number or result
 
 === ci-021 | interview
 hook: "Any questions for us?" Never say *no*.
+card_sub: Your last question is what they remember.
+card_box: Ask about
+card_points: A normal day in the team|Skills to learn before joining|How training works
+card_tag: Interview
 
 At the end of almost every interview, you get this question. Saying "No, everything is clear" ends the interview on a flat note.
 
@@ -164,6 +199,10 @@ Save this post. Pick your 2 questions and write them in your interview notes now
 
 === ci-022 | strategy
 hook: 100 applications, zero replies? Send *20* good ones.
+card_sub: Apply early, apply tailored, track everything.
+card_box: The 20-a-week system
+card_points: Apply in the first 1-2 days|Tailor summary + skills|Track and follow up
+card_tag: Strategy
 
 Mass-applying with the same resume everywhere feels productive but usually gives zero calls.
 
@@ -186,6 +225,10 @@ Make your tracking sheet now with these 5 columns. Add the last 5 jobs you appli
 
 === ci-023 | interview
 hook: "Why should we hire you?" Answer with *proof*, not adjectives.
+card_sub: Match + proof + value. Not adjectives.
+card_box: Your answer should show
+card_points: The 2 skills the job needs|Where you already used them|What you will do for them
+card_tag: Interview
 
 "Because I am hardworking and passionate" is what most freshers say. It sounds the same in every interview.
 
@@ -205,6 +248,10 @@ Take one job you applied to. Fill this structure for it and practise it once out
 
 === ci-024 | safety
 hook: Got an offer? Check these *5 things* before you say yes.
+card_sub: Read before you sign. Ask before you join.
+card_box: Check these first
+card_points: CTC vs monthly in-hand|Bond or service agreement|Never give original documents
+card_tag: Offer letter
 
 The excitement of a first offer makes freshers sign without reading. Some problems show up only after joining.
 
@@ -223,6 +270,10 @@ Save this post. Send it to a friend who just got an offer.
 
 === ci-025 | strategy
 hook: Rejected after the final round? Send *this* email.
+card_sub: A polite email keeps the door open.
+card_box: Send it right
+card_points: Within 24 hours|Thank them, ask for feedback|No arguing, no begging
+card_tag: Strategy
 
 Most freshers close the tab and move on. A short, polite email keeps the door open, and companies do sometimes come back when another candidate drops out.
 
@@ -242,6 +293,10 @@ Note down the questions you could not answer in your last interview. Those are y
 
 === ci-026 | proof
 hook: Your LinkedIn headline says "Student at XYZ". *Change it today.*
+card_sub: Recruiters search by role and skills.
+card_box: Headline formula
+card_points: Target role|2-3 key skills|Batch or proof
+card_tag: LinkedIn
 
 Recruiters search LinkedIn by skills and roles. "Student at XYZ College" matches no search.
 
