@@ -64,7 +64,7 @@ POLL_OPTIONS = [
     ("🛡️ Fake job / offer letter check", "safety"),
 ]
 
-DEFAULT_STATE = {"career_no": 15, "quiz_no": 0, "used_career": [], "used_resources": [],
+DEFAULT_STATE = {"career_no": 1, "quiz_no": 0, "used_career": [], "used_resources": [],
                  "resource_urls": {}, "media": {}, "poll": {}, "log": []}
 
 
