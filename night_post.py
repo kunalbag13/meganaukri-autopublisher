@@ -225,25 +225,9 @@ def still_open(url):
 
 
 def upload_media(path, key, st):
-    """Put the card on meganaukri.in (media library) so Telegram can show it above the text.
-    Same card is uploaded only once (URL remembered in state.json)."""
-    cache = st.setdefault("media", {})
-    if key and key in cache:
-        return cache[key]
-    if not WP_USER or DRY_RUN:
-        return None
-    name = (key or f"card-{TODAY.isoformat()}") + ".png"
+    """Put the card on meganaukri.in so Telegram can show it big above the text (uploaded once per key)."""
     try:
-        with open(path, "rb") as f:
-            r = requests.post(f"{WP_URL}/wp-json/wp/v2/media", auth=(WP_USER, WP_APP_PASSWORD), timeout=60,
-                              headers={"Content-Disposition": f'attachment; filename="{name}"', "Content-Type": "image/png"},
-                              data=f.read())
-        r.raise_for_status()
-        url = r.json().get("source_url")
-        if url and key:
-            cache[key] = url
-        print(f"[WP] card uploaded: {url}")
-        return url
+        return wp_upload(path, st, key=(key or f"card-{TODAY.isoformat()}") + ".png", ctype="image/png")
     except Exception as e:
         print(f"[WARN] card upload failed ({e}); will send photo + text as 2 messages")
         return None
@@ -308,11 +292,11 @@ def ready_card(pid):
     return p if os.path.exists(p) else None
 
 
-def numbered_card(post, no):
-    """Premium card with the real number (#N) printed on it, built tonight from the 3D illustration."""
+def numbered_card(post, no, label="Career Intelligence", theme="orange"):
+    """Premium card (3D illustration + text) built tonight, with the real number (#N) when given."""
     try:
         from card_maker import card_for
-        return card_for(post, CARD_PATH, f"Career Intelligence  #{no}")
+        return card_for(post, CARD_PATH, f"{label}  #{no}" if no else label, theme)
     except Exception as e:
         print(f"[WARN] numbered card failed ({e}), using the ready card")
         return None
@@ -340,7 +324,8 @@ def career_plan(st, pillar=None):
 
 def resource_plan(st):
     ready = [r for r in parse_bank(RESOURCE_FILE)
-             if r["id"] not in st["used_resources"] and r["fields"].get("status", "").lower() == "ready"]
+             if r["id"] not in st["used_resources"] and r["fields"].get("status", "").lower() == "ready"
+             and r["fields"].get("from", "") <= TODAY.isoformat()]  # optional "from: YYYY-MM-DD"
     if not ready:
         return None
     r = ready[0]
@@ -358,26 +343,64 @@ def resource_plan(st):
     def commit():
         st["used_resources"].append(r["id"])
     return {"kind": "resource", "label": f"Free Resource ({r['id']})",
-            "card": (f.get("card_label", "Free Resource"), f.get("hook", f.get("title", "")), "resource"),
-            "text": text, "commit": commit}
+            "card": numbered_card(r, None, "Free Resource", "green") or (f.get("card_label", "Free Resource"), f.get("hook", f.get("title", "")), "resource"),
+            "text": text, "commit": commit, "media_key": r["id"]}
+
+
+def wp_upload(path, st, key=None, ctype=None):
+    """Upload a file to the WordPress media library once; returns its public URL (cached in state.json)."""
+    cache = st.setdefault("media", {})
+    key = key or os.path.basename(path)
+    if key in cache:
+        return cache[key]
+    if not WP_USER or DRY_RUN:
+        return None
+    ext = os.path.splitext(path)[1].lower()
+    ctype = ctype or {".png": "image/png", ".jpg": "image/jpeg", ".pdf": "application/pdf",
+                      ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"}.get(ext, "application/octet-stream")
+    with open(path, "rb") as f:
+        r = requests.post(f"{WP_URL}/wp-json/wp/v2/media", auth=(WP_USER, WP_APP_PASSWORD), timeout=90,
+                          headers={"Content-Disposition": f'attachment; filename="{os.path.basename(path)}"',
+                                   "Content-Type": ctype}, data=f.read())
+    r.raise_for_status()
+    url = r.json().get("source_url")
+    cache[key] = url
+    print(f"[WP] uploaded {os.path.basename(path)} -> {url}")
+    return url
 
 
 def publish_resource_page(r, st):
-    """content/resources/<page>.html -> WordPress post in 'Placement Materials'. Returns its link."""
-    path = os.path.join(HERE, "content", "resources", r["fields"]["page"])
+    """content/resources/<page>.html -> WordPress post in 'Placement Materials'. Returns its link.
+    {{file:NAME}} -> uploaded file URL, {{res:res-001}} -> link of an earlier resource page."""
+    f = r["fields"]
+    path = os.path.join(HERE, "content", "resources", f["page"])
     if DRY_RUN or not WP_USER or not os.path.exists(path):
         print(f"[INFO] resource page not published (dry run / no WP login / missing {path})")
         return None
     try:
+        html_body = open(path, encoding="utf-8").read()
+        for name in [x.strip() for x in f.get("files", "").split(",") if x.strip()]:
+            url = wp_upload(os.path.join(HERE, "content", "resources", "files", name), st)
+            html_body = html_body.replace("{{file:%s}}" % name, url)
+        html_body = re.sub(r"\{\{res:([\w-]+)\}\}", lambda m: st["resource_urls"].get(
+            m.group(1), "https://meganaukri.in/category/placement-materials/"), html_body)
+        if "{{" in html_body:
+            raise ValueError("unfilled {{...}} placeholder left in page")
         cats = wp("GET", "categories", params={"search": "placement", "per_page": 20})
         cat = next((c["id"] for c in cats if "placement" in c["slug"]), None)
-        body = {"title": r["fields"].get("title", r["id"]), "content": open(path, encoding="utf-8").read(),
-                "status": "publish", "slug": r["fields"].get("slug", r["id"])}
+        body = {"title": f.get("title", r["id"]), "content": html_body, "status": "publish",
+                "slug": f.get("slug", r["id"]),
+                "meta": {"rank_math_title": f.get("seo_title", ""), "rank_math_description": f.get("seo_desc", ""),
+                         "rank_math_focus_keyword": f.get("seo_title", "").split(":")[0].split("(")[0].strip()}}
         if cat:
             body["categories"] = [cat]
         if os.environ.get("WP_AUTHOR_ID"):
             body["author"] = int(os.environ["WP_AUTHOR_ID"])
-        post = wp("POST", "posts", json=body)
+        try:
+            post = wp("POST", "posts", json=body)
+        except requests.HTTPError:  # meta not accepted -> publish without it rather than skip the resource
+            body.pop("meta", None)
+            post = wp("POST", "posts", json=body)
         st["resource_urls"][r["id"]] = post["link"]
         print(f"[WP] resource page published: {post['link']}")
         return post["link"]

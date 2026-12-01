@@ -252,14 +252,28 @@ def footer(img):
     d.line([(PAD, y - 52 * S), (560 * S, y - 52 * S)], fill=(255, 255, 255, 28), width=2 * S)
     bf = font("InterDisplay-Black.otf", 38)
     d.text((PAD, y), "MEGA", font=bf, fill=WHITE, anchor="lm")
-    d.text((PAD + d.textlength("MEGA", font=bf), y), "NAUKRI", font=bf, fill=A1, anchor="lm")
+    d.text((PAD + d.textlength("MEGA", font=bf), y), "NAUKRI", font=bf, fill=(255, 122, 26), anchor="lm")  # brand colour
     txt = "SAVE  ·  SHARE  ·  MEGANAUKRI.IN"
     f = font("Inter-SemiBold.otf", 19)
     tracked(d, (W - PAD - tracked_width(txt, f, 2 * S), y), txt, f, MUTED, 2 * S)
     img.alpha_composite(l)
 
 
-def make(raw_path, out_path, label, hook, sub="", tag="", box="", points=(), chip_text="", shift=40, chip_pos=None):
+THEMES = {"orange": ((255, 122, 26), (255, 196, 70)), "green": ((34, 197, 94), (134, 239, 172))}
+
+
+def make(raw_path, out_path, label, hook, sub="", tag="", box="", points=(), chip_text="", shift=40, chip_pos=None,
+         theme="orange"):
+    global A1, A2
+    saved = (A1, A2)
+    A1, A2 = THEMES.get(theme, THEMES["orange"])
+    try:
+        return _make(raw_path, out_path, label, hook, sub, tag, box, points, chip_text, shift, chip_pos)
+    finally:
+        A1, A2 = saved
+
+
+def _make(raw_path, out_path, label, hook, sub, tag, box, points, chip_text, shift, chip_pos):
     img = background(raw_path, shift)
     if chip_text:
         cx, cy = chip_pos or (640, 825)
@@ -277,7 +291,7 @@ def raw_path_for(pid):
     return next((os.path.join(RAW_DIR, pid + e) for e in (".jpg", ".png") if os.path.exists(os.path.join(RAW_DIR, pid + e))), None)
 
 
-def card_for(post, out_path, label="Career Intelligence"):
+def card_for(post, out_path, label="Career Intelligence", theme="orange"):
     """Build one card for a post block from career.md (used by the batch AND by the 9 PM run,
     which passes the real number: 'Career Intelligence #17')."""
     raw = raw_path_for(post["id"])
@@ -287,7 +301,7 @@ def card_for(post, out_path, label="Career Intelligence"):
     return make(raw, out_path, label, f.get("hook", ""), f.get("card_sub", ""), f.get("card_tag", post["tag"]),
                 f.get("card_box", ""), [x.strip() for x in f.get("card_points", "").split("|") if x.strip()],
                 f.get("card_chip", ""), int(f.get("card_shift", 40)),
-                tuple(int(v) for v in f["card_chip_pos"].split(",")) if f.get("card_chip_pos") else None)
+                tuple(int(v) for v in f["card_chip_pos"].split(",")) if f.get("card_chip_pos") else None, theme)
 
 
 def clean_raw(pid):
@@ -298,12 +312,14 @@ def clean_raw(pid):
 
 
 def build_from_bank(ids):
-    """Preview cards (no number) into content/cards/ - the 9 PM run makes the numbered version itself."""
-    from night_post import CAREER_FILE, parse_bank
-    bank = {p["id"]: p for p in parse_bank(CAREER_FILE)}
+    """Preview cards into content/cards/ (career: no number - the 9 PM run prints the real #N itself)."""
+    from night_post import CAREER_FILE, RESOURCE_FILE, parse_bank
+    bank = {p["id"]: (p, "Career Intelligence", "orange") for p in parse_bank(CAREER_FILE)}
+    bank.update({p["id"]: (p, "Free Resource", "green") for p in parse_bank(RESOURCE_FILE)})
     done = []
     for pid in (bank if ids == ["all"] else ids):
-        out = card_for(bank[pid], os.path.join(OUT_DIR, pid + ".png"))
+        post, label, theme = bank[pid]
+        out = card_for(post, os.path.join(OUT_DIR, pid + ".png"), label, theme)
         if out:
             done.append(out)
             print(f"[CARD] {out}")
