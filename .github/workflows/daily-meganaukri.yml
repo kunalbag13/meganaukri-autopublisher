@@ -1,8 +1,10 @@
 name: MegaNaukri Daily 5 IT Job Auto-Publisher
 
 on:
-  schedule:
-    - cron: '30 8 * * *'
+  # Daily trigger comes from cron-job.org (exact time). GitHub's own schedule was removed
+  # because it can run hours late. To bring it back as a backup, re-add:
+  #   schedule:
+  #     - cron: '30 8 * * *'
   workflow_dispatch:
     inputs:
       post_status:
