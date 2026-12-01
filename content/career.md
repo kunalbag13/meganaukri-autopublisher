@@ -66,7 +66,6 @@ Pick 1 company, find 3 employees on LinkedIn (same college or same city first), 
 
 === ci-017 | interview
 hook: "Tell me about yourself" is not your *biography*.
-card_shift: 110
 card_sub: Answer in 60 seconds, not 3 minutes.
 card_box: Use this order
 card_points: Present: who you are now|Past: 1-2 proofs|Future: why this role

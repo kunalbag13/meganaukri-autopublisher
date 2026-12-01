@@ -90,18 +90,28 @@ def chip(img, x, y, text, color=RED):
     img.alpha_composite(l)
 
 
+def remove_gemini_mark(im):
+    """Gemini puts a small sparkle at the same spot (bottom-right) of every 1024px image.
+    Paint it out with OpenCV inpainting using a fixed mask of that sparkle."""
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        print("[WARN] opencv not installed, watermark left as is")
+        return im
+    if im.size != (1024, 1024):
+        im = im.resize((1024, 1024), Image.LANCZOS)
+    arr = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
+    mask = np.zeros(arr.shape[:2], np.uint8)
+    wm = cv2.imread(os.path.join(HERE, "assets", "gemini_wm_mask.png"), cv2.IMREAD_GRAYSCALE)
+    mask[872:872 + wm.shape[0], 872:872 + wm.shape[1]] = wm
+    out = cv2.inpaint(arr, mask, 6, cv2.INPAINT_TELEA)
+    return Image.fromarray(cv2.cvtColor(out, cv2.COLOR_BGR2RGB))
+
+
 def background(raw_path, shift=40):
     """Gemini image -> canvas. Hides Gemini's small sparkle watermark (bottom-right)."""
-    src = Image.open(raw_path).convert("RGB").resize((W, W), Image.LANCZOS)
-    wx, wy, r = int(905 / 1024 * W), int(905 / 1024 * W), 44 * S
-    ring = src.crop((min(W - 2 * r, wx + r), wy - r, min(W, wx + 3 * r), wy + r))
-    if max(ring.convert("L").getextrema()) < 90:  # only when the sparkle sits on dark background
-        patch = ring.filter(ImageFilter.GaussianBlur(12 * S))
-        m = Image.new("L", patch.size, 0)
-        ImageDraw.Draw(m).ellipse([0, 0, patch.size[0], patch.size[1]], fill=255)
-        src.paste(patch, (wx - r, wy - r), m.filter(ImageFilter.GaussianBlur(8 * S)))
-    else:
-        print("[WARN] watermark area is not plain background - check the corner by eye")
+    src = remove_gemini_mark(Image.open(raw_path).convert("RGB")).resize((W, W), Image.LANCZOS)
     img = Image.new("RGBA", (W, H), BG + (255,))
     bottom = src.crop((0, W - 4, W, W)).resize((W, shift * S + 4))
     img.paste(bottom, (0, H - shift * S - 4))
