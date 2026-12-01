@@ -55,6 +55,7 @@ card_box: The checklist covers
 card_points: Top section + summary|Skills and projects|Format + final checks
 card_tag: Resume
 page: res-002.html
+files: MegaNaukri_Resume_Checklist_25.pdf, MegaNaukri_Resume_Checklist_25.docx
 categories: 56, 55
 status: ready
 
@@ -67,7 +68,8 @@ Small mistakes get resumes skipped: a broken LinkedIn link, a skill you cannot e
 ✅ Format (5 checks)
 ✅ Before you send (6 checks)
 
-Go through it once before every application. Fix every "No".
+🖨️ Printable 1-page PDF with a score box (out of 25), plus Word and Google Docs copies.
+Score 25 = apply now. Below 20 = rewrite first.
 
 === res-003 | templates
 title: 10 Referral and Cold Email Templates for Freshers (Copy-Paste)
