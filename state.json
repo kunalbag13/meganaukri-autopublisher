@@ -1,9 +1,22 @@
 {
-  "career_no": 1,
+  "career_no": 2,
   "quiz_no": 0,
-  "used_career": [],
+  "used_career": [
+    "ci-015"
+  ],
   "used_resources": [],
   "resource_urls": {},
+  "media": {
+    "ci-015-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-1.png",
+    "ci-015-n1.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-2.png"
+  },
   "poll": {},
-  "log": []
+  "log": [
+    "2026-12-02 Career Intelligence #1 (ci-015, resume) -> 25/25",
+    "2026-12-02 FB OK | IG skipped"
+  ],
+  "media_ids": {
+    "ci-015-web.png": 1516,
+    "ci-015-n1.png": 1518
+  }
 }
