@@ -38,10 +38,12 @@ def main():
             notes.append(f"{cid}: send failed {res}")
             continue
         ok_n += 1
-        pinned, pres = tg("pinChatMessage", chat_id=cid, message_id=res["message_id"], disable_notification=True)
-        print(f"[SENT] {cid} | pinned: {pinned}" + ("" if pinned else f" ({pres})"))
-        if not pinned:
-            notes.append(f"{cid}: not pinned ({pres})")
+        link = f"https://t.me/{cid.lstrip('@')}/{res['message_id']}" if str(cid).startswith("@") else f"{cid} #{res['message_id']}"
+        if os.environ.get("PIN", "0") == "1":
+            pinned, pres = tg("pinChatMessage", chat_id=cid, message_id=res["message_id"], disable_notification=True)
+            print(f"[SENT] {link} | pinned: {pinned}" + ("" if pinned else f" ({pres})"))
+        else:
+            print(f"[SENT] {link}")
     print(f"\nSent to {ok_n} channels. Problems: {len(notes)}")
     for n in notes:
         print("-", n)
