@@ -732,6 +732,42 @@ def preview_next_week(st):
 
 
 # ---------------------------------------------------------------- main
+def social_text(plan, text):
+    """Text for Facebook / Instagram. Quiz and poll days get a comment-style version (no Telegram polls there)."""
+    if plan.get("quiz"):
+        qz = plan["quiz"]
+        letters = "ABCD"
+        lines = [qz["question"], ""] + [f"{letters[i]}) {o}" for i, o in enumerate(qz["options"])]
+        lines += ["", "👇 Comment your answer (A/B/C/D) first, then read the answer below.", "", ".", ".", ".",
+                  f"✅ {bold('Answer:')} {letters[qz['correct']]}) {qz['options'][qz['correct']]}",
+                  qz["explanation"].split(" | ")[0]] + footer(short=True)
+        return "\n".join(lines)
+    if plan.get("poll"):
+        pl = plan["poll"]
+        lines = [(text or pl["question"]).replace("👇 Vote karo (anonymous hai)", "").rstrip(), ""] + [f"{i}️⃣ {o}" for i, o in enumerate(pl["options"], 1)]
+        lines += ["", "👇 Comment the number of the topic you want on Monday."] + footer(short=True)
+        return "\n".join(lines)
+    return text
+
+
+def post_social(plan, photo, text, preview_url, st):
+    try:
+        import meta_post
+        if not meta_post.enabled():
+            print("[META] secrets not set, Facebook/Instagram skipped")
+            return
+        stext = social_text(plan, text)
+        if not stext:
+            return
+        url = preview_url or (upload_media(photo, plan.get("media_key"), st) if photo and not DRY_RUN else None)
+        line = meta_post.post_all(photo, stext, url)
+        st["log"].append(f"{TODAY} {line}")
+        if "FAILED" in line:
+            admin_note(f"⚠️ MegaNaukri 9 PM: {line}")
+    except Exception as e:
+        print(f"[WARN] Facebook/Instagram step failed: {e}")
+
+
 def main():
     ids = chat_ids()
     if not BOT_TOKEN or not ids:
@@ -770,6 +806,7 @@ def main():
         print(f"[DRY RUN] photo: {photo} | caption_mode: {caption_mode} | preview: {preview_url}")
         print(text or json.dumps(plan.get("quiz") or plan.get("poll"), ensure_ascii=False, indent=1))
         print("=" * 60)
+        post_social(plan, photo, text, preview_url, st)
         plan["commit"]()
         print(f"[DRY RUN] state after: career_no={st['career_no']} quiz_no={st['quiz_no']} used={st['used_career'][-3:]}")
         return
@@ -819,6 +856,7 @@ def main():
         if poll_msgs:
             st["poll"] = {"sent": TODAY.isoformat(), "messages": poll_msgs}
     st["log"].append(f"{TODAY} {plan['label']} -> {ok_n}/{len(ids)}")
+    post_social(plan, photo, text, preview_url, st)
 
     if TODAY.weekday() == 5:
         preview_next_week(st)

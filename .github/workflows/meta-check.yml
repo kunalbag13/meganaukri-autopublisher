@@ -1,0 +1,27 @@
+name: Meta token check (no posting)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tests/meta_check.txt']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install requests
+      - env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+        run: |
+          python - <<'PY'
+          import meta_post as m
+          print("secrets set:", m.enabled())
+          ok, js = m._call("GET", m.PAGE_ID, params={"fields": "name,instagram_business_account{username}"})
+          print("page:", ok, js if not ok else js.get("name"))
+          print("instagram:", (js.get("instagram_business_account") or {}).get("username") if ok else "-")
+          ok2, t = m._call("GET", "me/permissions")
+          print("token works:", ok and ok2)
+          assert ok, "page check failed"
+          PY

@@ -169,6 +169,67 @@ def send(chat_id, text):
     return False, "failed after 3 tries"
 
 
+# ---------------------------------------------------------------- Facebook / Instagram
+def jobs_card(posts, path="jobs_card.png"):
+    """Blue 3D card: date + slot + first jobs (same style as the 9 PM cards)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    raw = os.path.join(here, "content", "cards", "raw", "jobs.jpg")
+    if not os.path.exists(raw):
+        raw = os.path.join(here, "content", "cards", "raw", "weekend.jpg")
+    now = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+    slot = "11 AM" if now.hour < 15 else "7 PM"
+    n = len(posts)
+    pts = [f"{p.get('company', '')} - {p.get('role', '')}"[:34] for p in posts[:2]]
+    if n > 2:
+        pts.append(f"+ {n - 2} more opening{'s' if n - 2 > 1 else ''}")
+    elif n == 2:
+        pts = pts[:2]
+    word = "job" if n == 1 else "jobs"
+    try:
+        from card_maker import make
+        return make(raw, path, f"Verified Jobs  •  {slot}", f"*{n} new {word}* checked on official sites today.",
+                    "All jobs + apply links in the caption.", now.strftime("%d %b"), "Hiring today", pts, theme="blue")
+    except Exception as e:
+        print(f"[WARN] jobs card failed: {e}")
+        return None
+
+
+def wp_public_url(path):
+    """Upload the card to meganaukri.in media so Instagram can fetch it. Returns URL or None."""
+    wp_url = os.environ.get("WP_URL", "").rstrip("/")
+    user, pw = os.environ.get("WP_USER", ""), os.environ.get("WP_APP_PASSWORD", "")
+    if not (wp_url and user and pw and path):
+        return None
+    name = "jobs-card-" + (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%Y%m%d-%H%M") + ".png"
+    try:
+        with open(path, "rb") as f:
+            r = requests.post(f"{wp_url}/wp-json/wp/v2/media", auth=(user, pw), data=f.read(), timeout=60,
+                              headers={"Content-Disposition": f'attachment; filename="{name}"',
+                                       "Content-Type": "image/png"})
+        if r.status_code in (200, 201):
+            return r.json().get("source_url")
+        print(f"[WARN] card upload {r.status_code}: {r.text[:150]}")
+    except Exception as e:
+        print(f"[WARN] card upload failed: {e}")
+    return None
+
+
+def post_social(posts):
+    try:
+        import meta_post
+        if not meta_post.enabled():
+            print("[META] secrets not set, Facebook/Instagram skipped")
+            return
+        card = jobs_card(posts)
+        text = final_message(posts)
+        url = None
+        if card and meta_post.ig_user_id() and POST_STATUS == "publish":
+            url = wp_public_url(card)
+        meta_post.post_all(card, text, url)
+    except Exception as e:
+        print(f"[WARN] Facebook/Instagram step failed: {e}")
+
+
 def main():
     ids = chat_ids()
     if not BOT_TOKEN or not ids:
@@ -187,6 +248,10 @@ def main():
         return
 
     text = final_message(posts)
+    if os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes"):
+        print(text)
+        post_social(posts)
+        return
     ok, failed = [], []
     for i, cid in enumerate(ids):
         if i:
@@ -209,6 +274,7 @@ def main():
             hint = " (make the bot ADMIN with 'Post messages' permission)"
         print(f"- {cid}: {err}{hint}")
     print("======================================")
+    post_social(posts)
     if ids and not ok:
         sys.exit(1)  # all failed -> workflow fails -> GitHub emails you
 
