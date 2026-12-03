@@ -115,6 +115,14 @@ def parse_bank(path):
     return items
 
 
+def track(url, source="telegram", campaign="jobs"):
+    """Add UTM tags so Google Analytics (Site Kit) shows visits per channel and per post, which is proof for HRs."""
+    if not url or "meganaukri.in" not in url or "utm_" in url:
+        return url
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}utm_source={source}&utm_medium=social&utm_campaign={campaign}"
+
+
 def render_body(body):
     """'**text**' anywhere in a line -> Telegram unicode bold. Everything else as written."""
     return re.sub(r"\*\*(.+?)\*\*", lambda m: bold(m.group(1)), body)
@@ -792,7 +800,7 @@ def main():
     text = plan.get("text")
     if text and "{{WEB}}" in text:
         link = publish_web_post(plan["web"], photo, st) if plan.get("web") else None
-        text = text.replace("{{WEB}}", f"📖 {bold('Full post + templates:')} {link}\n" if link else "").replace("\n\n\n", "\n\n")
+        text = text.replace("{{WEB}}", f"📖 {bold('Full post + templates:')} {track(link, campaign='night')}\n" if link else "").replace("\n\n\n", "\n\n")
     if text and utf16_len(text) > 4096:
         text = text[:3900] + "\n\n🌐 https://meganaukri.in"
     caption_mode = bool(photo and text and utf16_len(text) <= 1024)

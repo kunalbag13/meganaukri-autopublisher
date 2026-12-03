@@ -59,7 +59,8 @@ def _call(method, path, **kw):
 # ---------------------------------------------------------------- captions
 def fb_caption(text):
     """Telegram text -> Facebook caption (links stay clickable)."""
-    t = text.replace("Share it with one friend who is job hunting", "Tag one friend who is job hunting")
+    t = text.replace("utm_source=telegram", "utm_source=facebook")
+    t = t.replace("Share it with one friend who is job hunting", "Tag one friend who is job hunting")
     t = t.replace("Share this channel with one friend", "Tag one friend")
     return re.sub(r"\n{3,}", "\n\n", t).strip()
 

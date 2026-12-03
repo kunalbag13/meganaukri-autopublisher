@@ -92,6 +92,14 @@ def hashtags(posts):
     return " ".join(tags[:12])
 
 
+def track(url, source="telegram", campaign="jobs"):
+    """Add UTM tags so Google Analytics (Site Kit) shows visits per channel and per post, which is proof for HRs."""
+    if not url or "meganaukri.in" not in url or "utm_" in url:
+        return url
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}utm_source={source}&utm_medium=social&utm_campaign={campaign}"
+
+
 def utf16_len(s):
     return len(s.encode("utf-16-le")) // 2
 
@@ -118,7 +126,7 @@ def build_message(posts, fancy=True):
             lines.append("")
             lines.append(f"💼 {B('Type:')} {p['job_type']}")
         lines.append("")
-        lines.append(f"🔗 {B('Apply:')} {p['post_url']}")
+        lines.append(f"🔗 {B('Apply:')} {track(p['post_url'])}")
         lines += ["", SEP, ""]
     lines += [
         f"🌐 {B('More Jobs:')} https://meganaukri.in", "",
