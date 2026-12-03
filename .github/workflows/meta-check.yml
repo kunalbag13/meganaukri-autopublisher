@@ -14,14 +14,19 @@ jobs:
       - env:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: |
           python - <<'PY'
           import meta_post as m
-          print("secrets set:", m.enabled())
-          ok, js = m._call("GET", m.PAGE_ID, params={"fields": "name,instagram_business_account{username}"})
-          print("page:", ok, js if not ok else js.get("name"))
-          print("instagram:", (js.get("instagram_business_account") or {}).get("username") if ok else "-")
-          ok2, t = m._call("GET", "me/permissions")
-          print("token works:", ok and ok2)
-          assert ok, "page check failed"
+          print("FB secrets set:", m.fb_enabled(), "| IG secret set:", m.ig_enabled())
+          if m.fb_enabled():
+              ok, js = m._call("GET", "debug_token", params={"input_token": m.TOKEN})
+              d = js.get("data", {}) if ok else {}
+              print("FB token valid:", d.get("is_valid"), "| expires:", d.get("expires_at"), "| can post:", "pages_manage_posts" in d.get("scopes", []))
+          if m.ig_enabled():
+              ok, js = m._call("GET", m.IG_ID, token=m.IG_TOKEN, params={"fields": "username"})
+              print("IG account:", js.get("username") if ok else js)
+              ok, js = m._call("GET", "debug_token", token=m.IG_TOKEN, params={"input_token": m.IG_TOKEN})
+              d = js.get("data", {}) if ok else {}
+              print("IG token valid:", d.get("is_valid"), "| expires:", d.get("expires_at"), "| can publish:", "instagram_content_publish" in d.get("scopes", []))
           PY

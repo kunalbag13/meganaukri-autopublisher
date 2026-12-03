@@ -22,20 +22,29 @@ import requests
 GRAPH = "https://graph.facebook.com/v21.0"
 TOKEN = os.environ.get("META_PAGE_TOKEN", "").strip()
 PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
-IG_ID = os.environ.get("IG_USER_ID", "").strip()  # optional override
+IG_TOKEN = os.environ.get("IG_TOKEN", "").strip()  # system-user token (MegaNaukri Bot, never expires)
+IG_ID = os.environ.get("IG_USER_ID", "").strip() or "17841431386472038"  # @offcampusjob
 DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
 
 URL_RE = re.compile(r"https?://\S+")
 
 
-def enabled():
+def fb_enabled():
     return bool(TOKEN and PAGE_ID)
 
 
-def _call(method, path, **kw):
+def ig_enabled():
+    return bool(IG_TOKEN and IG_ID)
+
+
+def enabled():
+    return fb_enabled() or ig_enabled()
+
+
+def _call(method, path, token=None, **kw):
     kw.setdefault("timeout", 90)
     params = kw.pop("params", {})
-    params["access_token"] = TOKEN
+    params["access_token"] = token or TOKEN
     last = ""
     for attempt in range(3):
         try:
@@ -86,7 +95,7 @@ def ig_caption(text):
 
 # ---------------------------------------------------------------- Facebook
 def fb_photo(photo_path, caption):
-    if not enabled():
+    if not fb_enabled():
         return False, "META secrets not set (skipped)"
     if DRY:
         print(f"[DRY RUN][FB] photo {photo_path}\n{caption}\n")
@@ -97,7 +106,7 @@ def fb_photo(photo_path, caption):
 
 
 def fb_text(message, link=None):
-    if not enabled():
+    if not fb_enabled():
         return False, "META secrets not set (skipped)"
     if DRY:
         print(f"[DRY RUN][FB] text\n{message}\n")
@@ -110,40 +119,31 @@ def fb_text(message, link=None):
 
 # ---------------------------------------------------------------- Instagram
 def ig_user_id():
-    if IG_ID:
-        return IG_ID
-    if not enabled():
-        return None
-    ok, js = _call("GET", PAGE_ID, params={"fields": "instagram_business_account"})
-    if ok:
-        return (js.get("instagram_business_account") or {}).get("id")
-    return None
+    return IG_ID if ig_enabled() else None
 
 
 def ig_photo(image_url, caption):
     """image_url must be public (we use the card already uploaded to meganaukri.in)."""
-    if not enabled():
-        return False, "META secrets not set (skipped)"
     igid = ig_user_id()
     if not igid:
-        return False, "Instagram not linked to the Page yet (skipped)"
+        return False, "IG_TOKEN not set (skipped)"
     if not image_url:
         return False, "no public image URL (skipped)"
     if DRY:
         print(f"[DRY RUN][IG] {image_url}\n{caption}\n")
         return True, "dry"
-    ok, js = _call("POST", f"{igid}/media", data={"image_url": image_url, "caption": caption})
+    ok, js = _call("POST", f"{igid}/media", token=IG_TOKEN, data={"image_url": image_url, "caption": caption})
     if not ok:
         return False, f"container: {js}"
     cid = js["id"]
     for _ in range(12):  # wait until Instagram has fetched the image
-        ok, st = _call("GET", cid, params={"fields": "status_code"})
+        ok, st = _call("GET", cid, token=IG_TOKEN, params={"fields": "status_code"})
         if ok and st.get("status_code") == "FINISHED":
             break
         if ok and st.get("status_code") == "ERROR":
             return False, "Instagram could not process the image"
         time.sleep(5)
-    return _call("POST", f"{igid}/media_publish", data={"creation_id": cid})
+    return _call("POST", f"{igid}/media_publish", token=IG_TOKEN, data={"creation_id": cid})
 
 
 def post_all(photo_path, text, public_image_url=None):
@@ -151,12 +151,13 @@ def post_all(photo_path, text, public_image_url=None):
     report = []
     if not enabled():
         return "FB/IG: secrets not set, skipped"
-    if photo_path:
-        ok, info = fb_photo(photo_path, fb_caption(text))
-    else:
-        ok, info = fb_text(fb_caption(text))
-    report.append(f"FB {'OK' if ok else 'FAILED: ' + str(info)}")
-    if photo_path:
+    if fb_enabled():
+        if photo_path:
+            ok, info = fb_photo(photo_path, fb_caption(text))
+        else:
+            ok, info = fb_text(fb_caption(text))
+        report.append(f"FB {'OK' if ok else 'FAILED: ' + str(info)}")
+    if photo_path and ig_enabled():
         ok, info = ig_photo(public_image_url, ig_caption(text))
         report.append(f"IG {'OK' if ok else ('skipped' if 'skipped' in str(info) else 'FAILED: ' + str(info))}")
     line = " | ".join(report)
