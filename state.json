@@ -1,6 +1,6 @@
 {
   "career_no": 3,
-  "quiz_no": 0,
+  "quiz_no": 1,
   "used_career": [
     "ci-015",
     "ci-016"
@@ -18,7 +18,9 @@
     "2026-12-02 Career Intelligence #1 (ci-015, resume) -> 25/25",
     "2026-12-02 FB OK | IG skipped",
     "2026-12-03 Career Intelligence #2 (ci-016, replies) -> 25/25",
-    "2026-12-03 FB OK | IG skipped"
+    "2026-12-03 FB OK | IG skipped",
+    "2026-12-04 Quiz #1 (TCS NQT Style | Aptitude) -> 25/25",
+    "2026-12-04 FB OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
