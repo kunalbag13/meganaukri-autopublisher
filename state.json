@@ -11,7 +11,8 @@
     "ci-015-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-1.png",
     "ci-015-n1.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-2.png",
     "ci-016-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-3.png",
-    "ci-016-n2.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-4.png"
+    "ci-016-n2.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-4.png",
+    "weekend-2026-12-05.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-5.png"
   },
   "poll": {},
   "log": [
@@ -20,12 +21,15 @@
     "2026-12-03 Career Intelligence #2 (ci-016, replies) -> 25/25",
     "2026-12-03 FB OK | IG skipped",
     "2026-12-04 Quiz #1 (TCS NQT Style | Aptitude) -> 25/25",
-    "2026-12-04 FB OK"
+    "2026-12-04 FB OK",
+    "2026-12-05 Weekend Apply List (10 jobs) -> 25/25",
+    "2026-12-05 FB OK | IG OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
     "ci-015-n1.png": 1518,
     "ci-016-web.png": 1527,
-    "ci-016-n2.png": 1529
+    "ci-016-n2.png": 1529,
+    "weekend-2026-12-05.png": 1591
   }
 }
