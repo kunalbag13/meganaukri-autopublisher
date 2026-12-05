@@ -1,0 +1,382 @@
+<!-- MegaNaukri homepage v3 (Dec 2026). Self-contained: paste into one Custom HTML block. Everything is scoped under .mnx -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+.mnx{--bg:#0a0d18;--bg2:#0f1322;--card:#141a2c;--card2:#182036;--line:rgba(255,255,255,.08);--txt:#e9ecf5;--mut:#9aa3b8;--or:#ff8a1f;--or2:#ffb347;--gr:#22c55e;--bl:#4c8dff;--pu:#8b5cf6;
+ background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;overflow:hidden;-webkit-font-smoothing:antialiased}
+.mnx *{box-sizing:border-box}
+.mnx a{color:inherit;text-decoration:none}
+.mnx h1,.mnx h2,.mnx h3{font-family:Poppins,Inter,sans-serif;color:#fff;margin:0;letter-spacing:-.02em;line-height:1.15}
+.mnx p{margin:0}
+.mnx .w{max-width:1160px;margin:0 auto;padding:0 20px}
+.mnx section{padding:84px 0;position:relative}
+.mnx .kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--or2);margin-bottom:14px}
+.mnx .kick:before{content:"";width:18px;height:3px;border-radius:3px;background:var(--or)}
+.mnx h2{font-size:clamp(28px,4vw,44px)}
+.mnx .lead{color:var(--mut);font-size:clamp(16px,1.6vw,18px);max-width:640px;margin-top:14px}
+.mnx .hl{background:linear-gradient(90deg,var(--or),var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mnx .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:14px;font-weight:700;font-size:16px;transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap}
+.mnx .btn:hover{transform:translateY(-2px)}
+.mnx .b1{background:linear-gradient(135deg,var(--or),#ff6a00);color:#fff;box-shadow:0 10px 30px rgba(255,122,0,.35)}
+.mnx .b1:hover{box-shadow:0 14px 40px rgba(255,122,0,.5)}
+.mnx .b2{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff}
+.mnx .b2:hover{background:rgba(255,255,255,.1)}
+.mnx .glass{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(8px)}
+.mnx .grid{display:grid;gap:20px}
+.mnx .soft{background:var(--bg2)}
+/* hero */
+.mnx .hero{padding:72px 0 64px;background:radial-gradient(900px 500px at 85% 10%,rgba(255,138,31,.18),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(139,92,246,.18),transparent 60%),var(--bg)}
+.mnx .hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.mnx .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(255,138,31,.1);border:1px solid rgba(255,138,31,.3);color:var(--or2);font-size:13px;font-weight:600}
+.mnx .dot{width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:mnxp 1.8s infinite}
+@keyframes mnxp{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.mnx .hero h1{font-size:clamp(36px,5vw,58px);margin:22px 0 0}
+.mnx .hero .lead{font-size:clamp(17px,1.8vw,20px)}
+.mnx .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.mnx .stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:30px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+.mnx .stats b{display:block;font-family:Poppins;font-size:26px;color:#fff;line-height:1.1;white-space:nowrap}
+.mnx .stats span{color:var(--mut);font-size:13px}
+/* live feed */
+.mnx .feed{position:relative;padding:22px;margin-top:40px}
+.mnx .feed-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mnx .feed-h strong{font-family:Poppins;font-size:17px;color:#fff;display:flex;align-items:center;gap:10px}
+.mnx .feed-h small{color:var(--mut);font-size:12px}
+.mnx .job{display:flex;gap:14px;align-items:center;padding:13px 12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid transparent;margin-top:8px;transition:.2s}
+.mnx .job:hover{border-color:rgba(255,138,31,.4);background:rgba(255,138,31,.06)}
+.mnx .logo{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:Poppins;font-weight:800;color:#fff;font-size:17px}
+.mnx .job b{display:block;color:#fff;font-size:14.5px;line-height:1.35;font-weight:600}
+.mnx .job em{font-style:normal;color:var(--mut);font-size:12.5px;display:block;line-height:1.4;margin-top:2px}
+.mnx .tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--gr);background:rgba(34,197,94,.12);border-radius:8px;padding:4px 8px;white-space:nowrap}
+.mnx .feed-f{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:13px;color:var(--mut)}
+.mnx .feed-f a{color:var(--or2);font-weight:700}
+.mnx .mega{position:absolute;width:150px;right:-30px;top:-96px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));pointer-events:none}
+/* marquee */
+.mnx .strip{padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#080b14}
+.mnx .strip p{color:var(--mut);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;margin-bottom:12px;font-weight:600}
+.mnx .mq{display:flex;gap:44px;width:max-content;animation:mnxm 38s linear infinite}
+.mnx .mq span{font-family:Poppins;font-weight:700;font-size:20px;color:#c8cede;opacity:.75;white-space:nowrap}
+@keyframes mnxm{to{transform:translateX(-50%)}}
+.mnx .mqw{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+/* compare */
+.mnx .cmp{margin-top:40px;overflow:hidden}
+.mnx .cmp-row{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;border-top:1px solid var(--line)}
+.mnx .cmp-row:first-child{border-top:0}
+.mnx .cmp-row>div{padding:18px 22px;font-size:15px}
+.mnx .cmp-head>div{font-family:Poppins;font-weight:700;color:#fff;font-size:15px;background:rgba(255,255,255,.03)}
+.mnx .cmp-row .no{color:#a3aabb}
+.mnx .cmp-row .no:before{content:"✕ ";color:#ef4444;font-weight:700}
+.mnx .cmp-row .yes{color:#fff;background:rgba(255,138,31,.05)}
+.mnx .cmp-row .yes:before{content:"✓ ";color:var(--gr);font-weight:800}
+.mnx .cmp-head .yes{color:var(--or2)}
+.mnx .cmp-head .yes:before,.mnx .cmp-head .no:before{content:""}
+.mnx .cmp-row .q{color:var(--mut);font-weight:600}
+/* rhythm */
+.mnx .g3{grid-template-columns:repeat(3,1fr)}
+.mnx .g4{grid-template-columns:repeat(4,1fr)}
+.mnx .tcard{padding:26px}
+.mnx .time{font-family:Poppins;font-size:34px;font-weight:800;color:#fff}
+.mnx .time small{font-size:15px;color:var(--mut);font-weight:600;margin-left:6px}
+.mnx .tcard h3{font-size:19px;margin-top:10px}
+.mnx .tcard p{color:var(--mut);font-size:14.5px;margin-top:8px}
+.mnx .bar{height:4px;border-radius:4px;margin-bottom:18px;width:54px}
+.mnx .week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:20px}
+.mnx .day{padding:14px 10px;text-align:center;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.mnx .day b{display:block;color:#fff;font-size:13px}
+.mnx .day i{font-style:normal;font-size:22px;display:block;margin:6px 0}
+.mnx .day span{font-size:12px;color:var(--mut);line-height:1.3;display:block}
+/* posts + resources */
+.mnx .post{overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.mnx .post:hover,.mnx .res:hover{transform:translateY(-4px);border-color:rgba(255,138,31,.35)}
+.mnx .post .ph{aspect-ratio:16/9;background:#0b0f1a center/cover no-repeat}
+.mnx .post .pb{padding:20px}
+.mnx .post .cat{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or2)}
+.mnx .post h3{font-size:18px;margin-top:8px;line-height:1.35}
+.mnx .post p{color:var(--mut);font-size:14px;margin-top:10px}
+.mnx .res{padding:22px;transition:.2s;display:flex;flex-direction:column}
+.mnx .res img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;filter:drop-shadow(0 14px 20px rgba(0,0,0,.35))}
+.mnx .res h3{font-size:18px;margin-top:8px}
+.mnx .res p{color:var(--mut);font-size:14px;margin-top:8px;flex:1}
+.mnx .chip{display:inline-block;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:8px;margin-top:14px;align-self:flex-start}
+.mnx .c-new{background:rgba(34,197,94,.14);color:#4ade80}
+.mnx .c-soon{background:rgba(76,141,255,.14);color:#7aa9ff}
+.mnx .rowhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.mnx .more{color:var(--or2);font-weight:700;white-space:nowrap}
+/* promise */
+.mnx .prom{padding:28px}
+.mnx .prom .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px}
+.mnx .prom h3{font-size:20px;margin-top:18px}
+.mnx .prom p{color:var(--mut);margin-top:8px;font-size:15px}
+.mnx .scam{margin-top:22px;padding:22px 26px;border-radius:18px;border:1px solid rgba(239,68,68,.35);background:rgba(239,68,68,.07);display:flex;gap:16px;align-items:flex-start}
+.mnx .scam b{color:#fca5a5}
+.mnx .scam p{color:#e5c3c3;font-size:15px}
+/* soon + b2b */
+.mnx .soonc{padding:30px;position:relative;overflow:hidden}
+.mnx .soonc .chip{margin:0 0 14px}
+.mnx .soonc h3{font-size:24px}
+.mnx .soonc p{color:var(--mut);margin-top:10px}
+.mnx .soonc ul,.mnx .b2b ul{list-style:none;padding:0;margin:16px 0 0}
+.mnx .soonc li,.mnx .b2b li{padding-left:28px;position:relative;margin-top:9px;color:#d5d9e6;font-size:15px}
+.mnx .soonc li:before,.mnx .b2b li:before{content:"✓";position:absolute;left:0;top:0;color:var(--gr);font-weight:800}
+.mnx .b2b{padding:44px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;background:linear-gradient(135deg,rgba(76,141,255,.14),rgba(139,92,246,.12));border:1px solid rgba(124,140,255,.3);border-radius:28px}
+.mnx .b2b .kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mnx .b2b .kpi div{padding:18px;border-radius:16px;background:rgba(10,13,24,.55);border:1px solid var(--line)}
+.mnx .b2b .kpi b{font-family:Poppins;font-size:26px;color:#fff;display:block}
+.mnx .b2b .kpi span{color:var(--mut);font-size:13px}
+/* story */
+.mnx .story{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.mnx .tl{position:relative;padding-left:30px}
+.mnx .tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--or),var(--pu))}
+.mnx .tl>div{position:relative;margin-bottom:26px}
+.mnx .tl>div:before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--or)}
+.mnx .tl b{font-family:Poppins;color:#fff;font-size:18px}
+.mnx .tl p{color:var(--mut);font-size:15px;margin-top:4px}
+.mnx .founder{padding:28px;margin-top:28px;display:flex;gap:18px;align-items:center}
+.mnx .av{flex:0 0 72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:Poppins;font-weight:800;font-size:22px;color:#fff;background:linear-gradient(135deg,var(--or),var(--pu))}
+.mnx .founder b{color:#fff;font-size:17px}
+.mnx .founder p{color:var(--mut);font-size:14.5px;margin-top:4px}
+/* faq */
+.mnx details{border-bottom:1px solid var(--line);padding:20px 4px}
+.mnx summary{cursor:pointer;list-style:none;font-weight:600;color:#fff;font-size:17px;display:flex;justify-content:space-between;gap:20px}
+.mnx summary::-webkit-details-marker{display:none}
+.mnx summary:after{content:"+";color:var(--or2);font-size:24px;line-height:1;transition:.2s}
+.mnx details[open] summary:after{transform:rotate(45deg)}
+.mnx details p{color:var(--mut);margin-top:12px;font-size:15.5px;max-width:820px}
+/* final */
+.mnx .final{text-align:center;padding:70px 30px;border-radius:30px;background:radial-gradient(600px 300px at 50% 0%,rgba(255,138,31,.25),transparent 70%),var(--card);border:1px solid rgba(255,138,31,.25)}
+.mnx .final h2{font-size:clamp(30px,4.6vw,52px)}
+.mnx .final .lead{margin:16px auto 0}
+.mnx .final .ctas{justify-content:center}
+.mnx .socials{display:flex;gap:18px;justify-content:center;margin-top:24px;color:var(--mut);font-size:14px;flex-wrap:wrap}
+.mnx .socials a:hover{color:#fff}
+
+/* proof */
+.mnx .proof{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.mnx .phone{border-radius:26px;padding:8px;background:#05070d;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45);transition:.2s}
+.mnx .phone:hover{transform:translateY(-4px) rotate(-.5deg)}
+.mnx .phone img{width:100%;display:block;border-radius:19px;aspect-ratio:591/760;object-fit:cover;object-position:top}
+.mnx .phone figcaption{text-align:center;padding:12px 4px 6px;font-size:13px;color:var(--mut)}
+.mnx .phone figcaption b{display:block;font-family:Poppins;color:#fff;font-size:20px}
+.mnx .proofnote{margin-top:18px;color:var(--mut);font-size:14px}
+.mnx .y2019{display:flex;gap:18px;align-items:center;margin-top:10px}
+.mnx .y2019 img{width:150px;flex:0 0 150px;aspect-ratio:591/900;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--line)}
+.mnx .av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.mnx .av{overflow:hidden;padding:0}
+@media(max-width:980px){.mnx .proof{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:980px){.mnx .hero .w,.mnx .story,.mnx .b2b{grid-template-columns:1fr}.mnx .g4{grid-template-columns:repeat(2,1fr)}.mnx .mega{width:110px;right:-10px;top:-50px}}
+@media(max-width:720px){.mnx section{padding:60px 0}.mnx .hero{padding:44px 0 50px}.mnx .g3{grid-template-columns:1fr}.mnx .week{grid-template-columns:repeat(4,1fr)}
+ .mnx .cmp-row{grid-template-columns:1fr 1fr}.mnx .cmp-row .q{grid-column:1/-1;padding-bottom:0;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--or2)}.mnx .cmp-head .q{display:none}
+ .mnx .cmp-row>div{padding:12px 16px;font-size:14px}.mnx .tag{display:none}.mnx .mega{width:96px;top:-62px;right:-6px}.mnx .b2b{padding:26px}.mnx .btn{width:100%;justify-content:center}.mnx .stats{grid-template-columns:1fr 1fr;gap:18px}.mnx .stats b{font-size:24px}}
+@media(max-width:420px){.mnx .g4{grid-template-columns:1fr}}
+</style>
+
+<div class="mnx">
+
+<!-- 1. HERO -->
+<section class="hero"><div class="w">
+ <div>
+  <span class="pill"><span class="dot"></span> Since 2019 · The inside view of how companies hire</span>
+  <h1>Jobs are everywhere.<br><span class="hl">Getting shortlisted</span> isn't.</h1>
+  <p class="lead">Verified fresher jobs every day, plus the insider playbook: what HR actually checks, what to write, and when to apply. Trusted by 1 lakh+ freshers. Free, always.</p>
+  <div class="ctas">
+   <a class="btn b1" href="https://t.me/meganaukri" target="_blank" rel="noopener">✈ Join free on Telegram</a>
+   <a class="btn b2" href="https://meganaukri.in/category/jobs/">See today's jobs →</a>
+  </div>
+  <div class="stats">
+   <div><b>1 Lakh+</b><span>Freshers in our community</span></div>
+   <div><b>Since 2019</b><span>Helping freshers</span></div>
+   <div><b>200+</b><span>Companies covered</span></div>
+   <div><b>₹0</b><span>Fees. Ever.</span></div>
+  </div>
+ </div>
+ <div class="glass feed">
+  <img class="mega" src="IMG/site-3d-start-here.png" alt="">
+  <div class="feed-h"><strong><span class="dot"></span> Latest verified jobs</strong></div>
+  <div id="mnx-jobs">
+   <a class="job" href="https://meganaukri.in/category/jobs/"><span class="logo" style="background:#e0402a">H</span><span><b>Honeywell System Engineer 2026</b><em>Pune · Freshers &amp; Experienced</em></span><span class="tag">Verified</span></a>
+   <a class="job" href="https://meganaukri.in/category/jobs/"><span class="logo" style="background:#2b7a3d">D</span><span><b>Deloitte Services Associate 2026</b><em>Bengaluru, Hyderabad · 1-4 yrs</em></span><span class="tag">Verified</span></a>
+   <a class="job" href="https://meganaukri.in/category/jobs/"><span class="logo" style="background:#a98b0f">E</span><span><b>EY Associate Analyst 2026</b><em>India · Freshers</em></span><span class="tag">Verified</span></a>
+   <a class="job" href="https://meganaukri.in/category/jobs/"><span class="logo" style="background:#2856c7">C</span><span><b>Cognizant Analyst Trainee 2026</b><em>PAN India · 2024-2026 batch</em></span><span class="tag">Verified</span></a>
+   <a class="job" href="https://meganaukri.in/category/jobs/"><span class="logo" style="background:#e07b00">A</span><span><b>Amazon Transportation Representative</b><em>Hyderabad · Freshers</em></span><span class="tag">Verified</span></a>
+  </div>
+  <div class="feed-f"><span>New jobs at 11 AM &amp; 7 PM</span><a href="https://meganaukri.in/category/jobs/">View all jobs →</a></div>
+ </div>
+</div></section>
+
+<!-- 2. COMPANY STRIP -->
+<div class="strip">
+ <p>Openings shared from companies like</p>
+ <div class="mqw"><div class="mq">
+  <span>Amazon</span><span>Wipro</span><span>IBM</span><span>Deloitte</span><span>Accenture</span><span>Cognizant</span><span>EY</span><span>Capgemini</span><span>Oracle</span><span>Honeywell</span><span>Siemens</span><span>Qualcomm</span><span>TCS</span><span>Zoho</span><span>HPE</span><span>ZS</span>
+  <span>Amazon</span><span>Wipro</span><span>IBM</span><span>Deloitte</span><span>Accenture</span><span>Cognizant</span><span>EY</span><span>Capgemini</span><span>Oracle</span><span>Honeywell</span><span>Siemens</span><span>Qualcomm</span><span>TCS</span><span>Zoho</span><span>HPE</span><span>ZS</span>
+ </div></div>
+</div>
+
+
+<!-- 2b. PROOF -->
+<section style="padding-bottom:40px"><div class="w">
+ <span class="kick">Real channels. Real numbers.</span>
+ <h2>This is what lands on <span class="hl">1 lakh+ phones</span> every day.</h2>
+ <p class="lead">Screenshots from our own Telegram channels this week. Same post, same time, across all 25 channels.</p>
+ <div class="proof">
+  <figure class="phone" style="margin:0"><img src="IMG/site-proof-ch-offcampus.jpg" alt="Off Campus Jobs Telegram channel, 15,321 members" loading="lazy"><figcaption><b>15,321</b>Off Campus Jobs</figcaption></figure>
+  <figure class="phone" style="margin:0"><img src="IMG/site-proof-ch-main.jpg" alt="MegaNaukri Telegram channel, 13,658 subscribers" loading="lazy"><figcaption><b>13,658</b>MegaNaukri | Off Campus</figcaption></figure>
+  <figure class="phone" style="margin:0"><img src="IMG/site-proof-ch-recruit.jpg" alt="Recruitment 2027 Telegram group, 11,262 members" loading="lazy"><figcaption><b>11,262</b>Recruitment 2027</figcaption></figure>
+  <figure class="phone" style="margin:0"><img src="IMG/site-proof-ch-india.jpg" alt="India Jobs Telegram group, 11,046 members" loading="lazy"><figcaption><b>11,046</b>India Jobs | Freshers</figcaption></figure>
+ </div>
+ <p class="proofnote">4 of our 25 channels shown. Member counts as of 5 Dec 2026.</p>
+</div></section>
+
+<!-- 3. DIFFERENT -->
+<section><div class="w">
+ <span class="kick">Why we're different</span>
+ <h2>Not another job link channel.</h2>
+ <p class="lead">Most job pages copy-paste links and stop there. We check every job, and we show you how hiring works from the company's side.</p>
+ <div class="glass cmp">
+  <div class="cmp-row cmp-head"><div class="q"></div><div class="no">Typical job channels</div><div class="yes">MegaNaukri</div></div>
+  <div class="cmp-row"><div class="q">Job links</div><div class="no">Copied from other channels, often expired</div><div class="yes">Checked on the official careers page before posting</div></div>
+  <div class="cmp-row"><div class="q">Eligibility</div><div class="no">You find out after you click</div><div class="yes">Batch, degree and location shown upfront</div></div>
+  <div class="cmp-row"><div class="q">After you apply</div><div class="no">You're on your own</div><div class="yes">Insider playbook: what HR checks, copy-paste templates</div></div>
+  <div class="cmp-row"><div class="q">Money</div><div class="no">Paid courses, "guaranteed job" offers</div><div class="yes">₹0 for job seekers. We never charge.</div></div>
+  <div class="cmp-row"><div class="q">Track record</div><div class="no">Anonymous admins, no history</div><div class="yes">Helping freshers since 2019</div></div>
+ </div>
+</div></section>
+
+<!-- 4. DAILY RHYTHM -->
+<section class="soft"><div class="w">
+ <span class="kick">Your daily edge</span>
+ <h2>Three updates a day. <span class="hl">Zero noise.</span></h2>
+ <p class="lead">Turn on notifications once. We do the searching, checking and explaining.</p>
+ <div class="grid g3" style="margin-top:36px">
+  <div class="glass tcard"><div class="bar" style="background:var(--or)"></div><div class="time">11:00<small>AM</small></div><h3>Morning verified jobs</h3><p>5 fresh IT and fresher openings, each checked on the company's own careers page.</p></div>
+  <div class="glass tcard"><div class="bar" style="background:var(--bl)"></div><div class="time">7:00<small>PM</small></div><h3>Evening verified jobs</h3><p>5 more openings, so you apply within a day of the job going live, when it matters most.</p></div>
+  <div class="glass tcard"><div class="bar" style="background:var(--gr)"></div><div class="time">9:00<small>PM</small></div><h3>One insider post</h3><p>Career Intelligence, quizzes, free resources or the weekend apply list. One post, no spam.</p></div>
+ </div>
+ <div class="week">
+  <div class="day"><b>Mon</b><i>🔥</i><span>Career Intelligence</span></div>
+  <div class="day"><b>Tue</b><i>🧠</i><span>Placement quiz</span></div>
+  <div class="day"><b>Wed</b><i>🎁</i><span>Free resource</span></div>
+  <div class="day"><b>Thu</b><i>🔥</i><span>Career Intelligence</span></div>
+  <div class="day"><b>Fri</b><i>🧠</i><span>Placement quiz</span></div>
+  <div class="day"><b>Sat</b><i>✅</i><span>Weekend apply list</span></div>
+  <div class="day"><b>Sun</b><i>🗳️</i><span>You pick Monday's topic</span></div>
+ </div>
+</div></section>
+
+<!-- 5. PLAYBOOK -->
+<section><div class="w">
+ <div class="rowhead"><div><span class="kick">The insider playbook</span><h2>What recruiters won't tell you.</h2><p class="lead">Short, practical posts with templates you can copy. Written from the hiring side of the table.</p></div><a class="more" href="https://meganaukri.in/category/career-intelligence/">All playbook posts →</a></div>
+ <div class="grid g3" id="mnx-posts" style="margin-top:36px">
+  <a class="glass post" href="https://meganaukri.in/category/career-intelligence/"><div class="ph" style="background-image:url(IMG/site-3d-ci-015.jpg)"></div><div class="pb"><span class="cat">Career Intelligence</span><h3>Your resume is not getting rejected. It is not getting read.</h3><p>Fix the top third of your resume in 10 minutes.</p></div></a>
+  <a class="glass post" href="https://meganaukri.in/category/career-intelligence/"><div class="ph" style="background-image:url(IMG/site-3d-res-003.png)"></div><div class="pb"><span class="cat">Career Intelligence</span><h3>"Sir please refer me" gets ignored. Send this instead.</h3><p>A referral message that people actually reply to.</p></div></a>
+  <a class="glass post" href="https://meganaukri.in/category/career-intelligence/"><div class="ph" style="background-image:url(IMG/site-3d-ci-016.jpg)"></div><div class="pb"><span class="cat">Career Intelligence</span><h3>New posts every Monday and Thursday</h3><p>Join Telegram to get each one at 9 PM.</p></div></a>
+ </div>
+</div></section>
+
+<!-- 6. RESOURCES -->
+<section class="soft"><div class="w">
+ <div class="rowhead"><div><span class="kick">Free resource library</span><h2>Paid-quality material. <span class="hl">Free.</span></h2><p class="lead">Editable in Word and Google Docs, works on mobile, no sign-up. A new one every Wednesday.</p></div><a class="more" href="https://meganaukri.in/category/placement-prep/">Open library →</a></div>
+ <div class="grid g4" style="margin-top:36px">
+  <a class="glass res" data-from="2026-12-09" data-href="https://meganaukri.in/free-fresher-resume-kit-templates/" href="https://t.me/meganaukri"><img src="IMG/site-3d-res-001.png" alt="" loading="lazy"><h3>Fresher Resume Kit</h3><p>4 filled samples, 2 ATS-friendly templates and a cheat sheet.</p><span class="chip c-soon">Drops Wed 9 Dec</span></a>
+  <a class="glass res" data-from="2026-12-16" data-href="https://meganaukri.in/resume-mistakes-checklist-freshers/" href="https://t.me/meganaukri"><img src="IMG/site-3d-res-002.png" alt="" loading="lazy"><h3>25-Point Resume Checklist</h3><p>Fix every "No" before you hit apply. Printable, with a score box.</p><span class="chip c-soon">Drops Wed 16 Dec</span></a>
+  <a class="glass res" data-from="2026-12-23" data-href="https://meganaukri.in/referral-cold-email-templates-freshers/" href="https://t.me/meganaukri"><img src="IMG/site-3d-res-003.png" alt="" loading="lazy"><h3>10 Referral &amp; Cold Email Templates</h3><p>LinkedIn asks, HR emails, follow-ups and thank-you notes.</p><span class="chip c-soon">Drops Wed 23 Dec</span></a>
+  <a class="glass res" data-from="2026-12-30" data-href="https://meganaukri.in/hr-interview-questions-answers-freshers/" href="https://t.me/meganaukri"><img src="IMG/site-3d-res-004.png" alt="" loading="lazy"><h3>30 HR Questions + Answers</h3><p>Sample answers for every question, including salary, shifts and bond.</p><span class="chip c-soon">Drops Wed 30 Dec</span></a>
+ </div>
+</div></section>
+
+<!-- 7. PROMISE -->
+<section><div class="w">
+ <span class="kick">Our promise</span>
+ <h2>Three rules we never break.</h2>
+ <div class="grid g3" style="margin-top:36px">
+  <div class="glass prom"><div class="ic" style="background:rgba(34,197,94,.14)">✅</div><h3>Every job is verified</h3><p>We open the company's own careers page and confirm the opening is live before it reaches you.</p></div>
+  <div class="glass prom"><div class="ic" style="background:rgba(255,138,31,.14)">₹0</div><h3>Zero fees, ever</h3><p>Job seekers never pay MegaNaukri anything. Not for jobs, not for resources, not for "priority".</p></div>
+  <div class="glass prom"><div class="ic" style="background:rgba(76,141,255,.14)">🏢</div><h3>Real companies only</h3><p>Openings from Amazon, IBM, Deloitte, Accenture and 200+ more. No fake or recycled listings.</p></div>
+ </div>
+ <div class="scam"><span style="font-size:26px">⚠️</span><p><b>Scam alert:</b> if anyone asks you for money to get a job, a "registration fee" or a "training deposit", it is a scam. Real companies never charge. Report it to <a href="mailto:support@meganaukri.in" style="color:#fff;text-decoration:underline">support@meganaukri.in</a>.</p></div>
+</div></section>
+
+<!-- 8. COMING SOON -->
+<section class="soft"><div class="w">
+ <span class="kick">Coming soon</span>
+ <h2>We're building what freshers actually need.</h2>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:36px">
+  <div class="glass soonc"><span class="chip c-soon">In development</span><h3>🤖 MegaNaukri Job-Match Bot</h3><p>Tell us your branch, batch and city once. Get only the jobs you're eligible for.</p><ul><li>"You're eligible" check before you apply</li><li>Last-date reminders</li><li>"Is my resume ready for this job?" check</li></ul></div>
+  <div class="glass soonc"><span class="chip c-soon">Planned for 2027</span><h3>🏆 MegaNaukri Hiring Challenges</h3><p>Free skill tests. Top scorers get their profile sent to hiring companies.</p><ul><li>Aptitude, coding and role-based tests</li><li>A verified score you can show recruiters</li><li>Free for every candidate</li></ul></div>
+ </div>
+ <p style="margin-top:22px;color:var(--mut)">Be first in line: <a href="https://t.me/meganaukri" style="color:var(--or2);font-weight:700">join our Telegram</a>, we announce early access there.</p>
+</div></section>
+
+<!-- 9. FOR COMPANIES -->
+<section><div class="w">
+ <div class="b2b">
+  <div><span class="kick" style="color:#a9c1ff">For companies &amp; HR teams</span><h2 style="font-size:clamp(26px,3.4vw,38px)">Hiring freshers? Reach the ones who are actually looking.</h2>
+   <ul><li>Your opening on our website, 25 Telegram channels and Facebook</li><li>An audience of freshers who check jobs every day</li><li>Simple, fast, and priced for startups and growing teams</li></ul>
+   <div class="ctas"><a class="btn b1" href="mailto:jitendra@meganaukri.in?subject=Hiring%20freshers%20via%20MegaNaukri">Talk to us →</a><a class="btn b2" href="mailto:jitendra@meganaukri.in">jitendra@meganaukri.in</a></div></div>
+  <div class="kpi"><div><b>1L+</b><span>Freshers reached</span></div><div><b>25</b><span>Telegram channels</span></div><div><b>2×</b><span>Job updates daily</span></div><div><b>2019</b><span>Running since</span></div></div>
+ </div>
+</div></section>
+
+<!-- 10. STORY -->
+<section class="soft"><div class="w story">
+ <div><span class="kick">Our story</span><h2>Built by people who know how hiring works.</h2><p class="lead">MegaNaukri started in 2019 with one idea: freshers don't lack talent, they lack the inside view. That's still what we do every day.</p>
+  <div class="glass founder"><div class="av"><img src="IMG/site-team-jitendra.jpg" alt="Jitendra Dhage"></div><div><b>Jitendra Dhage</b><p>Founder. Runs a B2B lead generation agency and works closely with recruitment teams at growing businesses.</p></div></div>
+  <div class="glass founder" style="margin-top:14px"><div class="av"><img src="IMG/site-team-kunal.jpg" alt="Kunal Bagde"></div><div><b>Kunal Bagde</b><p>Co-founder. Leads content, technology and the daily verified jobs feed.</p></div></div></div>
+ <div class="tl">
+  <div><b>8 Dec 2019 · The start</b><p>Our first Telegram channel goes live and we start sharing fresher jobs as meganaukri.com.</p><div class="y2019"><img src="IMG/site-proof-ch-2019.jpg" alt="Telegram channel created December 8, 2019"><p style="font-size:13px">Proof: "Channel created December 8, 2019", and our first drive post in January 2020.</p></div></div>
+  <div><b>2019-2024 · The community grows</b><p>Freshers kept sharing it with friends. Today the community is 1 lakh+ strong.</p></div>
+  <div><b>2025 · A fresh start</b><p>Rebuilt as meganaukri.in, with a verified jobs process and a proper website.</p></div>
+  <div><b>2026 · More than jobs</b><p>Jobs twice a day, the insider playbook and a free resource library.</p></div>
+  <div><b>Next · Smarter matching</b><p>Job-Match Bot and Hiring Challenges that connect freshers directly with companies.</p></div>
+ </div>
+</div></section>
+
+<!-- 11. FAQ -->
+<section><div class="w" style="max-width:900px">
+ <span class="kick">FAQ</span><h2>Questions freshers ask us</h2>
+ <div style="margin-top:28px">
+  <details open><summary>Is MegaNaukri really free?</summary><p>Yes. Job seekers never pay us anything: not for jobs, not for resources. If anyone asks you for money in our name, it is a scam.</p></details>
+  <details><summary>How do you verify jobs?</summary><p>Before posting, we open the company's official careers page and check that the opening is real and still live. We share the official apply link only.</p></details>
+  <details><summary>How do I get job alerts?</summary><p>Join our Telegram channel and turn on notifications. New verified jobs arrive at 11 AM and 7 PM, and one career post at 9 PM.</p></details>
+  <details><summary>Who are the jobs for?</summary><p>Mainly freshers and early-career candidates (0-3 years): IT, BPO, core engineering, internships and trainee roles across India.</p></details>
+  <details><summary>Can I share my resume with companies through you?</summary><p>Soon. Our Job-Match Bot will let you create a profile and, with your consent, be shared with hiring companies. Join Telegram to get early access.</p></details>
+  <details><summary>I'm a recruiter. How can I post a job?</summary><p>Email <a href="mailto:jitendra@meganaukri.in" style="color:var(--or2)">jitendra@meganaukri.in</a> with the role, location and apply link. We'll get back to you soon.</p></details>
+ </div>
+</div></section>
+
+<!-- 12. FINAL CTA -->
+<section style="padding-top:20px"><div class="w"><div class="final">
+ <h2>Stop hearing about jobs <span class="hl">after they close.</span></h2>
+ <p class="lead">Join 1,00,000+ freshers who get verified jobs and the insider playbook every day. Free since 2019.</p>
+ <div class="ctas"><a class="btn b1" href="https://t.me/meganaukri" target="_blank" rel="noopener">✈ Join free on Telegram</a><a class="btn b2" href="https://whatsapp.com/channel/0029Vb7Aot5GJP8AAbFgKH3F" target="_blank" rel="noopener">WhatsApp channel</a></div>
+ <div class="socials"><a href="https://www.instagram.com/offcampusjob/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/meganaukri/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/Meganaukri" target="_blank" rel="noopener">Facebook</a><a href="mailto:support@meganaukri.in">support@meganaukri.in</a></div>
+</div></div></section>
+
+</div>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is MegaNaukri really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Job seekers never pay us anything: not for jobs, not for resources. If anyone asks you for money in our name, it is a scam."}},
+{"@type":"Question","name":"How do you verify jobs?","acceptedAnswer":{"@type":"Answer","text":"Before posting, we open the company's official careers page and check that the opening is real and still live. We share the official apply link only."}},
+{"@type":"Question","name":"How do I get job alerts?","acceptedAnswer":{"@type":"Answer","text":"Join our Telegram channel and turn on notifications. New verified jobs arrive at 11 AM and 7 PM, and one career post at 9 PM."}},
+{"@type":"Question","name":"Who are the jobs for?","acceptedAnswer":{"@type":"Answer","text":"Mainly freshers and early-career candidates (0-3 years): IT, BPO, core engineering, internships and trainee roles across India."}},
+{"@type":"Question","name":"I'm a recruiter. How can I post a job?","acceptedAnswer":{"@type":"Answer","text":"Email jitendra@meganaukri.in with the role, location and apply link. We'll get back to you soon."}}]}</script>
+
+<script>
+(function(){
+ var COLORS=['#e0402a','#2b7a3d','#a98b0f','#2856c7','#e07b00','#7c3aed','#0e7490','#be185d'];
+ function dec(s){var t=document.createElement('textarea');t.innerHTML=s;return t.value;}
+ function ago(d){var m=Math.max(1,Math.round((Date.now()-new Date(d+'+05:30'))/60000));if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<24)return h+' hr ago';var dd=Math.round(h/24);return dd+(dd>1?' days ago':' day ago');}
+ function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ // resources: unlock on their date
+ var today=new Date();document.querySelectorAll('.mnx .res[data-from]').forEach(function(a){if(today>=new Date(a.dataset.from+'T21:00:00+05:30')){a.href=a.dataset.href;var c=a.querySelector('.chip');c.className='chip c-new';c.textContent='Free download';}});
+ if(!window.fetch||location.host.indexOf('meganaukri.in')<0)return;
+ fetch('/wp-json/wp/v2/posts?categories=8&per_page=5&_fields=title,link,date').then(function(r){return r.json();}).then(function(js){
+  if(!js||!js.length)return;var h='';js.forEach(function(p,i){var t=dec(p.title.rendered);var parts=t.split('|');var title=parts[0].trim();var meta=parts.slice(1).join(' · ').trim();
+   h+='<a class="job" href="'+p.link+'"><span class="logo" style="background:'+COLORS[i%COLORS.length]+'">'+esc(title.charAt(0))+'</span><span><b>'+esc(title)+'</b><em>'+esc(meta||'Verified opening')+'</em></span><span class="tag">'+ago(p.date)+'</span></a>';});
+  document.getElementById('mnx-jobs').innerHTML=h;}).catch(function(){});
+ fetch('/wp-json/wp/v2/posts?categories=52&per_page=3&_embed=wp:featuredmedia&_fields=title,link,excerpt,_links,_embedded').then(function(r){return r.json();}).then(function(js){
+  if(!js||!js.length)return;var box=document.getElementById('mnx-posts');var cards=box.querySelectorAll('.post');
+  js.forEach(function(p,i){var c=cards[i];if(!c)return;c.href=p.link;c.querySelector('h3').textContent=dec(p.title.rendered);
+   var ex=dec((p.excerpt&&p.excerpt.rendered||'').replace(/<[^>]+>/g,'')).trim();if(ex)c.querySelector('p').textContent=ex.length>110?ex.slice(0,107)+'…':ex;
+   try{var img=p._embedded['wp:featuredmedia'][0].source_url;if(img)c.querySelector('.ph').style.backgroundImage='url('+img+')';}catch(e){}});}).catch(function(){});
+})();
+</script>

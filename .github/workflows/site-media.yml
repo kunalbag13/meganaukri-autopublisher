@@ -1,6 +1,5 @@
 name: Upload site images (content/site)
 on:
-  workflow_dispatch:
   push:
     paths: ['content/site/**']
 jobs:
@@ -8,15 +7,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
       - env:
           WP_URL: ${{ secrets.WP_URL }}
           WP_USER: ${{ secrets.WP_USER }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          BEFORE: ${{ github.event.before }}
         run: |
-          for f in content/site/*.jpg content/site/*.png; do
-            [ -f "$f" ] || continue
+          for f in $(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- content/site); do
+            case "$f" in *.png) ct=image/png;; *.jpg|*.jpeg) ct=image/jpeg;; *) continue;; esac
             name="site-$(basename "$f")"
             curl -s -u "$WP_USER:$WP_APP_PASSWORD" -H "Content-Disposition: attachment; filename=\"$name\"" \
-              -H "Content-Type: image/jpeg" --data-binary @"$f" "${WP_URL%/}/wp-json/wp/v2/media" \
+              -H "Content-Type: $ct" --data-binary @"$f" "${WP_URL%/}/wp-json/wp/v2/media" \
               | python3 -c "import sys,json; d=json.load(sys.stdin); print('UPLOADED', d.get('source_url') or d)"
           done
