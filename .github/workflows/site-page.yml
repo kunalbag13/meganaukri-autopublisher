@@ -1,0 +1,29 @@
+name: Deploy homepage v3 page
+on:
+  workflow_dispatch:
+  push:
+    paths: ['site/home.final.html']
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, urllib.request
+          base=os.environ['WP_URL'].rstrip('/')
+          auth='Basic '+base64.b64encode(f"{os.environ['WP_USER']}:{os.environ['WP_APP_PASSWORD']}".encode()).decode()
+          def req(m,u,d=None):
+              r=urllib.request.Request(base+u,method=m,data=json.dumps(d).encode() if d else None,headers={'Authorization':auth,'Content-Type':'application/json'})
+              return json.load(urllib.request.urlopen(r))
+          html=open('site/home.final.html').read()
+          body={'title':'MegaNaukri Home','slug':'home-v3','status':'publish','content':'<!-- wp:html -->\n'+html+'\n<!-- /wp:html -->','comment_status':'closed'}
+          ex=req('GET','/wp-json/wp/v2/pages?slug=home-v3&status=publish,draft,private&context=edit')
+          p=req('POST',f"/wp-json/wp/v2/pages/{ex[0]['id']}",body) if ex else req('POST','/wp-json/wp/v2/pages',body)
+          raw=p.get('content',{}).get('raw','')
+          print('PAGE', p['id'], p['link'], 'script kept:', '<script>' in raw and 'mnx-jobs' in raw)
+          PY
