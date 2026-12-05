@@ -2,6 +2,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
+
+/* full-width layout inside the GeneratePress theme */
+body:has(.mnx) #right-sidebar,body:has(.mnx) #left-sidebar,body:has(.mnx) .entry-header,body:has(.mnx) .page-header{display:none!important}
+body:has(.mnx) .site.grid-container,body:has(.mnx) .site-content{max-width:none!important;padding:0!important;margin:0!important}
+body:has(.mnx) .content-area,body:has(.mnx) #primary{width:100%!important;float:none!important;margin:0!important;padding:0!important}
+body:has(.mnx) .site-main,body:has(.mnx) .inside-article,body:has(.mnx) .entry-content{margin:0!important;padding:0!important;background:transparent!important;max-width:none!important}
+body:has(.mnx) .site-content{display:block!important}
 .mnx{--bg:#0a0d18;--bg2:#0f1322;--card:#141a2c;--card2:#182036;--line:rgba(255,255,255,.08);--txt:#e9ecf5;--mut:#9aa3b8;--or:#ff8a1f;--or2:#ffb347;--gr:#22c55e;--bl:#4c8dff;--pu:#8b5cf6;
  background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;overflow:hidden;-webkit-font-smoothing:antialiased}
 .mnx *{box-sizing:border-box}
@@ -369,11 +376,11 @@
  // resources: unlock on their date
  var today=new Date();document.querySelectorAll('.mnx .res[data-from]').forEach(function(a){if(today>=new Date(a.dataset.from+'T21:00:00+05:30')){a.href=a.dataset.href;var c=a.querySelector('.chip');c.className='chip c-new';c.textContent='Free download';}});
  if(!window.fetch||location.host.indexOf('meganaukri.in')<0)return;
- fetch('/wp-json/wp/v2/posts?categories=8&per_page=5&_fields=title,link,date').then(function(r){return r.json();}).then(function(js){
+ fetch('/wp-json/wp/v2/posts?'+new URLSearchParams({categories:8,per_page:5,_fields:'title,link,date'})).then(function(r){return r.json();}).then(function(js){
   if(!js||!js.length)return;var h='';js.forEach(function(p,i){var t=dec(p.title.rendered);var parts=t.split('|');var title=parts[0].trim();var meta=parts.slice(1).join(' · ').trim();
    h+='<a class="job" href="'+p.link+'"><span class="logo" style="background:'+COLORS[i%COLORS.length]+'">'+esc(title.charAt(0))+'</span><span><b>'+esc(title)+'</b><em>'+esc(meta||'Verified opening')+'</em></span><span class="tag">'+ago(p.date)+'</span></a>';});
   document.getElementById('mnx-jobs').innerHTML=h;}).catch(function(){});
- fetch('/wp-json/wp/v2/posts?categories=52&per_page=3&_embed=wp:featuredmedia&_fields=title,link,excerpt,_links,_embedded').then(function(r){return r.json();}).then(function(js){
+ fetch('/wp-json/wp/v2/posts?'+new URLSearchParams({categories:52,per_page:3,_embed:'wp:featuredmedia',_fields:'title,link,excerpt,_links,_embedded'})).then(function(r){return r.json();}).then(function(js){
   if(!js||!js.length)return;var box=document.getElementById('mnx-posts');var cards=box.querySelectorAll('.post');
   js.forEach(function(p,i){var c=cards[i];if(!c)return;c.href=p.link;c.querySelector('h3').textContent=dec(p.title.rendered);
    var ex=dec((p.excerpt&&p.excerpt.rendered||'').replace(/<[^>]+>/g,'')).trim();if(ex)c.querySelector('p').textContent=ex.length>110?ex.slice(0,107)+'…':ex;
