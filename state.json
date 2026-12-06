@@ -14,7 +14,36 @@
     "ci-016-n2.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-4.png",
     "weekend-2026-12-05.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-5.png"
   },
-  "poll": {},
+  "poll": {
+    "sent": "2026-12-06",
+    "messages": {
+      "@Fresherjobs13": 52705,
+      "@freshers_jobs_group": 56266,
+      "@offcampusjobs_freshers": 2312,
+      "@meganaukri": 1808,
+      "@placement_jobs_india": 27203,
+      "@offcampus_drive": 26661,
+      "@MNC_Jobs": 20169,
+      "@mechanical_IT_jobs": 39549,
+      "@ITJobs_2022": 18849,
+      "@offcampus_drives": 20076,
+      "@offcampus_recruitment": 19575,
+      "@freshersjobs2022": 18348,
+      "@jobs_for2022": 17414,
+      "@tcs_wipro_infosys_accenture_jobs": 1731,
+      "@meganaukricom": 35701,
+      "@jobs_in": 2138,
+      "@latestgovernmentjobs2020": 1989,
+      "@off_campus_job": 2161,
+      "@campus_drives": 1877,
+      "@jobs_nagpur": 7799,
+      "@jobs_in_nagpur": 6826,
+      "@job_in_bangalore": 1678,
+      "@meganaukriofficial": 151,
+      "@placement_material": 593,
+      "@jobs_2022batch": 2157
+    }
+  },
   "log": [
     "2026-12-02 Career Intelligence #1 (ci-015, resume) -> 25/25",
     "2026-12-02 FB OK | IG skipped",
@@ -23,7 +52,9 @@
     "2026-12-04 Quiz #1 (TCS NQT Style | Aptitude) -> 25/25",
     "2026-12-04 FB OK",
     "2026-12-05 Weekend Apply List (10 jobs) -> 25/25",
-    "2026-12-05 FB OK | IG OK"
+    "2026-12-05 FB OK | IG OK",
+    "2026-12-06 Sunday poll -> 25/25",
+    "2026-12-06 FB OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
