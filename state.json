@@ -1,6 +1,6 @@
 {
   "career_no": 4,
-  "quiz_no": 1,
+  "quiz_no": 2,
   "used_career": [
     "ci-015",
     "ci-016",
@@ -38,7 +38,9 @@
     "2026-12-06 Sunday poll -> 25/25",
     "2026-12-06 FB OK",
     "2026-12-07 Career Intelligence #3 (ci-020, resume) -> 25/25",
-    "2026-12-07 FB OK | IG OK"
+    "2026-12-07 FB OK | IG OK",
+    "2026-12-08 Quiz #2 (Infosys Style | Reasoning) -> 25/25",
+    "2026-12-08 IG QUIZ REEL OK | FB QUIZ REEL OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
