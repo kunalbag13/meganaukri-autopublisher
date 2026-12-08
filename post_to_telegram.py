@@ -193,18 +193,19 @@ def jobs_card(posts, path="jobs_card.png"):
         return None
 
 
-def wp_public_url(path):
-    """Upload the card to meganaukri.in media so Instagram can fetch it. Returns URL or None."""
+def wp_public_url(path, name=None):
+    """Upload an image to meganaukri.in media so Instagram can fetch it. Returns URL or None."""
     wp_url = os.environ.get("WP_URL", "").rstrip("/")
     user, pw = os.environ.get("WP_USER", ""), os.environ.get("WP_APP_PASSWORD", "")
     if not (wp_url and user and pw and path):
         return None
-    name = "jobs-card-" + (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%Y%m%d-%H%M") + ".png"
+    ext = os.path.splitext(path)[1].lower() or ".png"
+    name = name or ("jobs-card-" + (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%Y%m%d-%H%M") + ext)
     try:
         with open(path, "rb") as f:
             r = requests.post(f"{wp_url}/wp-json/wp/v2/media", auth=(user, pw), data=f.read(), timeout=60,
                               headers={"Content-Disposition": f'attachment; filename="{name}"',
-                                       "Content-Type": "image/png"})
+                                       "Content-Type": "image/jpeg" if ext in (".jpg", ".jpeg") else "image/png"})
         if r.status_code in (200, 201):
             return r.json().get("source_url")
         print(f"[WARN] card upload {r.status_code}: {r.text[:150]}")
@@ -213,14 +214,47 @@ def wp_public_url(path):
     return None
 
 
+BIG = ["tcs", "tata", "infosys", "wipro", "accenture", "cognizant", "capgemini", "hcl", "tech mahindra",
+       "ibm", "deloitte", "amazon", "google", "microsoft", "oracle", "flipkart", "ey", "pwc", "kpmg",
+       "jpmorgan", "goldman", "adobe", "cisco", "intel", "dell", "hp", "l&t", "lti", "mindtree", "genpact",
+       "zoho", "paytm", "swiggy", "zomato", "byju", "salesforce", "sap", "samsung", "qualcomm", "nvidia",
+       "walmart", "uber", "meta", "atlassian", "barclays", "hsbc", "citi", "morgan stanley", "reliance"]
+
+
+def big_first(posts):
+    """Best-known company first, so the cover hook stops the scroll."""
+    def score(p):
+        n = (p.get("company") or "").lower()
+        for i, b in enumerate(BIG):
+            if n == b or n.startswith(b + " ") or (" " + b + " ") in (" " + n + " "):
+                return i
+        return 999
+    return sorted(posts, key=score)
+
+
 def post_social(posts):
     try:
         import meta_post
         if not meta_post.enabled():
             print("[META] secrets not set, Facebook/Instagram skipped")
             return
-        card = jobs_card(posts)
         text = final_message(posts)
+        try:
+            from carousel import make_carousel
+            ordered = big_first(posts)
+            paths, hook, theme = make_carousel(ordered, "carousel_out")
+            print(f"[CAROUSEL] {len(paths)} slides, theme {theme}, hook {hook}")
+            urls = []
+            if meta_post.ig_user_id() and POST_STATUS == "publish" and not meta_post.DRY:
+                stamp = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%Y%m%d-%H%M")
+                urls = [wp_public_url(p, f"jobs-{stamp}-{i:02d}.jpg") for i, p in enumerate(paths, 1)]
+            elif meta_post.DRY:
+                urls = [f"https://example/{os.path.basename(p)}" for p in paths]
+            meta_post.post_jobs_carousel(paths, urls, ordered, hook, text)
+            return
+        except Exception as e:
+            print(f"[WARN] carousel failed, falling back to single card: {e}")
+        card = jobs_card(posts)
         url = None
         if card and meta_post.ig_user_id() and POST_STATUS == "publish":
             url = wp_public_url(card)

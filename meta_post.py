@@ -163,3 +163,89 @@ def post_all(photo_path, text, public_image_url=None):
     line = " | ".join(report)
     print(f"[META] {line}")
     return line
+
+
+# ---------------------------------------------------------------- carousel (11 AM / 7 PM jobs)
+def fb_album(paths, caption):
+    """Several photos in one FB post: upload unpublished, then one feed post with attached_media."""
+    if not fb_enabled():
+        return False, "META secrets not set (skipped)"
+    if DRY:
+        print(f"[DRY RUN][FB] album of {len(paths)} slides\n{caption}\n")
+        return True, "dry"
+    ids = []
+    for p in paths:
+        with open(p, "rb") as f:
+            ok, js = _call("POST", f"{PAGE_ID}/photos", data={"published": "false"},
+                           files={"source": (os.path.basename(p), f, "image/jpeg")})
+        if not ok:
+            return False, f"slide upload: {js}"
+        ids.append(js["id"])
+    data = {"message": caption}
+    for i, mid in enumerate(ids):
+        data[f"attached_media[{i}]"] = '{"media_fbid":"%s"}' % mid
+    return _call("POST", f"{PAGE_ID}/feed", data=data)
+
+
+def _ig_wait(cid):
+    for _ in range(15):
+        ok, st = _call("GET", cid, token=IG_TOKEN, params={"fields": "status_code"})
+        if ok and st.get("status_code") == "FINISHED":
+            return True
+        if ok and st.get("status_code") == "ERROR":
+            return False
+        time.sleep(4)
+    return False
+
+
+def ig_carousel(image_urls, caption):
+    igid = ig_user_id()
+    if not igid:
+        return False, "IG_TOKEN not set (skipped)"
+    urls = [u for u in image_urls if u][:10]
+    if len(urls) < 2:
+        return False, "need 2+ public slide URLs (skipped)"
+    if DRY:
+        print(f"[DRY RUN][IG] carousel {len(urls)} slides\n{caption}\n")
+        return True, "dry"
+    kids = []
+    for u in urls:
+        ok, js = _call("POST", f"{igid}/media", token=IG_TOKEN, data={"image_url": u, "is_carousel_item": "true"})
+        if not ok:
+            return False, f"slide container: {js}"
+        if not _ig_wait(js["id"]):
+            return False, "Instagram could not process a slide"
+        kids.append(js["id"])
+    ok, js = _call("POST", f"{igid}/media", token=IG_TOKEN,
+                   data={"media_type": "CAROUSEL", "children": ",".join(kids), "caption": caption})
+    if not ok:
+        return False, f"carousel container: {js}"
+    if not _ig_wait(js["id"]):
+        return False, "carousel not ready"
+    return _call("POST", f"{igid}/media_publish", token=IG_TOKEN, data={"creation_id": js["id"]})
+
+
+def jobs_ig_caption(posts, hook):
+    kicker, tail = hook
+    top = posts[0].get("company", "")
+    lines = [f"{kicker} {top} {tail}".replace("  ", " ").strip(), "", "🏢 Hiring now:"]
+    lines += [f"{i}. {p.get('company', '')}" for i, p in enumerate(posts, 1)]
+    lines += ["", "🔗 Apply links: link in bio 👆 @offcampusjob",
+              "💾 Save this post | 📤 Send it to a friend who needs a job",
+              "🔔 New jobs every day at 11 AM & 7 PM", "",
+              "#meganaukri #offcampusjobs #fresherjobs #freshers #jobsforfreshers #itjobs #hiring "
+              "#jobsearch #internship #campusplacement #jobalert #careers"]
+    return "\n".join(lines)
+
+
+def post_jobs_carousel(paths, public_urls, posts, hook, fb_text_caption):
+    report = []
+    if fb_enabled():
+        ok, info = fb_album(paths, fb_caption(fb_text_caption))
+        report.append(f"FB {'OK' if ok else 'FAILED: ' + str(info)}")
+    if ig_enabled():
+        ok, info = ig_carousel(public_urls, jobs_ig_caption(posts, hook))
+        report.append(f"IG {'OK' if ok else ('skipped' if 'skipped' in str(info) else 'FAILED: ' + str(info))}")
+    line = " | ".join(report) or "FB/IG: secrets not set, skipped"
+    print(f"[META] {line}")
+    return line
