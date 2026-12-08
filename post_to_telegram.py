@@ -115,17 +115,8 @@ def build_message(posts, fancy=True):
     lines = [f"🔥 Off Campus Jobs & Internships {today[-4:]} | Fresher Jobs | {today}", "",
              f"💼 {B('Hiring Now:')} {B(companies)} 👇", "", SEP, ""]
     for idx, p in enumerate(posts, 1):
-        loc = p.get("location") or p.get("city") or "India"
-        lines.append(f"{idx}️⃣ 🏢 {B(p.get('company', ''))} – {B(p.get('role', ''))}")
-        lines.append("")
-        lines.append(f"📍 {B('Location:')} {BM(loc)}")
-        if p.get("eligibility"):
-            lines.append("")
-            lines.append(f"🎓 {B('Eligibility:')} {BM(p['eligibility'])}")
-        if p.get("job_type"):
-            lines.append("")
-            lines.append(f"💼 {B('Type:')} {p['job_type']}")
-        lines.append("")
+        # Short format (Kunal, 8 Dec): only company name, apply link below
+        lines.append(f"{idx}️⃣ 🏢 {B(p.get('company', ''))}")
         lines.append(f"🔗 {B('Apply:')} {track(p['post_url'])}")
         lines += ["", SEP, ""]
     lines += [
