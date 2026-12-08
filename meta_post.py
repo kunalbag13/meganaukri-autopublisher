@@ -27,6 +27,21 @@ IG_ID = os.environ.get("IG_USER_ID", "").strip() or "17841431386472038"  # @offc
 DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
 
 URL_RE = re.compile(r"https?://\S+")
+TAG_RE = re.compile(r"#\w+", re.UNICODE)
+IG_MAX_TAGS = 5  # Instagram hard limit since Dec 2025
+
+
+def cap_tags(caption, limit=IG_MAX_TAGS):
+    """Keep only the first `limit` hashtags (Instagram suppresses/blocks posts with more)."""
+    seen = 0
+
+    def keep(m):
+        nonlocal seen
+        seen += 1
+        return m.group(0) if seen <= limit else ""
+    out = TAG_RE.sub(keep, caption)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    return re.sub(r"\n{3,}", "\n\n", out).strip()
 
 
 def fb_enabled():
@@ -132,6 +147,7 @@ def ig_photo(image_url, caption):
     if DRY:
         print(f"[DRY RUN][IG] {image_url}\n{caption}\n")
         return True, "dry"
+    caption = cap_tags(caption)
     ok, js = _call("POST", f"{igid}/media", token=IG_TOKEN, data={"image_url": image_url, "caption": caption})
     if not ok:
         return False, f"container: {js}"
@@ -217,7 +233,7 @@ def ig_carousel(image_urls, caption):
             return False, "Instagram could not process a slide"
         kids.append(js["id"])
     ok, js = _call("POST", f"{igid}/media", token=IG_TOKEN,
-                   data={"media_type": "CAROUSEL", "children": ",".join(kids), "caption": caption})
+                   data={"media_type": "CAROUSEL", "children": ",".join(kids), "caption": cap_tags(caption)})
     if not ok:
         return False, f"carousel container: {js}"
     if not _ig_wait(js["id"]):
@@ -225,17 +241,23 @@ def ig_carousel(image_urls, caption):
     return _call("POST", f"{igid}/media_publish", token=IG_TOKEN, data={"creation_id": js["id"]})
 
 
-def jobs_ig_caption(posts, hook):
+JOB_TAGS = "#offcampusjobs #fresherjobs #jobsforfreshers #itjobs #meganaukri"
+
+
+def jobs_ig_caption(posts, hook, reel=False):
+    """Hook line (keywords for IG search) -> list -> one clear action each for comment/send/save."""
     kicker, tail = hook
     top = posts[0].get("company", "")
-    lines = [f"{kicker} {top} {tail}".replace("  ", " ").strip(), "", "🏢 Hiring now:"]
-    lines += [f"{i}. {p.get('company', '')}" for i, p in enumerate(posts, 1)]
-    lines += ["", "🔗 Apply links: link in bio 👆 @offcampusjob",
-              "💾 Save this post | 📤 Send it to a friend who needs a job",
-              "🔔 New jobs every day at 11 AM & 7 PM", "",
-              "#meganaukri #offcampusjobs #fresherjobs #freshers #jobsforfreshers #itjobs #hiring "
-              "#jobsearch #internship #campusplacement #jobalert #careers"]
-    return "\n".join(lines)
+    lines = [f"{kicker} {top} {tail}".replace("  ", " ").strip(),
+             "Off-campus jobs for freshers, checked on official career pages.", "", "🏢 Hiring now:"]
+    lines += [f"{i}. {p.get('company', '')}" + (f" – {p['role']}" if p.get("role") else "")
+              for i, p in enumerate(posts, 1)]
+    lines += ["",
+              "🔗 Apply links: link in bio 👆 (same numbers as " + ("this Reel)" if reel else "these slides)"),
+              "💬 Comment the company you're applying to",
+              "📤 Send this to a friend who needs a job",
+              "🔔 Follow @offcampusjob: new jobs every day, 11 AM & 7 PM", "", JOB_TAGS]
+    return cap_tags("\n".join(lines))
 
 
 def post_jobs_carousel(paths, public_urls, posts, hook, fb_text_caption):
@@ -249,3 +271,99 @@ def post_jobs_carousel(paths, public_urls, posts, hook, fb_text_caption):
     line = " | ".join(report) or "FB/IG: secrets not set, skipped"
     print(f"[META] {line}")
     return line
+
+
+# ---------------------------------------------------------------- Reels + Stories (jobs)
+def _ig_wait_video(cid, tries=40):
+    for _ in range(tries):  # videos take 30-120 s to process
+        ok, st = _call("GET", cid, token=IG_TOKEN, params={"fields": "status_code,status"})
+        if ok and st.get("status_code") == "FINISHED":
+            return True, ""
+        if ok and st.get("status_code") == "ERROR":
+            return False, st.get("status", "ERROR")
+        time.sleep(6)
+    return False, "timeout"
+
+
+def ig_permalink(media_id):
+    ok, js = _call("GET", media_id, token=IG_TOKEN, params={"fields": "permalink"})
+    return js.get("permalink") if ok else None
+
+
+def ig_reel(video_url, caption):
+    """Returns (ok, media_id or error)."""
+    igid = ig_user_id()
+    if not igid:
+        return False, "IG_TOKEN not set (skipped)"
+    if not video_url:
+        return False, "no public video URL (skipped)"
+    if DRY:
+        print(f"[DRY RUN][IG] REEL {video_url}\n{cap_tags(caption)}\n")
+        return True, "dry"
+    ok, js = _call("POST", f"{igid}/media", token=IG_TOKEN,
+                   data={"media_type": "REELS", "video_url": video_url, "caption": cap_tags(caption),
+                         "share_to_feed": "true", "thumb_offset": "1500"})
+    if not ok:
+        return False, f"reel container: {js}"
+    ok, why = _ig_wait_video(js["id"])
+    if not ok:
+        return False, f"reel processing: {why}"
+    ok, pub = _call("POST", f"{igid}/media_publish", token=IG_TOKEN, data={"creation_id": js["id"]})
+    return (True, pub.get("id")) if ok else (False, f"reel publish: {pub}")
+
+
+def ig_story(image_url):
+    igid = ig_user_id()
+    if not igid or not image_url:
+        return False, "skipped"
+    if DRY:
+        print(f"[DRY RUN][IG] STORY {image_url}")
+        return True, "dry"
+    ok, js = _call("POST", f"{igid}/media", token=IG_TOKEN, data={"media_type": "STORIES", "image_url": image_url})
+    if not ok:
+        return False, f"story container: {js}"
+    _ig_wait(js["id"])
+    return _call("POST", f"{igid}/media_publish", token=IG_TOKEN, data={"creation_id": js["id"]})
+
+
+def fb_reel(video_url, description):
+    """Facebook Page Reel: start -> upload by URL -> finish/publish."""
+    if not fb_enabled():
+        return False, "META secrets not set (skipped)"
+    if DRY:
+        print(f"[DRY RUN][FB] REEL {video_url}\n{description}\n")
+        return True, "dry"
+    ok, js = _call("POST", f"{PAGE_ID}/video_reels", data={"upload_phase": "start"})
+    if not ok:
+        return False, f"fb reel start: {js}"
+    vid = js.get("video_id")
+    try:
+        r = requests.post(js.get("upload_url") or f"https://rupload.facebook.com/video-upload/v21.0/{vid}",
+                          headers={"Authorization": f"OAuth {TOKEN}", "file_url": video_url}, timeout=120)
+        if r.status_code != 200:
+            return False, f"fb reel upload {r.status_code}: {r.text[:150]}"
+    except Exception as e:
+        return False, f"fb reel upload: {e}"
+    return _call("POST", f"{PAGE_ID}/video_reels",
+                 data={"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+                       "description": description})
+
+
+def post_jobs_reel(video_url, story_url, posts, hook, fb_text_caption):
+    """Reel to IG + FB, then an IG story. Returns (report line, ig_permalink or None, ig_ok)."""
+    report, link, ig_ok = [], None, False
+    if ig_enabled():
+        ok, info = ig_reel(video_url, jobs_ig_caption(posts, hook, reel=True))
+        ig_ok = ok
+        report.append(f"IG REEL {'OK' if ok else ('skipped' if 'skipped' in str(info) else 'FAILED: ' + str(info))}")
+        if ok and info != "dry":
+            link = ig_permalink(info)
+        if ok:
+            sok, sinfo = ig_story(story_url)
+            report.append(f"IG STORY {'OK' if sok else 'FAILED: ' + str(sinfo)[:120]}")
+    if fb_enabled():
+        ok, info = fb_reel(video_url, fb_caption(fb_text_caption))
+        report.append(f"FB REEL {'OK' if ok else 'FAILED: ' + str(info)}")
+    line = " | ".join(report) or "FB/IG: secrets not set, skipped"
+    print(f"[META] {line}")
+    return line, link, ig_ok

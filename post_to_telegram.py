@@ -107,7 +107,7 @@ def utf16_len(s):
 SEP = "━━━━━━━━━━━━━━━"
 
 
-def build_message(posts, fancy=True):
+def build_message(posts, fancy=True, reel_url=None):
     B = bold if fancy else (lambda x: str(x))
     BM = bold_main if fancy else (lambda x: str(x))
     today = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%d %b %Y")
@@ -120,27 +120,28 @@ def build_message(posts, fancy=True):
         lines.append(f"🔗 {B('Apply:')} {track(p['post_url'])}")
         lines += ["", SEP, ""]
     lines += [
+        *([f"🎬 {B('Watch today’s jobs Reel & send it to a friend:')} {reel_url}", ""] if reel_url else []),
         f"🌐 {B('More Jobs:')} https://meganaukri.in", "",
         f"📢 {B('Join our channels for daily fresher jobs, internships & IT openings:')}", "",
         f"💬 {B('WhatsApp:')} {WHATSAPP_URL}",
         f"✈️ {B('Telegram:')} {MAIN_TELEGRAM}",
-        f"📸 {B('Instagram:')} {INSTAGRAM_URL}", "",
+        f"📸 {B('Instagram (daily job Reels):')} {INSTAGRAM_URL}", "",
         hashtags(posts),
     ]
     return "\n".join(lines)
 
 
-def final_message(posts):
+def final_message(posts, reel_url=None):
     """Fancy bold version; if Telegram's 4096 limit is crossed, fall back to plain letters, then fewer jobs."""
     for fancy in (True, False):
-        msg = build_message(posts, fancy)
+        msg = build_message(posts, fancy, reel_url=reel_url)
         if utf16_len(msg) <= 4096:
             return msg
     for n in range(len(posts) - 1, 0, -1):
-        msg = build_message(posts[:n], False)
+        msg = build_message(posts[:n], False, reel_url=reel_url)
         if utf16_len(msg) <= 4096:
             return msg
-    return build_message(posts[:1], False)[:3500]
+    return build_message(posts[:1], False, reel_url=reel_url)[:3500]
 
 
 def send(chat_id, text):
@@ -203,9 +204,9 @@ def wp_public_url(path, name=None):
     name = name or ("jobs-card-" + (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%Y%m%d-%H%M") + ext)
     try:
         with open(path, "rb") as f:
-            r = requests.post(f"{wp_url}/wp-json/wp/v2/media", auth=(user, pw), data=f.read(), timeout=60,
+            r = requests.post(f"{wp_url}/wp-json/wp/v2/media", auth=(user, pw), data=f.read(), timeout=120,
                               headers={"Content-Disposition": f'attachment; filename="{name}"',
-                                       "Content-Type": "image/jpeg" if ext in (".jpg", ".jpeg") else "image/png"})
+                                       "Content-Type": {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".mp4": "video/mp4"}.get(ext, "image/png")})
         if r.status_code in (200, 201):
             return r.json().get("source_url")
         print(f"[WARN] card upload {r.status_code}: {r.text[:150]}")
@@ -232,35 +233,116 @@ def big_first(posts):
     return sorted(posts, key=score)
 
 
+def update_bio_page(posts):
+    """meganaukri.in/jobs-today/ = Instagram 'link in bio': latest jobs, numbered like the Reel/slides."""
+    wp_url = os.environ.get("WP_URL", "").rstrip("/")
+    user, pw = os.environ.get("WP_USER", ""), os.environ.get("WP_APP_PASSWORD", "")
+    from html import escape as E
+    now = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+    rows = []
+    for i, p in enumerate(posts, 1):
+        link = track(p["post_url"], source="instagram", campaign="bio")
+        role = f'<div style="color:#64748b;font-size:15px;margin-top:2px">{E(p.get("role", ""))}</div>' if p.get("role") else ""
+        rows.append(
+            f'<a href="{E(link)}" style="display:flex;align-items:center;gap:14px;text-decoration:none;'
+            f'background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;margin:10px 0;'
+            f'box-shadow:0 2px 8px rgba(15,23,42,.06)">'
+            f'<span style="font:800 22px/1 Inter,system-ui,sans-serif;color:#2563eb;min-width:34px">{i:02d}</span>'
+            f'<span style="flex:1"><span style="font:800 19px/1.25 Inter,system-ui,sans-serif;color:#0f172a">'
+            f'{E(p.get("company", ""))}</span>{role}</span>'
+            f'<span style="background:#2563eb;color:#fff;font:700 15px Inter,system-ui,sans-serif;'
+            f'padding:10px 16px;border-radius:999px;white-space:nowrap">Apply →</span></a>')
+    body = (
+        '<div style="max-width:560px;margin:0 auto;font-family:Inter,system-ui,sans-serif">'
+        f'<p style="color:#64748b;font-size:15px;margin:0 0 6px">Updated {now.strftime("%d %b %Y, %I:%M %p")} IST · '
+        'same numbers as our latest Reel</p>' + "".join(rows) +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">'
+        f'<a href="{MAIN_TELEGRAM}" style="flex:1;text-align:center;background:#229ED9;color:#fff;text-decoration:none;'
+        'font-weight:700;padding:14px;border-radius:14px">Join Telegram (25 channels)</a>'
+        f'<a href="{WHATSAPP_URL}" style="flex:1;text-align:center;background:#25D366;color:#fff;text-decoration:none;'
+        'font-weight:700;padding:14px;border-radius:14px">WhatsApp Channel</a></div>'
+        '<p style="text-align:center;margin-top:16px"><a href="https://meganaukri.in/?utm_source=instagram&amp;utm_medium=social'
+        '&amp;utm_campaign=bio" style="color:#2563eb;font-weight:700">See all jobs on meganaukri.in →</a></p></div>')
+    content = f"<!-- wp:html -->\n{body}\n<!-- /wp:html -->"
+    if os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes") or not (wp_url and user and pw):
+        with open("jobs_today_preview.html", "w", encoding="utf-8") as f:
+            f.write(body)
+        print("[BIO] preview written to jobs_today_preview.html (not uploaded)")
+        return
+    try:
+        api = f"{wp_url}/wp-json/wp/v2/pages"
+        r = requests.get(api, params={"slug": "jobs-today", "status": "publish,draft,private"}, auth=(user, pw), timeout=30)
+        found = r.json() if r.status_code == 200 else []
+        data = {"title": "Today's Jobs – Apply Links", "content": content, "status": "publish", "slug": "jobs-today"}
+        if found:
+            r = requests.post(f"{api}/{found[0]['id']}", json=data, auth=(user, pw), timeout=30)
+        else:
+            r = requests.post(api, json=data, auth=(user, pw), timeout=30)
+        print(f"[BIO] jobs-today page {'updated' if r.status_code in (200, 201) else 'FAILED ' + str(r.status_code)}")
+    except Exception as e:
+        print(f"[WARN] bio page failed: {e}")
+
+
 def post_social(posts):
+    """Reel (IG + FB) + IG story. Falls back to carousel, then single card. Returns IG reel link or None."""
     try:
         import meta_post
         if not meta_post.enabled():
             print("[META] secrets not set, Facebook/Instagram skipped")
-            return
+            return None
         text = final_message(posts)
+        ordered = big_first(posts)
+        dry = meta_post.DRY
+        live = POST_STATUS == "publish" and not dry
+        now = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+        stamp = now.strftime("%Y%m%d-%H%M")
+        update_bio_page(ordered)
+        # 1) Reel
+        try:
+            from carousel import pick, story_frame
+            from reel import make_reel
+            theme, hook, seed = pick(now, len(ordered))
+            out, track, beat = make_reel(ordered, hook, theme, "jobs_reel.mp4", seed=seed, date=now.strftime("%d %b"))
+            print(f"[REEL] {out} music={track} beat={beat} theme={theme[5]} hook={hook}")
+            story = story_frame(ordered, "jobs_story.jpg", now)
+            vurl = wp_public_url(out, f"jobs-reel-{stamp}.mp4") if live else ("https://example/reel.mp4" if dry else None)
+            surl = wp_public_url(story, f"jobs-story-{stamp}.jpg") if live else ("https://example/story.jpg" if dry else None)
+            if vurl:
+                line, link, ig_ok = meta_post.post_jobs_reel(vurl, surl, ordered, hook, text)
+                if ig_ok:
+                    return link
+                print("[WARN] IG reel failed, trying carousel for Instagram")
+                urls = []
+                if live:
+                    from carousel import make_carousel
+                    paths, hook2, _ = make_carousel(ordered, "carousel_out")
+                    urls = [wp_public_url(p, f"jobs-{stamp}-{i:02d}.jpg") for i, p in enumerate(paths, 1)]
+                    ok, info = meta_post.ig_carousel(urls, meta_post.jobs_ig_caption(ordered, hook2))
+                    print(f"[META] IG CAROUSEL fallback {'OK' if ok else 'FAILED: ' + str(info)}")
+                return None
+            print("[WARN] reel upload failed, falling back to carousel")
+        except Exception as e:
+            print(f"[WARN] reel failed, falling back to carousel: {e}")
+        # 2) Carousel
         try:
             from carousel import make_carousel
-            ordered = big_first(posts)
             paths, hook, theme = make_carousel(ordered, "carousel_out")
-            print(f"[CAROUSEL] {len(paths)} slides, theme {theme}, hook {hook}")
             urls = []
-            if meta_post.ig_user_id() and POST_STATUS == "publish" and not meta_post.DRY:
-                stamp = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%Y%m%d-%H%M")
+            if meta_post.ig_user_id() and live:
                 urls = [wp_public_url(p, f"jobs-{stamp}-{i:02d}.jpg") for i, p in enumerate(paths, 1)]
-            elif meta_post.DRY:
+            elif dry:
                 urls = [f"https://example/{os.path.basename(p)}" for p in paths]
             meta_post.post_jobs_carousel(paths, urls, ordered, hook, text)
-            return
+            return None
         except Exception as e:
             print(f"[WARN] carousel failed, falling back to single card: {e}")
+        # 3) Single card
         card = jobs_card(posts)
-        url = None
-        if card and meta_post.ig_user_id() and POST_STATUS == "publish":
-            url = wp_public_url(card)
+        url = wp_public_url(card) if card and meta_post.ig_user_id() and live else None
         meta_post.post_all(card, text, url)
     except Exception as e:
         print(f"[WARN] Facebook/Instagram step failed: {e}")
+    return None
 
 
 def main():
@@ -280,10 +362,12 @@ def main():
         print("[INFO] No posts published today. Skipping Telegram post.")
         return
 
-    text = final_message(posts)
+    posts = big_first(posts)  # best-known company first everywhere (same numbers on Telegram, Reel, bio page)
+    # Instagram/Facebook first, so the Telegram post can send people to the fresh Reel (first-hour push)
+    reel_url = post_social(posts)
+    text = final_message(posts, reel_url=reel_url)
     if os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes"):
         print(text)
-        post_social(posts)
         return
     ok, failed = [], []
     for i, cid in enumerate(ids):
@@ -307,7 +391,6 @@ def main():
             hint = " (make the bot ADMIN with 'Post messages' permission)"
         print(f"- {cid}: {err}{hint}")
     print("======================================")
-    post_social(posts)
     if ids and not ok:
         sys.exit(1)  # all failed -> workflow fails -> GitHub emails you
 

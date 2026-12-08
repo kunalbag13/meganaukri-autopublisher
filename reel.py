@@ -8,6 +8,7 @@ starting at its first loud part. Frames are drawn with Pillow and piped into ffm
 import glob
 import math
 import os
+import re
 import subprocess
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -17,6 +18,14 @@ FD = os.path.join(HERE, "assets", "fonts")
 W, H, FPS = 1080, 1920, 30
 SAFE_TOP, SAFE_BOT = 230, 420  # keep text clear of the Reels UI
 _fc = {}
+
+
+def ffmpeg_bin():
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return "ffmpeg"
 
 
 def F(name, size):
@@ -57,7 +66,7 @@ def analyse(track):
     try:
         import numpy as np
         sr = 8000
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", track, "-t", "70", "-ac", "1", "-ar", str(sr),
+        raw = subprocess.run([ffmpeg_bin(), "-v", "error", "-i", track, "-t", "70", "-ac", "1", "-ar", str(sr),
                               "-f", "s16le", "-"], capture_output=True, check=True).stdout
         a = np.frombuffer(raw, dtype=np.int16).astype(np.float32)
         hop = 80  # 100 per second
@@ -82,10 +91,13 @@ def analyse(track):
 
 # ------------------------------------------------------------------ drawing helpers
 def sprite(text, fnt, fill):
+    """Text sprite with a fixed ascent/descent box, so words on one line share the same baseline."""
     d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    l, t, r, b = d.textbbox((0, 0), text, font=fnt)
-    im = Image.new("RGBA", (r - l + 8, b - t + 8), (0, 0, 0, 0))
-    ImageDraw.Draw(im).text((4 - l, 4 - t), text, font=fnt, fill=fill)
+    asc, desc = fnt.getmetrics()
+    l, _, r, _ = d.textbbox((0, 0), text, font=fnt)
+    top = int(asc * 0.18)  # trim empty space above cap height
+    im = Image.new("RGBA", (r - l + 8, asc + desc - top + 8), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((4 - l, 4 - top), text, font=fnt, fill=fill)
     return im
 
 
@@ -185,6 +197,13 @@ def build(posts, hook, theme, date, beat):
 
     # 1. hook
     fk, kl = fit_lines(kicker, "InterDisplay-ExtraBold.otf", 84, W - 160, 3, 56)
+    sent = [x for x in re.split(r"(?<=[?.!])\s+", kicker) if x]
+    if 1 < len(sent) <= 3:  # one sentence per line reads better ("No campus placement?" / "No problem.")
+        for size in range(84, 54, -6):
+            f2 = F("InterDisplay-ExtraBold.otf", size)
+            if all(ImageDraw.Draw(Image.new("RGBA", (1, 1))).textlength(x, font=f2) <= W - 160 for x in sent):
+                fk, kl = f2, sent
+                break
     words = []
     y = 700
     for line in kl:
@@ -250,7 +269,7 @@ def build(posts, hook, theme, date, beat):
     dc = max(1.3, round(1.4 / b) * b)
     for i, p in enumerate(posts):
         num = sprite(f"{i + 1:02d}", nf, acc)
-        f, ls = fit_lines(p.get("company", ""), "InterDisplay-Black.otf", 170, W - 160, 3, 80)
+        f, ls = fit_lines(p.get("company", ""), "InterDisplay-Black.otf", 170, W - 160, 2, 80)
         nm = [sprite(l, f, txt) for l in ls]
         role = (p.get("role") or "").strip()
         rs = []
@@ -258,11 +277,14 @@ def build(posts, hook, theme, date, beat):
             fr, rl = fit_lines(role, "Poppins-Medium.ttf", 54, W - 160, 2, 38)
             rs = [(sprite(l, fr, mut), int(fr.size * 1.3)) for l in rl]
 
-        def comp_scene(c, t, num=num, nm=nm, f=f, rs=rs):
+        block = len(nm) * int(f.size * 1.04) + 16 + sum(lh for _, lh in rs)
+        up = max(0, block - 260)  # long names/roles: lift the whole block
+
+        def comp_scene(c, t, num=num, nm=nm, f=f, rs=rs, up=up):
             k = t / 0.3
-            put(c, num, 80 - 120 * (1 - out_cubic(k)), 560, alpha=out_cubic(k))
-            put(c, hp, 80, 890, alpha=out_cubic((t - 0.1) / 0.25))
-            y = 990
+            put(c, num, 80 - 120 * (1 - out_cubic(k)), 560 - up, alpha=out_cubic(k))
+            put(c, hp, 80, 890 - up, alpha=out_cubic((t - 0.1) / 0.25))
+            y = 990 - up
             for j, s in enumerate(nm):
                 kk = (t - 0.08 - j * 0.06) / 0.32
                 put(c, s, 80 + 260 * (1 - out_cubic(kk)), y, alpha=out_cubic(kk * 1.6))
@@ -274,7 +296,7 @@ def build(posts, hook, theme, date, beat):
                 y += lh
             kk = (t - 0.4) / 0.3
             pulse = 1 + 0.03 * math.sin(max(0, t - 0.7) * 9)
-            put(c, ap, W // 2, H - SAFE_BOT - 150, scale=out_back(kk) * pulse, alpha=out_cubic(kk * 2), anchor="c")
+            put(c, ap, W // 2, max(H - SAFE_BOT - 150, y + 60), scale=out_back(kk) * pulse, alpha=out_cubic(kk * 2), anchor="c")
         scenes.append((dc, comp_scene))
 
     # 4. outro
@@ -318,7 +340,7 @@ def make_reel(posts, hook, theme, out="reel.mp4", seed=0, date=""):
     acc = rgb(theme[2])
     brand = sprite("MegaNaukri", F("InterDisplay-ExtraBold.otf", 36), rgb(theme[3]))
     since = sprite("· Since 2019", F("Inter-Medium.otf", 30), rgb(theme[4]))
-    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+    cmd = [ffmpeg_bin(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-"]
     if track:
         cmd += ["-ss", f"{start:.2f}", "-i", track]

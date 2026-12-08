@@ -184,7 +184,7 @@ def cover(posts, theme, date, hook, y0=None):
         y += 62
     if y0 == 0:
         return y - 200 - OFF // 3
-    d.text((W - 80, H - 190 - BOT), ("Watch till the end" if H > 1350 else "Swipe  →"), font=F("InterDisplay-ExtraBold.otf", 44), fill=acc, anchor="rm")
+    d.text((W - 80, H - 190 - BOT), (CTA or ("Watch till the end" if H > 1350 else "Swipe  →")), font=F("InterDisplay-ExtraBold.otf", 44), fill=acc, anchor="rm")
     footer(d, theme)
     return im
 
@@ -240,17 +240,41 @@ def outro(theme, idx, total):
     return im
 
 
-def make_carousel(posts, out_dir="carousel_out", now=None, height=1350):
-    set_size(height)
-    now = now or (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30))
+CTA = None  # cover call-to-action override (stories)
+
+
+def pick(now, n):
+    """Theme of the weekday + rotating hook (changes every slot)."""
     theme = THEMES[now.weekday()]
-    posts = [p for p in posts if p.get("company")][:8]
-    n = len(posts)
     seed = now.toordinal() * 2 + (0 if now.hour < 15 else 1)
     k, t = HOOKS[seed % len(HOOKS)]
     if n < 2 and "{more}" in t:
         k, t = HOOKS[0]
-    hook = (k, t.format(more=max(n - 1, 0)).replace("1 more companies", "1 more company"))
+    return theme, (k, t.format(more=max(n - 1, 0)).replace("1 more companies", "1 more company")), seed
+
+
+def story_frame(posts, out_path, now=None):
+    """9:16 story image = reel cover with 'new reel' call to action."""
+    global CTA
+    now = now or (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30))
+    posts = [p for p in posts if p.get("company")][:8]
+    theme, hook, _ = pick(now, len(posts))
+    set_size(1920)
+    CTA = "New Reel on our profile"
+    try:
+        cover(posts, theme, now.strftime("%d %b"), hook).save(out_path, quality=92)
+    finally:
+        CTA = None
+        set_size(1350)
+    return out_path
+
+
+def make_carousel(posts, out_dir="carousel_out", now=None, height=1350):
+    set_size(height)
+    now = now or (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30))
+    posts = [p for p in posts if p.get("company")][:8]
+    n = len(posts)
+    theme, hook, _ = pick(now, n)
     os.makedirs(out_dir, exist_ok=True)
     total = n + 2
     slides = [cover(posts, theme, now.strftime("%d %b"), hook)]
