@@ -13,6 +13,16 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 FD = os.path.join(HERE, "assets", "fonts")
 W, H = 1080, 1350
+OFF = 0     # extra top offset for tall (reel) frames
+BOT = 0     # extra bottom safe area (Reels caption/buttons sit there)
+
+
+def set_size(h):
+    """1350 = feed carousel, 1920 = reel frame."""
+    global H, OFF, BOT
+    H = h
+    OFF = (h - 1350) // 2 if h > 1350 else 0
+    BOT = 260 if h > 1350 else 0
 
 # bg1, bg2 (gradient), accent, text, muted, name
 THEMES = [
@@ -120,26 +130,26 @@ def pill(d, x, y, text, theme, solid=True, size=30):
 
 def footer(d, theme, idx=None, total=None):
     mut = rgb(theme[4])
-    d.text((80, H - 90), "MegaNaukri", font=F("InterDisplay-ExtraBold.otf", 34), fill=rgb(theme[3]), anchor="lm")
-    d.text((80 + d.textlength("MegaNaukri", font=F("InterDisplay-ExtraBold.otf", 34)) + 16, H - 90),
+    d.text((80, H - 90 - BOT), "MegaNaukri", font=F("InterDisplay-ExtraBold.otf", 34), fill=rgb(theme[3]), anchor="lm")
+    d.text((80 + d.textlength("MegaNaukri", font=F("InterDisplay-ExtraBold.otf", 34)) + 16, H - 90 - BOT),
            "· Since 2019", font=F("Inter-Medium.otf", 28), fill=mut, anchor="lm")
     if idx is not None:
-        d.text((W - 80, H - 90), f"{idx}/{total}", font=F("Inter-Bold.otf", 30), fill=mut, anchor="rm")
+        d.text((W - 80, H - 90 - BOT), f"{idx}/{total}", font=F("Inter-Bold.otf", 30), fill=mut, anchor="rm")
 
 
 def cover(posts, theme, date, hook, y0=None):
     if y0 is None:
         probe = cover(posts, theme, date, hook, y0=0)
-        top_free, bottom = 200, H - 240
+        top_free, bottom = 200 + OFF // 3, H - 240 - BOT
         y0 = max(0, (bottom - top_free - probe) // 2)
         return cover(posts, theme, date, hook, y0=y0)
     im = bg(theme)
     d = ImageDraw.Draw(im)
     txt, acc, mut = rgb(theme[3]), rgb(theme[2]), rgb(theme[4])
     kicker, tail = hook
-    pill(d, 80, 90, f"{date}  •  Off-Campus Jobs", theme)
+    pill(d, 80, 90 + OFF // 3, f"{date}  •  Off-Campus Jobs", theme)
     fk, kl = fit(d, kicker, "InterDisplay-ExtraBold.otf", 70, W - 160, 2, 44)
-    y = 200 + y0
+    y = 200 + OFF // 3 + y0
     for l in kl:
         d.text((80, y), l, font=fk, fill=txt)
         y += int(fk.size * 1.15)
@@ -173,8 +183,8 @@ def cover(posts, theme, date, hook, y0=None):
             x += w + 16
         y += 62
     if y0 == 0:
-        return y - 200
-    d.text((W - 80, H - 190), "Swipe  →", font=F("InterDisplay-ExtraBold.otf", 44), fill=acc, anchor="rm")
+        return y - 200 - OFF // 3
+    d.text((W - 80, H - 190 - BOT), ("Watch till the end" if H > 1350 else "Swipe  →"), font=F("InterDisplay-ExtraBold.otf", 44), fill=acc, anchor="rm")
     footer(d, theme)
     return im
 
@@ -183,10 +193,10 @@ def company(p, theme, idx, total):
     im = bg(theme)
     d = ImageDraw.Draw(im)
     txt, acc, mut = rgb(theme[3]), rgb(theme[2]), rgb(theme[4])
-    d.text((80, 150), f"{idx - 1:02d}", font=F("InterDisplay-Black.otf", 200), fill=acc + (0,) if False else acc)
-    pill(d, 80, 430, "HIRING NOW", theme, solid=False)
+    d.text((80, 150 + OFF // 2), f"{idx - 1:02d}", font=F("InterDisplay-Black.otf", 200), fill=acc + (0,) if False else acc)
+    pill(d, 80, 430 + OFF // 2, "HIRING NOW", theme, solid=False)
     f, lines = fit(d, p.get("company", ""), "InterDisplay-Black.otf", 150, W - 160, 3, 70)
-    y = 540
+    y = 540 + OFF // 2
     for l in lines:
         d.text((80, y), l, font=f, fill=txt)
         y += int(f.size * 1.05)
@@ -198,7 +208,7 @@ def company(p, theme, idx, total):
             d.text((80, y), l, font=fr, fill=mut)
             y += int(fr.size * 1.3)
     # apply box
-    by = H - 330
+    by = H - 330 - BOT
     d.rounded_rectangle((80, by, W - 80, by + 150), radius=36, fill=acc)
     dark = sum(acc) > 450
     c = (15, 23, 42) if dark else (255, 255, 255)
@@ -213,13 +223,13 @@ def outro(theme, idx, total):
     d = ImageDraw.Draw(im)
     txt, acc, mut = rgb(theme[3]), rgb(theme[2]), rgb(theme[4])
     f = F("InterDisplay-Black.otf", 104)
-    y = 220
+    y = 220 + OFF
     for l in ["New jobs.", "Every day.", "11 AM & 7 PM."]:
         d.text((80, y), l, font=f, fill=txt if l != "11 AM & 7 PM." else acc)
         y += 118
     y += 60
     fi = F("Poppins-Medium.ttf", 44)
-    for icon, t in [("➜", f"Follow {HANDLE}"), ("➜", "Save this post for later"), ("➜", "Send it to a friend who needs a job")]:
+    for icon, t in [("➜", f"Follow {HANDLE}"), ("➜", "Save this for later"), ("➜", "Send it to a friend who needs a job")]:
         d.text((80, y), "•", font=F("Poppins-Bold.ttf", 60), fill=acc, anchor="lm")
         d.text((130, y), t, font=fi, fill=txt, anchor="lm")
         y += 90
@@ -230,7 +240,8 @@ def outro(theme, idx, total):
     return im
 
 
-def make_carousel(posts, out_dir="carousel_out", now=None):
+def make_carousel(posts, out_dir="carousel_out", now=None, height=1350):
+    set_size(height)
     now = now or (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30))
     theme = THEMES[now.weekday()]
     posts = [p for p in posts if p.get("company")][:8]
@@ -250,6 +261,7 @@ def make_carousel(posts, out_dir="carousel_out", now=None):
         p = os.path.join(out_dir, f"slide{i:02d}.jpg")
         s.save(p, quality=92)
         paths.append(p)
+    set_size(1350)
     return paths, hook, theme[5]
 
 
