@@ -775,7 +775,7 @@ def quiz_reel(plan, stext, st):
         if not url:
             return False
         ok, info = meta_post.ig_reel(url, quiz_caption(plan["quiz"]))
-        fok, finfo = meta_post.fb_reel(url, stext)
+        fok, finfo = meta_post.fb_reel(url, stext, out)
         line = f"IG QUIZ REEL {'OK' if ok else 'FAILED: ' + str(info)} | FB QUIZ REEL {'OK' if fok else 'FAILED: ' + str(finfo)}"
         print(f"[META] {line}")
         st["log"].append(f"{TODAY} {line}")

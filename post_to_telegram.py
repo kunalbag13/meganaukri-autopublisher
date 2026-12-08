@@ -308,7 +308,7 @@ def post_social(posts):
             vurl = wp_public_url(out, f"jobs-reel-{stamp}.mp4") if live else ("https://example/reel.mp4" if dry else None)
             surl = wp_public_url(story, f"jobs-story-{stamp}.jpg") if live else ("https://example/story.jpg" if dry else None)
             if vurl:
-                line, link, ig_ok = meta_post.post_jobs_reel(vurl, surl, ordered, hook, text)
+                line, link, ig_ok = meta_post.post_jobs_reel(vurl, surl, ordered, hook, text, out)
                 if ig_ok:
                     return link
                 print("[WARN] IG reel failed, trying carousel for Instagram")

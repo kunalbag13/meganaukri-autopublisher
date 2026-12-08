@@ -335,8 +335,8 @@ def ig_story(image_url):
     return _call("POST", f"{igid}/media_publish", token=IG_TOKEN, data={"creation_id": js["id"]})
 
 
-def fb_reel(video_url, description):
-    """Facebook Page Reel: start -> upload by URL -> finish/publish."""
+def fb_reel(video_url, description, path=None):
+    """Facebook Page Reel: start -> upload (file bytes when we have them, else by URL) -> finish/publish."""
     if not fb_enabled():
         return False, "META secrets not set (skipped)"
     if DRY:
@@ -347,8 +347,14 @@ def fb_reel(video_url, description):
         return False, f"fb reel start: {js}"
     vid = js.get("video_id")
     try:
-        r = requests.post(js.get("upload_url") or f"https://rupload.facebook.com/video-upload/v21.0/{vid}",
-                          headers={"Authorization": f"OAuth {TOKEN}", "file_url": video_url}, timeout=120)
+        up = js.get("upload_url") or f"https://rupload.facebook.com/video-upload/v21.0/{vid}"
+        if path and os.path.exists(path):  # direct bytes: avoids our host rate-limiting Facebook's fetch (429)
+            with open(path, "rb") as f:
+                data = f.read()
+            r = requests.post(up, headers={"Authorization": f"OAuth {TOKEN}", "offset": "0",
+                                           "file_size": str(len(data))}, data=data, timeout=180)
+        else:
+            r = requests.post(up, headers={"Authorization": f"OAuth {TOKEN}", "file_url": video_url}, timeout=120)
         if r.status_code != 200:
             return False, f"fb reel upload {r.status_code}: {r.text[:150]}"
     except Exception as e:
@@ -358,7 +364,7 @@ def fb_reel(video_url, description):
                        "description": description})
 
 
-def post_jobs_reel(video_url, story_url, posts, hook, fb_text_caption):
+def post_jobs_reel(video_url, story_url, posts, hook, fb_text_caption, video_path=None):
     """Reel to IG + FB, then an IG story. Returns (report line, ig_permalink or None, ig_ok)."""
     report, link, ig_ok = [], None, False
     if ig_enabled():
@@ -371,7 +377,10 @@ def post_jobs_reel(video_url, story_url, posts, hook, fb_text_caption):
             sok, sinfo = ig_story(story_url)
             report.append(f"IG STORY {'OK' if sok else 'FAILED: ' + str(sinfo)[:120]}")
     if fb_enabled():
-        ok, info = fb_reel(video_url, fb_caption(fb_text_caption))
+        ok, info = fb_reel(video_url, fb_caption(fb_text_caption), video_path)
+        if not ok:  # Facebook still gets the jobs as a text post with clickable links
+            tok, _ = fb_text(fb_caption(fb_text_caption))
+            info = f"{info} (text post fallback {'OK' if tok else 'FAILED'})"
         report.append(f"FB REEL {'OK' if ok else 'FAILED: ' + str(info)}")
     line = " | ".join(report) or "FB/IG: secrets not set, skipped"
     print(f"[META] {line}")
