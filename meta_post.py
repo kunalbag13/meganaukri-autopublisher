@@ -244,6 +244,11 @@ def ig_carousel(image_urls, caption):
 JOB_TAGS = "#offcampusjobs #fresherjobs #jobsforfreshers #itjobs #meganaukri"
 
 
+def comment_dm_on():
+    """Switched on only after Kunal sets up Meta Business Suite 'Comment to message' (keyword JOB -> DM)."""
+    return os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config", "comment_dm_on"))
+
+
 def jobs_ig_caption(posts, hook, reel=False):
     """Hook line (keywords for IG search) -> list -> one clear action each for comment/send/save."""
     kicker, tail = hook
@@ -252,9 +257,13 @@ def jobs_ig_caption(posts, hook, reel=False):
              "Off-campus jobs for freshers, checked on official career pages.", "", "🏢 Hiring now:"]
     lines += [f"{i}. {p.get('company', '')}" + (f" – {p['role']}" if p.get("role") else "")
               for i, p in enumerate(posts, 1)]
-    lines += ["",
-              "🔗 Apply links: link in bio 👆 (same numbers as " + ("this Reel)" if reel else "these slides)"),
-              "💬 Comment the company you're applying to",
+    if comment_dm_on():
+        lines += ["", "💬 Comment JOB and we'll DM you all apply links",
+                  "🔗 Or tap the link in bio 👆 (same numbers as " + ("this Reel)" if reel else "these slides)")]
+    else:
+        lines += ["", "🔗 Apply links: link in bio 👆 (same numbers as " + ("this Reel)" if reel else "these slides)"),
+                  "💬 Comment the company you're applying to"]
+    lines += [
               "📤 Send this to a friend who needs a job",
               "🔔 Follow @offcampusjob: new jobs every day, 11 AM & 7 PM", "", JOB_TAGS]
     return cap_tags("\n".join(lines))

@@ -265,7 +265,12 @@ def build(posts, hook, theme, date, beat):
     # 3. one scene per company
     nf = F("InterDisplay-Black.otf", 260)
     hp = pill_sprite("HIRING NOW", F("Inter-Bold.otf", 34), acc, outline=acc)
-    ap = pill_sprite("Apply link in bio  →", F("InterDisplay-ExtraBold.otf", 52), dark_on_acc, bg=acc, pad=56, h=124)
+    try:
+        from meta_post import comment_dm_on
+        dm = comment_dm_on()
+    except Exception:
+        dm = False
+    ap = pill_sprite("Comment JOB for apply links" if dm else "Apply link in bio  →", F("InterDisplay-ExtraBold.otf", 52), dark_on_acc, bg=acc, pad=56, h=124)
     dc = max(1.3, round(1.4 / b) * b)
     for i, p in enumerate(posts):
         num = sprite(f"{i + 1:02d}", nf, acc)
