@@ -17,9 +17,10 @@ Last updated: 8 Dec 2026
 ## Automation (this repo, triggered by cron-job.org, PC can be off)
 | When | What | Code |
 |---|---|---|
-| 11 AM + 7 PM | 5 verified jobs → meganaukri.in + 25 Telegram channels + FB page + Instagram (blue jobs card) | post_to_telegram.py |
+| 11 AM + 7 PM | 5 verified jobs → meganaukri.in + 25 Telegram channels (short format: company name + apply link only, since 8 Dec) + FB album + Instagram carousel | post_to_telegram.py + carousel.py |
 | 9 PM | Mon/Thu Career Intelligence (orange), Tue/Fri quiz, Wed free resource (green), Sat weekend list (blue), Sun poll | night_post.py |
 - Content banks: content/career.md (career posts), content/resources.md (res-001 Resume Kit 9 Dec, res-002 16 Dec, res-003 23 Dec, res-004 30 Dec). Overrides: content/override/YYYY-MM-DD.md.
+- Carousel (since 8 Dec 7 PM): carousel.py, 1080x1350, theme changes by weekday (7 themes), 7 rotating true hooks, best-known company first (BIG list in post_to_telegram.py), slides uploaded to WP media for IG. Falls back to the single blue card if it fails.
 - Cards: card_maker.py (dark 3D theme; raw Gemini images in content/cards/raw/).
 - Facebook/Instagram: meta_post.py. Secrets: META_PAGE_TOKEN + FB_PAGE_ID (page "Offcampus jobs India", never expires), IG_TOKEN (system user "MegaNaukri Bot" in business portfolio "kunal", never expires), IG account @offcampusjob (17841431386472038). Quiz/poll days: FB text only.
 - All links carry UTM tags (utm_source=telegram / facebook). Failures alert ADMIN_CHAT_ID on Telegram.
@@ -34,9 +35,10 @@ Last updated: 8 Dec 2026
 ## NEXT (in order)
 1. Homepage "live karo": deploy latest site/home.html, set as front page, hide duplicate H1 title, Rank Math title "MegaNaukri – Verified Fresher & Off-Campus Jobs Daily | Since 2019" + description, OG share image, WebP images, click tracking on Telegram/WhatsApp/Talk-to-us buttons, resubmit sitemap, hide "Uncategorized" in footer. Header logo needs a transparent PNG from Kunal.
 2. Kunal travels 9-14 Dec: automation runs alone. Check 9 Dec 9 PM Resume Kit post.
-3. After 15 Dec: HR outreach by Jitendra (doc "MegaNaukri HR Outreach Kit": paid posts Rs 1,999 / 3,499 / 7,999; checkpoints 20 Dec, 31 Dec = 3 paying companies, 28 Feb). Build /for-companies/ page.
-4. Talent pool Google Form with consent (fields + consent line are in the Privacy Policy draft doc), then poll + waitlist post.
-5. Later: Job-Match Telegram bot, LinkedIn auto-posting (linkedin.com/company/meganaukri), Google Indexing API, January content batch (Gemini images need Kunal's PC on), real student feedback post.
+3. After 15 Dec, FIRST: Reels. Kunal wants carousel AND reel regularly. Plan: same slides → 10-12 s Reel (ffmpeg, transitions on beat) with royalty-free music (Pixabay Music, 8-10 tracks in assets/music/, or own tracks from his ElevenLabs plan if its terms allow commercial use). Trending Instagram audio is NOT possible via API (and putting copyrighted songs in the video gets it muted/struck), so jugaad: also send the silent reel to ADMIN_CHAT_ID so Kunal/Jitendra can post it from the phone with a trending song; otherwise the auto version goes out. Show a sample reel first, then go live. Proposed: carousel 11 AM, reel 7 PM (+ FB Reel).
+4. After 15 Dec: HR outreach by Jitendra (doc "MegaNaukri HR Outreach Kit": paid posts Rs 1,999 / 3,499 / 7,999; checkpoints 20 Dec, 31 Dec = 3 paying companies, 28 Feb). Build /for-companies/ page.
+5. Talent pool Google Form with consent (fields + consent line are in the Privacy Policy draft doc), then poll + waitlist post.
+6. Later: Job-Match Telegram bot, LinkedIn auto-posting (linkedin.com/company/meganaukri), Google Indexing API, January content batch (Gemini images need Kunal's PC on), real student feedback post.
 
 ## Watch-outs
 - Page "Offcampus jobs India" sits in Jitendra's restricted business portfolio (ads blocked). Posting works; long-term move it to portfolio "kunal".
