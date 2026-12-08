@@ -758,6 +758,37 @@ def social_text(plan, text):
     return text
 
 
+def quiz_reel(plan, stext, st):
+    """Tue/Fri quiz as a Reel on Instagram + Facebook (comment your answer, answer revealed at the end).
+    Returns True when Instagram got the reel; otherwise the old text/photo path runs."""
+    try:
+        import meta_post
+        from carousel import THEMES
+        from post_to_telegram import wp_public_url
+        from reel import make_quiz_reel, quiz_caption
+        out, track = make_quiz_reel(plan["quiz"], THEMES[6], "quiz_reel.mp4", seed=TODAY.toordinal())
+        print(f"[QUIZ REEL] {out} music={track}")
+        if DRY_RUN:
+            print(f"[DRY RUN][IG] QUIZ REEL\n{meta_post.cap_tags(quiz_caption(plan['quiz']))}")
+            return True
+        url = wp_public_url(out, f"quiz-reel-{TODAY.isoformat()}.mp4")
+        if not url:
+            return False
+        ok, info = meta_post.ig_reel(url, quiz_caption(plan["quiz"]))
+        fok, finfo = meta_post.fb_reel(url, stext)
+        line = f"IG QUIZ REEL {'OK' if ok else 'FAILED: ' + str(info)} | FB QUIZ REEL {'OK' if fok else 'FAILED: ' + str(finfo)}"
+        print(f"[META] {line}")
+        st["log"].append(f"{TODAY} {line}")
+        if not fok and meta_post.fb_enabled():
+            meta_post.fb_text(meta_post.fb_caption(stext))
+        if not ok:
+            admin_note(f"⚠️ MegaNaukri 9 PM quiz reel: {line}")
+        return ok
+    except Exception as e:
+        print(f"[WARN] quiz reel failed: {e}")
+        return False
+
+
 def post_social(plan, photo, text, preview_url, st):
     try:
         import meta_post
@@ -766,6 +797,8 @@ def post_social(plan, photo, text, preview_url, st):
             return
         stext = social_text(plan, text)
         if not stext:
+            return
+        if plan.get("quiz") and quiz_reel(plan, stext, st):
             return
         url = preview_url or (upload_media(photo, plan.get("media_key"), st) if photo and not DRY_RUN else None)
         line = meta_post.post_all(photo, stext, url)

@@ -27,7 +27,7 @@ IG_ID = os.environ.get("IG_USER_ID", "").strip() or "17841431386472038"  # @offc
 DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
 
 URL_RE = re.compile(r"https?://\S+")
-TAG_RE = re.compile(r"#\w+", re.UNICODE)
+TAG_RE = re.compile(r"(?<!\w)#[A-Za-z]\w*")
 IG_MAX_TAGS = 5  # Instagram hard limit since Dec 2025
 
 
