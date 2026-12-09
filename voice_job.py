@@ -18,7 +18,7 @@ import requests
 IST = timezone(timedelta(hours=5, minutes=30))
 NOW = datetime.now(IST)
 DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
-REF = "tests/lab/ref/s1.mp3"  # Kunal's own voice sample (his consent, his account)
+REF = "assets/voice/kunal_ref.mp3"  # Kunal's own voice sample (his consent, his account)
 WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight"]
 
 
