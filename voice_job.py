@@ -191,6 +191,31 @@ def role_short(r):
 
 
 OPEN = ["First up,", "Next,", "Then,", "Also,", "And finally,"]
+CITY_IDX = "assets/voice/cities/index.json"  # Kunal's own recordings of city names
+ALIAS = {"bangalore": "Bangalore", "bengaluru": "Bengaluru", "gurgaon": "Gurgaon", "gurugram": "Gurugram", "mysore": "Mysuru",
+         "mysuru": "Mysuru", "trivandrum": "Trivandrum", "thiruvananthapuram": "Trivandrum", "bombay": "Mumbai",
+         "vizag": "Visakhapatnam", "baroda": "Vadodara", "cochin": "Kochi", "wfh": "Work from home",
+         "work from home": "Work from home", "multiple locations": "Multiple locations", "pan india": "Pan India",
+         "remote": "Remote", "hybrid": "Hybrid"}
+
+
+def city_clips(location):
+    """'Hyderabad & Bangalore' -> ['Hyderabad', 'Bangalore'] when Kunal recorded all of them, else None."""
+    try:
+        idx = json.load(open(CITY_IDX))
+    except Exception:
+        return None
+    low = {k.lower(): k for k in idx}
+    names = []
+    for part in re.split(r"\s*(?:&|,|/|\band\b|\bor\b|\+)\s*", location or "", flags=re.I):
+        p = part.strip().rstrip(".").lower()
+        if not p:
+            continue
+        k = low.get(p) or (ALIAS.get(p) if ALIAS.get(p) in idx else None)
+        if not k:
+            return None
+        names.append(k)
+    return names[:3] or None
 
 
 def script(jobs):
@@ -198,29 +223,33 @@ def script(jobs):
     import random
     rnd = random.Random(NOW.toordinal())
     top, more = jobs[0], len(jobs) - 1
-    who = "freshers" if fresher(top) else "people"
+    who = "freshers " if fresher(top) else ""
     more_txt = f"{NUM.get(str(more), more)} more {'company is' if more == 1 else 'companies are'} hiring too"
-    hooks = [f"Hey guys! {top['company']} is hiring {who} in {top['location']} right now, and {more_txt}. Let's go!",
-             f"Stop scrolling! {top['company']} just opened jobs for {who} in {top['location']}, and {more_txt}. Save this one.",
-             f"Looking for a job? {top['company']} is hiring {who} in {top['location']}, and {more_txt}. Here's the list."]
-    lines = [hooks[rnd.randrange(len(hooks))] if more else f"Hey guys! {top['company']} is hiring {who} in {top['location']} right now. Save this one."]
+    hooks = [f"Hey guys! {top['company']} is hiring {who}right now, and {more_txt}. Let's go!",
+             f"Stop scrolling! {top['company']} just opened {who}jobs, and {more_txt}. Save this one.",
+             f"Looking for a job? {top['company']} is hiring {who}right now, and {more_txt}. Here's the list."]
+    lines = [hooks[rnd.randrange(len(hooks))] if more else f"Hey guys! {top['company']} is hiring {who}right now. Save this one."]
     for i, j in enumerate(jobs):
         op = OPEN[i] if i < len(jobs) - 1 or i == 0 else "And finally,"
         if i == len(jobs) - 1 and i != 0:
             op = "And finally,"
-        co, city, role = j["company"], j["location"], role_short(j["role"])
+        co, role = j["company"], role_short(j["role"])
+        art = "an" if role[:1].lower() in "aeiou" else "a"
+        clips = city_clips(j["location"])
+        city = "" if clips else j["location"]
         b, ex = batch_spoken(j), exp_spoken(j["experience"])
+        inc = f", in {city}" if city else ""
         if b:
-            body = rnd.choice([f"{co} is hiring {b} batch grads as {role}, in {city}.",
-                               f"{co} wants {b} graduates for {role}, in {city}."])
+            body = rnd.choice([f"{co} is hiring {b} batch grads as {role}{inc}.",
+                               f"{co} wants {b} graduates for {role}{inc}."])
         elif fresher(j):
-            body = rnd.choice([f"{co} is looking for freshers as {role}, in {city}.",
-                               f"{co} has a {role} role for freshers, in {city}."])
+            body = rnd.choice([f"{co} is looking for freshers as {role}{inc}.",
+                               f"{co} has {art} {role} role for freshers{inc}."])
         elif ex:
-            body = rnd.choice([f"{co} is hiring a {role} in {city}, with {ex}.",
-                               f"{co} needs a {role} in {city}. You'll need {ex}."])
+            body = rnd.choice([f"{co} is hiring {art} {role}{inc}, with {ex}.",
+                               f"{co} needs {art} {role}{inc}. You'll need {ex}."])
         else:
-            body = f"{co} is hiring a {role}, in {city}."
+            body = f"{co} is hiring {art} {role}{inc}."
         extra = ""
         if j.get("last_date"):
             extra = f" Apply before {j['last_date']}, don't miss it."
@@ -229,11 +258,32 @@ def script(jobs):
             deg = deg + " degree" if deg.endswith("'s") else deg
             if deg not in ("Any graduate", "12th pass"):
                 extra = f" If you have a {deg}, this one's for you."
-        lines.append(f"{op} {body}{extra}")
+        lines.append({"cities": clips or [], "text": f"{op} {body}{extra}"})
     nd = all(j["salary"].lower().startswith("not") for j in jobs)
-    lines.append(("Most of them haven't shared the salary yet, so apply early. " if nd else "Salary details are on our website. ")
-                 + "All the links are in our bio. Send this to a friend who needs a job, and follow for new jobs every day!")
+    tail = "" if os.path.exists(CTA_WAV) else (
+        " All the links are in our bio. Send this to a friend who needs a job, and follow for new jobs every day!")
+    lines.append(("Most of them haven't shared the salary yet, so apply early." if nd else "Salary details are on our website.") + tail)
     return lines
+
+
+CTA_WAV, CTA_JSON = "assets/voice/kunal_cta.wav", "assets/voice/kunal_cta.json"  # Kunal's real voice, recorded 9 Dec
+
+
+def add_real_cta(segs, wavs, outdir="voice_out"):
+    """Append Kunal's real recorded CTA to the last (salary) segment: natural speed, his real voice."""
+    if not os.path.exists(CTA_WAV):
+        return segs, wavs
+    import imageio_ffmpeg
+    last = wavs[-1]
+    out = f"{outdir}/cta_full.wav"
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-v", "error", "-i", last, "-i", CTA_WAV, "-filter_complex",
+                    "[0:a]aresample=24000,aformat=channel_layouts=mono,apad=pad_dur=0.3[a];[1:a]aresample=24000,"
+                    "aformat=channel_layouts=mono,loudnorm=I=-18:TP=-2[b];[a][b]concat=n=2:v=0:a=1[c]", "-map", "[c]", out], check=True)
+    off = segs[-1]["dur"] + 0.3
+    real = json.load(open(CTA_JSON))
+    segs[-1] = {"dur": round(off + real["dur"], 2), "words": segs[-1]["words"] + [[w, round(a + off, 2), round(b + off, 2)] for w, a, b in real["words"]]}
+    wavs[-1] = out
+    return segs, wavs
 
 
 # ---------------------------------------------------------------- 4. voice
@@ -248,15 +298,29 @@ def voice(lines, outdir="voice_out"):
     model = ChatterboxTTS.from_pretrained(device="cpu")
     wm = WhisperModel("small", device="cpu", compute_type="int8")
     segs, wavs = [], []
-    for i, line in enumerate(lines):
+    import torch
+    idx = json.load(open(CITY_IDX)) if os.path.exists(CITY_IDX) else {}
+    for i, item in enumerate(lines):
         t0 = time.time()
+        line = item["text"] if isinstance(item, dict) else item
+        cities = item.get("cities", []) if isinstance(item, dict) else []
         wav = model.generate(speakable(line), audio_prompt_path=ref, exaggeration=0.7, cfg_weight=0.35, temperature=0.8)
+        pre, pre_words, t = [], [], 0.0
+        for c in cities:  # Kunal's own recording of the city name, then a short pause
+            cw, sr = ta.load(idx[c])
+            cw = ta.functional.resample(cw.mean(0, keepdim=True), sr, model.sr)
+            gap = torch.zeros(1, int(model.sr * 0.28))
+            pre_words.append([c + ("," if c != cities[-1] else "!"), round(t, 2), round(t + cw.shape[-1] / model.sr, 2)])
+            pre += [cw, gap]
+            t += cw.shape[-1] / model.sr + 0.28
+        if pre:
+            wav = torch.cat(pre + [wav], dim=-1)
         p = f"{outdir}/seg{i:02d}.wav"
         ta.save(p, wav, model.sr)
         dur = wav.shape[-1] / model.sr
         ws, _ = wm.transcribe(p, word_timestamps=True, language="en")
-        heard = [w for s in ws for w in s.words]
-        a, b = (heard[0].start, heard[-1].end) if heard else (0.0, dur)
+        heard = [w for s in ws for w in s.words if w.start >= t - 0.05]
+        a, b = (max(heard[0].start, t), heard[-1].end) if heard else (t, dur)
         words, L = line.split(), None
         L = [len(w) + 1 for w in words]
         tot, t, timed = sum(L), a, []
@@ -264,7 +328,7 @@ def voice(lines, outdir="voice_out"):
             d = (b - a) * k / tot
             timed.append([w, round(t, 2), round(t + d, 2)])
             t += d
-        segs.append({"dur": round(dur, 2), "words": timed})
+        segs.append({"dur": round(dur, 2), "words": pre_words + timed})
         wavs.append(p)
         print(f"[VOICE] seg {i} {dur:.1f}s ({time.time() - t0:.0f}s) heard: {' '.join(w.word for w in heard)[:120]}")
     return segs, wavs
@@ -292,6 +356,7 @@ def main():
     try:
         lines = script(jobs)
         segs, wavs = voice(lines)
+        segs, wavs = add_real_cta(segs, wavs)
         from voice_reel import make_voice_reel
         jobs[0]["hook_line"] = hook_line(jobs[0])
         out = make_voice_reel(jobs, segs, wavs, theme, "voice_reel.mp4", NOW.strftime("%d %b"), seed=seed)
