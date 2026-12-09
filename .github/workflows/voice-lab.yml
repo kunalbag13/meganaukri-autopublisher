@@ -1,0 +1,19 @@
+name: Voice reel lab (no posting)
+on:
+  push:
+    paths: ['tests/lab/trigger_*.txt']
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: fetch jobs
+        if: hashFiles('tests/lab/trigger_fetch.txt') != ''
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: pip install -q requests && python tests/lab/fetch_jobs.py
