@@ -145,6 +145,10 @@ def speakable(s):
         s = re.sub(rf"\b{a}\b", b, s)
     s = s.replace("·", ",").replace("/", " or ").replace("B.Tech", "B Tech").replace("M.Tech", "M Tech")
     s = re.sub(r"\b(ECE|EEE|CSE|IT|CS|MCA|BCA)\b", lambda m: ".".join(m.group(1)) if m.group(1) not in ("CS",) else "C.S", s)
+    s = re.sub(r"\bfreshers\b", "fresh grads", s, flags=re.I)  # the model mispronounces 'freshers'
+    s = re.sub(r"\bGurgaon\b", "Gurugram", s)
+    s = re.sub(r"\bPune\b", "Poona", s)
+    s = re.sub(r"\bAMTS\b", "A.M.T.S", s)
     for k, v in SAY.items():
         s = re.sub(rf"\b{re.escape(k)}\b", v, s)
     return s
