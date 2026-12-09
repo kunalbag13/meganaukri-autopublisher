@@ -6,8 +6,12 @@
     "ci-016",
     "ci-020"
   ],
-  "used_resources": [],
-  "resource_urls": {},
+  "used_resources": [
+    "res-001"
+  ],
+  "resource_urls": {
+    "res-001": "https://meganaukri.in/free-fresher-resume-kit-templates/"
+  },
   "media": {
     "ci-015-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-1.png",
     "ci-015-n1.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-2.png",
@@ -15,7 +19,17 @@
     "ci-016-n2.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-4.png",
     "weekend-2026-12-05.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-5.png",
     "ci-020-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-6.png",
-    "ci-020-n3.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-7.png"
+    "ci-020-n3.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-7.png",
+    "MegaNaukri_Sample_1_Software_Developer_Fresher_Modern.docx": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Sample_1_Software_Developer_Fresher_Modern.docx",
+    "MegaNaukri_Sample_2_Data_Analyst_Fresher_Modern.docx": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Sample_2_Data_Analyst_Fresher_Modern.docx",
+    "MegaNaukri_Sample_3_IT_Support_NonCoding_Fresher_Modern.docx": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Sample_3_IT_Support_NonCoding_Fresher_Modern.docx",
+    "MegaNaukri_Sample_4_Experienced_1-3_Years_Modern.docx": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Sample_4_Experienced_1-3_Years_Modern.docx",
+    "MegaNaukri_Sample_1_Software_Developer_Fresher_Classic.docx": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Sample_1_Software_Developer_Fresher_Classic.docx",
+    "MegaNaukri_Blank_Template_Modern.docx": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Blank_Template_Modern.docx",
+    "MegaNaukri_Blank_Template_Classic.docx": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Blank_Template_Classic.docx",
+    "MegaNaukri_Resume_Cheat_Sheet.docx": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Resume_Cheat_Sheet.docx",
+    "MegaNaukri_Resume_Kit_Preview.pdf": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Resume_Kit_Preview.pdf",
+    "res-001.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-8.png"
   },
   "poll": {
     "closed": "2026-12-07",
@@ -40,7 +54,9 @@
     "2026-12-07 Career Intelligence #3 (ci-020, resume) -> 25/25",
     "2026-12-07 FB OK | IG OK",
     "2026-12-08 Quiz #2 (Infosys Style | Reasoning) -> 25/25",
-    "2026-12-08 IG QUIZ REEL OK | FB QUIZ REEL OK"
+    "2026-12-08 IG QUIZ REEL OK | FB QUIZ REEL OK",
+    "2026-12-09 Free Resource (res-001) -> 25/25",
+    "2026-12-09 FB OK | IG OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
@@ -49,6 +65,16 @@
     "ci-016-n2.png": 1529,
     "weekend-2026-12-05.png": 1591,
     "ci-020-web.png": 1616,
-    "ci-020-n3.png": 1618
+    "ci-020-n3.png": 1618,
+    "MegaNaukri_Sample_1_Software_Developer_Fresher_Modern.docx": 1651,
+    "MegaNaukri_Sample_2_Data_Analyst_Fresher_Modern.docx": 1652,
+    "MegaNaukri_Sample_3_IT_Support_NonCoding_Fresher_Modern.docx": 1653,
+    "MegaNaukri_Sample_4_Experienced_1-3_Years_Modern.docx": 1654,
+    "MegaNaukri_Sample_1_Software_Developer_Fresher_Classic.docx": 1655,
+    "MegaNaukri_Blank_Template_Modern.docx": 1656,
+    "MegaNaukri_Blank_Template_Classic.docx": 1657,
+    "MegaNaukri_Resume_Cheat_Sheet.docx": 1658,
+    "MegaNaukri_Resume_Kit_Preview.pdf": 1659,
+    "res-001.png": 1661
   }
 }
