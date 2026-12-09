@@ -305,32 +305,58 @@ def voice(lines, outdir="voice_out"):
         line = item["text"] if isinstance(item, dict) else item
         cities = item.get("cities", []) if isinstance(item, dict) else []
         wav = model.generate(speakable(line), audio_prompt_path=ref, exaggeration=0.7, cfg_weight=0.35, temperature=0.8)
-        pre, pre_words, t = [], [], 0.0
-        for c in cities:  # Kunal's own recording of the city name, then a short pause
-            cw, sr = ta.load(idx[c])
-            cw = ta.functional.resample(cw.mean(0, keepdim=True), sr, model.sr)
-            gap = torch.zeros(1, int(model.sr * 0.28))
-            pre_words.append([c + ("," if c != cities[-1] else "!"), round(t, 2), round(t + cw.shape[-1] / model.sr, 2)])
-            pre += [cw, gap]
-            t += cw.shape[-1] / model.sr + 0.28
-        if pre:
-            wav = torch.cat(pre + [wav], dim=-1)
+        tmp = f"{outdir}/tts{i:02d}.wav"
+        ta.save(tmp, wav, model.sr)
+        ws, _ = wm.transcribe(tmp, word_timestamps=True, language="en")
+        heard = [w for s_ in ws for w in s_.words]
+        sr = model.sr
+        # split the script text into first sentence + rest; the city (Kunal's own voice) goes between them
+        parts = re.split(r"(?<=[.!?])\s+", line, maxsplit=1)
+        first, rest = parts[0], (parts[1] if len(parts) > 1 else "")
+        cut = wav.shape[-1]
+        if cities and rest:
+            ends = [w for w in heard if w.word.strip().endswith((".", "!", "?"))]
+            if ends:
+                cut = min(wav.shape[-1], int((ends[0].end + 0.06) * sr))
+        a1 = wav[:, :cut]
+        a2 = wav[:, cut:]
+        pieces, words = [a1], []
+        span1 = [w for w in heard if w.end <= cut / sr + 0.02]
+        s1, e1 = (span1[0].start, span1[-1].end) if span1 else (0.0, cut / sr)
+
+        def spread(text, a, b, off):
+            ws_ = text.split()
+            L = [len(x) + 1 for x in ws_]
+            tot, t, out = sum(L) or 1, a, []
+            for x, k in zip(ws_, L):
+                d = (b - a) * k / tot
+                out.append([x, round(off + t, 2), round(off + t + d, 2)])
+                t += d
+            return out
+        words += spread(first if (cities and rest) else line, s1, e1, 0.0)
+        t = cut / sr
+        if cities:
+            gap = torch.zeros(1, int(sr * 0.25))
+            pieces.append(gap)
+            t += 0.25
+            for c in cities:
+                cw, csr = ta.load(idx[c])
+                cw = ta.functional.resample(cw.mean(0, keepdim=True), csr, sr)
+                words.append([c + ("," if c != cities[-1] else "!"), round(t, 2), round(t + cw.shape[-1] / sr, 2)])
+                pieces += [cw, torch.zeros(1, int(sr * 0.25))]
+                t += cw.shape[-1] / sr + 0.25
+        if a2.shape[-1] > 0:
+            span2 = [w for w in heard if w.start >= cut / sr - 0.02]
+            s2, e2 = (span2[0].start - cut / sr, span2[-1].end - cut / sr) if span2 else (0.0, a2.shape[-1] / sr)
+            words += spread(rest, s2, e2, t)
+            pieces.append(a2)
+        full = torch.cat(pieces, dim=-1)
         p = f"{outdir}/seg{i:02d}.wav"
-        ta.save(p, wav, model.sr)
-        dur = wav.shape[-1] / model.sr
-        ws, _ = wm.transcribe(p, word_timestamps=True, language="en")
-        heard = [w for s in ws for w in s.words if w.start >= t - 0.05]
-        a, b = (max(heard[0].start, t), heard[-1].end) if heard else (t, dur)
-        words, L = line.split(), None
-        L = [len(w) + 1 for w in words]
-        tot, t, timed = sum(L), a, []
-        for w, k in zip(words, L):  # captions show the script words, spread over the spoken span
-            d = (b - a) * k / tot
-            timed.append([w, round(t, 2), round(t + d, 2)])
-            t += d
-        segs.append({"dur": round(dur, 2), "words": pre_words + timed})
+        ta.save(p, full, sr)
+        dur = full.shape[-1] / sr
+        segs.append({"dur": round(dur, 2), "words": words})
         wavs.append(p)
-        print(f"[VOICE] seg {i} {dur:.1f}s ({time.time() - t0:.0f}s) heard: {' '.join(w.word for w in heard)[:120]}")
+        print(f"[VOICE] seg {i} {dur:.1f}s ({time.time() - t0:.0f}s) cities={cities} heard: {' '.join(w.word for w in heard)[:120]}")
     return segs, wavs
 
 
