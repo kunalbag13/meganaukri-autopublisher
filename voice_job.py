@@ -88,9 +88,9 @@ def short_elig(raw, extra=""):
     if "B.E" in found and "B.Tech" in found:
         found[found.index("B.E")] = "B.E/B.Tech"
         found.remove("B.Tech")
-    if "Any graduate" in found and len(found) > 1:
+    if "Any graduate" in found and any(x not in ("Any graduate", "12th pass") for x in found):
         found.remove("Any graduate")
-    if found and re.search(r"computer science|\bCSE?\b|\bIT\b", t):
+    if found and re.search(r"(?i:computer science)|\bCSE?\b|\bIT\b", t):
         found[-1] += " (CS/IT)"
     years = sorted(set(re.findall(r"\b(202[3-9])\b", t + " " + extra)))
     out = " / ".join(found[:3]) or (re.split(r"[.;(]", t)[0].strip()[:30] if t else "Check full details")
