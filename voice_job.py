@@ -73,41 +73,48 @@ def fetch_batch():
 
 
 # ---------------------------------------------------------------- 2. short facts (Gemini, validated; regex fallback)
+DEG = [("B.E", r"\bB\.?\s?E\b"), ("B.Tech", r"\bB\.?\s?Tech"), ("M.Tech", r"\bM\.?\s?Tech"), ("MCA", r"\bMCA\b"),
+       ("BCA", r"\bBCA\b"), ("B.Sc", r"\bB\.?\s?Sc"), ("M.Sc", r"\bM\.?\s?Sc"), ("MBA", r"\bMBA\b"), ("B.Com", r"\bB\.?\s?Com"),
+       ("BBA", r"\bBBA\b"), ("Bachelor's", r"\bbachelor"), ("Master's", r"\bmaster"), ("Any graduate", r"\bany (graduate|degree)|\bgraduates?\b"), ("12th pass", r"\b12th|higher secondary|secondary school")]
+
+
+def short_elig(raw, extra=""):
+    """'Educational qualification: B.E / B.Tech ...' -> 'B.E / B.Tech · 2025, 2026 batch' (only what the text says)."""
+    t = re.sub(r"^\s*(educational )?qualifications?\s*:\s*", "", raw or "", flags=re.I)
+    found = []
+    for name, rx in DEG:
+        if re.search(rx, t, re.I) and name not in found:
+            found.append(name)
+    if "B.E" in found and "B.Tech" in found:
+        found[found.index("B.E")] = "B.E/B.Tech"
+        found.remove("B.Tech")
+    if "Any graduate" in found and len(found) > 1:
+        found.remove("Any graduate")
+    if found and re.search(r"computer science|\bCSE?\b|\bIT\b", t):
+        found[-1] += " (CS/IT)"
+    years = sorted(set(re.findall(r"\b(202[3-9])\b", t + " " + extra)))
+    out = " / ".join(found[:3]) or (re.split(r"[.;(]", t)[0].strip()[:30] if t else "Check full details")
+    if years and "batch" in (t + extra).lower():
+        out += " · " + ", ".join(years) + " batch"
+    out = out.strip()
+    if len(out) > 42:
+        out = out[:42].rsplit(" ", 1)[0].rstrip(" ,/·")
+    return out
+
+
+def short_salary(raw):
+    if not raw or re.search(r"not (officially |publicly )?(been )?(disclosed|mentioned|specified|shared|listed)|does not (mention|state|disclose|specify)",
+                            raw, re.I):
+        return "Not disclosed"
+    m = re.search(r"(₹|rs\.?|inr)\s?[0-9][0-9,.]*\s*(lpa|lakh[s]?|per annum|/month|per month)?(\s*(-|to)\s*(₹|rs\.?|inr)?\s?[0-9][0-9,.]*\s*(lpa|lakh[s]?)?)?",
+                  raw, re.I)
+    return m.group(0).strip()[:30] if m else "Not disclosed"
+
+
 def shorten(jobs):
-    def fallback(j):
-        e = re.split(r"(?<=[.;])\s", j["elig_raw"])[0] if j["elig_raw"] else "Check full details"
-        sal = j["salary_raw"]
-        sal = "Not disclosed" if (not sal or re.search(r"not (officially )?disclosed|not mentioned", sal, re.I)) else sal[:34]
-        return {"eligibility": e[:40].rstrip(" ,;.") or "Check full details", "salary": sal}
-    key = os.environ.get("GEMINI_API_KEY")
-    out = None
-    if key:
-        try:
-            from google import genai
-            client = genai.Client(api_key=key)
-            prompt = ("For each job below write SHORT factual fields copied from the given text only. Never invent.\n"
-                      "eligibility: max 38 characters, degree/branch/batch only (e.g. 'B.Tech CS/IT · 2026 batch').\n"
-                      "salary: max 30 characters; 'Not disclosed' if the text does not state a figure.\n"
-                      'Return ONLY JSON: {"jobs":[{"eligibility":"...","salary":"..."}]} in the same order.\n\n'
-                      + json.dumps([{"company": j["company"], "eligibility_text": j["elig_raw"], "salary_text": j["salary_raw"]}
-                                    for j in jobs], ensure_ascii=False))
-            for m in [os.environ.get("GEMINI_MODEL") or "gemini-3.8-flash", "gemini-3-flash", "gemini-2.5-flash"]:
-                try:
-                    txt = client.models.generate_content(model=m, contents=prompt).text or ""
-                    cand = json.loads(re.search(r"\{.*\}", txt, re.S).group(0))["jobs"]
-                    if len(cand) == len(jobs) and all(0 < len(c["eligibility"]) <= 42 and 0 < len(c["salary"]) <= 34 for c in cand):
-                        out = cand
-                        break
-                except Exception as e:
-                    print(f"[WARN] gemini {m}: {e}")
-        except Exception as e:
-            print(f"[WARN] gemini: {e}")
-    for i, j in enumerate(jobs):
-        f = out[i] if out else fallback(j)
-        if not out and j["elig_raw"] and len(j["elig_raw"]) <= 42:
-            f["eligibility"] = j["elig_raw"]
-        j["eligibility"] = f["eligibility"]
-        j["salary"] = f["salary"]
+    for j in jobs:
+        j["eligibility"] = short_elig(j["elig_raw"], j["experience"])
+        j["salary"] = short_salary(j["salary_raw"])
         j["experience"] = j["experience"] or "Freshers"
     return jobs
 
