@@ -18,7 +18,7 @@ import requests
 IST = timezone(timedelta(hours=5, minutes=30))
 NOW = datetime.now(IST)
 DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
-REF = "assets/voice/kunal_ref.mp3"  # Kunal's own voice sample (his consent, his account)
+REF = "assets/voice/kunal_ref_en.wav"  # Kunal, English, energetic (9 Dec recording)  # Kunal's own voice sample (his consent, his account)
 WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight"]
 
 
@@ -125,7 +125,17 @@ SAY = {"Wipro": "Vipro", "Genpact": "Jen-pact", "Infosys": "Infosis", "TCS": "T.
 
 
 def speakable(s):
-    s = re.sub(r"\b20(\d\d)\b", lambda m: f"twenty {int(m.group(1))}" if int(m.group(1)) > 9 else m.group(0), s)
+    def ordn(n):
+        n = int(n)
+        return f"{n}{'th' if 11 <= n % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+    s = re.sub(r"\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+20\d\d\b",
+               lambda m: f"the {ordn(m.group(1))} of {m.group(2)}", s)
+    s = re.sub(r"\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*\s+20\d\d\b",
+               lambda m: f"the {ordn(m.group(1))} of {m.group(2)}", s)
+    tens = {"2": "twenty", "3": "thirty"}
+    ones = ["", "-one", "-two", "-three", "-four", "-five", "-six", "-seven", "-eight", "-nine"]
+    s = re.sub(r"\b20([2-3])(\d)\b", lambda m: f"twenty {tens[m.group(1)]}{ones[int(m.group(2))]}", s)
+    s = s.replace(" & ", " and ")
     s = re.sub(r"(\d+)\s*-\s*(\d+)", r"\1 to \2", s)
     s = re.sub(r"\bYrs?\b", "years", s, flags=re.I)
     s = re.sub(r"\bExp\b", "experience", s, flags=re.I)
@@ -149,22 +159,76 @@ def hook_line(j):
     return f"freshers in {j['location']}" if fresher(j) else f"in {j['location']}"
 
 
+NUM = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight"}
+
+
+def exp_spoken(e):
+    e = e or ""
+    m = re.search(r"(\d+)\s*[-–to]+\s*(\d+)\s*(year|yr)", e, re.I)
+    if m:
+        return f"{NUM.get(m.group(1), m.group(1))} to {NUM.get(m.group(2), m.group(2))} years of experience"
+    m = re.search(r"(\d+)\s*\+\s*(year|yr)", e, re.I)
+    if m:
+        return f"at least {NUM.get(m.group(1), m.group(1))} year{'s' if m.group(1) != '1' else ''} of experience"
+    m = re.search(r"up to (\d+) months", e, re.I)
+    if m:
+        return f"up to {m.group(1)} months of experience"
+    return ""
+
+
+def batch_spoken(j):
+    ys = sorted(set(re.findall(r"\b(202[3-9])\b", j["experience"] + " " + j["eligibility"])))
+    return " and ".join(ys) if ys else ""
+
+
+def role_short(r):
+    r = re.sub(r"\s*[–\-|(].*$", "", r).strip() or r
+    return " ".join(r.split()[:5])
+
+
+OPEN = ["First up,", "Next,", "Then,", "Also,", "And finally,"]
+
+
 def script(jobs):
-    top = jobs[0]
-    more = len(jobs) - 1
-    hook = f"{top['company']} is hiring {hook_line(top)}. "
-    if more:
-        hook += f"And {WORDS[more - 1]} more {'company is' if more == 1 else 'companies are'} hiring right now. "
-    hook += "Save this."
-    lines = [hook]
+    """Conversational lines: the screen shows every detail, the voice says only what matters (like a creator, not a list)."""
+    import random
+    rnd = random.Random(NOW.toordinal())
+    top, more = jobs[0], len(jobs) - 1
+    who = "freshers" if fresher(top) else "people"
+    more_txt = f"{NUM.get(str(more), more)} more {'company is' if more == 1 else 'companies are'} hiring too"
+    hooks = [f"Hey guys! {top['company']} is hiring {who} in {top['location']} right now, and {more_txt}. Let's go!",
+             f"Stop scrolling! {top['company']} just opened jobs for {who} in {top['location']}, and {more_txt}. Save this one.",
+             f"Looking for a job? {top['company']} is hiring {who} in {top['location']}, and {more_txt}. Here's the list."]
+    lines = [hooks[rnd.randrange(len(hooks))] if more else f"Hey guys! {top['company']} is hiring {who} in {top['location']} right now. Save this one."]
     for i, j in enumerate(jobs):
-        l = f"Number {WORDS[i]}. {j['company']}. {j['role']}, in {j['location']}. {j['eligibility']}. {j['experience']}."
+        op = OPEN[i] if i < len(jobs) - 1 or i == 0 else "And finally,"
+        if i == len(jobs) - 1 and i != 0:
+            op = "And finally,"
+        co, city, role = j["company"], j["location"], role_short(j["role"])
+        b, ex = batch_spoken(j), exp_spoken(j["experience"])
+        if b:
+            body = rnd.choice([f"{co} is hiring {b} batch grads as {role}, in {city}.",
+                               f"{co} wants {b} graduates for {role}, in {city}."])
+        elif fresher(j):
+            body = rnd.choice([f"{co} is looking for freshers as {role}, in {city}.",
+                               f"{co} has a {role} role for freshers, in {city}."])
+        elif ex:
+            body = rnd.choice([f"{co} is hiring a {role} in {city}, with {ex}.",
+                               f"{co} needs a {role} in {city}. You'll need {ex}."])
+        else:
+            body = f"{co} is hiring a {role}, in {city}."
+        extra = ""
         if j.get("last_date"):
-            l += f" Last date is {j['last_date']}."
-        lines.append(l)
+            extra = f" Apply before {j['last_date']}, don't miss it."
+        elif j["eligibility"] and j["eligibility"] not in ("Check full details",) and rnd.random() < 0.6:
+            deg = re.split(r" \(| ·", j["eligibility"])[0].strip()
+            deg = deg + " degree" if deg.endswith("'s") else deg
+            if deg not in ("Any graduate", "12th pass"):
+                extra = f" If you have a {deg}, this one's for you."
+        lines.append(f"{op} {body}{extra}")
     nd = all(j["salary"].lower().startswith("not") for j in jobs)
-    lines.append(("None of them have disclosed the salary, so apply early. " if nd else "Salary details are on our website. ")
-                 + "All apply links are in our bio. Send this to a friend who needs a job, and follow for daily jobs.")
+    lines.append(("Most of them haven't shared the salary yet, so apply early. " if nd else "Salary details are on our website. ")
+                 + "All the links are in our bio. Send this to a friend who needs a job, and follow for new jobs every day!")
     return lines
 
 
@@ -176,13 +240,13 @@ def voice(lines, outdir="voice_out"):
     from faster_whisper import WhisperModel
     os.makedirs(outdir, exist_ok=True)
     ref = f"{outdir}/ref.wav"
-    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-v", "error", "-i", REF, "-t", "20", "-ac", "1", "-ar", "24000", ref], check=True)
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-v", "error", "-i", REF, "-t", "18", "-ac", "1", "-ar", "24000", ref], check=True)
     model = ChatterboxTTS.from_pretrained(device="cpu")
     wm = WhisperModel("small", device="cpu", compute_type="int8")
     segs, wavs = [], []
     for i, line in enumerate(lines):
         t0 = time.time()
-        wav = model.generate(speakable(line), audio_prompt_path=ref, exaggeration=0.55, cfg_weight=0.45, temperature=0.75)
+        wav = model.generate(speakable(line), audio_prompt_path=ref, exaggeration=0.7, cfg_weight=0.35, temperature=0.8)
         p = f"{outdir}/seg{i:02d}.wav"
         ta.save(p, wav, model.sr)
         dur = wav.shape[-1] / model.sr
