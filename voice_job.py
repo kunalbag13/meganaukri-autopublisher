@@ -44,7 +44,10 @@ def section(content, hid):
 
 def fetch_batch():
     """published_today.json (artifact of the daily run) + salary / last date from the live posts."""
-    batch = json.load(open("published_today.json", encoding="utf-8"))
+    src = "published_today.json"
+    if not os.path.exists(src) and DRY:
+        src = "tests/batch_sample.json"  # dry-run test data (9 Dec 11 AM batch)
+    batch = json.load(open(src, encoding="utf-8"))
     wp = os.environ["WP_URL"].rstrip("/")
     try:
         r = requests.get(f"{wp}/wp-json/wp/v2/posts", params={"per_page": 12, "orderby": "date", "order": "desc",
