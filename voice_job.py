@@ -1,0 +1,245 @@
+"""7 PM voice-over Reel: the evening job batch read out in Kunal's cloned voice (Chatterbox, MIT, CPU),
+posted to Instagram (Reel + Story) and Facebook (Reel). Runs after the daily workflow (workflow_run).
+Fallback: the normal motion Reel. Never touches Telegram or the website posts.
+
+Env: WP_URL, WP_USER, WP_APP_PASSWORD, META_PAGE_TOKEN, FB_PAGE_ID, IG_TOKEN, GEMINI_API_KEY,
+     TELEGRAM_BOT_TOKEN + ADMIN_CHAT_ID (alerts), FORCE=1 (run outside the evening slot), DRY_RUN=1.
+"""
+import html
+import json
+import os
+import re
+import subprocess
+import time
+from datetime import datetime, timedelta, timezone
+
+import requests
+
+IST = timezone(timedelta(hours=5, minutes=30))
+NOW = datetime.now(IST)
+DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
+REF = "tests/lab/ref/s1.mp3"  # Kunal's own voice sample (his consent, his account)
+WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight"]
+
+
+def admin(text):
+    print(f"[ADMIN] {text}")
+    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("ADMIN_CHAT_ID")
+    if tok and chat and not DRY:
+        try:
+            requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", data={"chat_id": chat, "text": text[:3500]}, timeout=20)
+        except Exception:
+            pass
+
+
+# ---------------------------------------------------------------- 1. the batch that was just published
+def clean(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub("<[^>]+>", " ", s or ""))).strip()
+
+
+def section(content, hid):
+    m = re.search(r'id="%s"[^>]*>.*?</h2>(.*?)(<h2|$)' % hid, content, re.S)
+    return clean(m.group(1))[:600] if m else ""
+
+
+def fetch_batch(hours=4):
+    wp = os.environ["WP_URL"].rstrip("/")
+    after = (datetime.now(timezone.utc) - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%S")
+    r = requests.get(f"{wp}/wp-json/wp/v2/posts", params={"after": after, "per_page": 10, "orderby": "date", "order": "asc",
+                     "_fields": "date,title,link,content"}, auth=(os.environ["WP_USER"], os.environ["WP_APP_PASSWORD"]), timeout=60)
+    r.raise_for_status()
+    jobs = []
+    for p in r.json():
+        title = clean(p["title"]["rendered"])
+        c = p["content"]["rendered"]
+        parts = [x.strip() for x in title.split("|")]
+        m = re.match(r"(.+?)\s+(?:is\s+)?Hiring\s+(.+)", parts[0], re.I)
+        if not m:
+            continue
+        text = clean(c)
+        ld = re.search(r"(?:last date|apply by|deadline)[^0-9A-Za-z]{0,20}([0-9]{1,2}\s*[A-Za-z]{3,9},?\s*20[0-9]{2}|[A-Za-z]{3,9}\s+[0-9]{1,2},?\s*20[0-9]{2})",
+                       text, re.I)
+        jobs.append({"company": m.group(1).strip(), "role": m.group(2).strip(),
+                     "location": parts[1] if len(parts) > 1 else "India",
+                     "experience": parts[2] if len(parts) > 2 else "",
+                     "elig_raw": section(c, "eligibility"), "salary_raw": section(c, "salary"),
+                     "last_date": ld.group(1) if ld else None, "post_url": p["link"]})
+    return jobs[-5:]
+
+
+# ---------------------------------------------------------------- 2. short facts (Gemini, validated; regex fallback)
+def shorten(jobs):
+    def fallback(j):
+        e = re.split(r"(?<=[.;])\s", j["elig_raw"])[0] if j["elig_raw"] else "Check full details"
+        sal = j["salary_raw"]
+        sal = "Not disclosed" if (not sal or re.search(r"not (officially )?disclosed|not mentioned", sal, re.I)) else sal[:34]
+        return {"eligibility": e[:40].rstrip(" ,;.") or "Check full details", "salary": sal}
+    key = os.environ.get("GEMINI_API_KEY")
+    out = None
+    if key:
+        try:
+            from google import genai
+            client = genai.Client(api_key=key)
+            prompt = ("For each job below write SHORT factual fields copied from the given text only. Never invent.\n"
+                      "eligibility: max 38 characters, degree/branch/batch only (e.g. 'B.Tech CS/IT · 2026 batch').\n"
+                      "salary: max 30 characters; 'Not disclosed' if the text does not state a figure.\n"
+                      'Return ONLY JSON: {"jobs":[{"eligibility":"...","salary":"..."}]} in the same order.\n\n'
+                      + json.dumps([{"company": j["company"], "eligibility_text": j["elig_raw"], "salary_text": j["salary_raw"]}
+                                    for j in jobs], ensure_ascii=False))
+            for m in [os.environ.get("GEMINI_MODEL") or "gemini-3.8-flash", "gemini-3-flash", "gemini-2.5-flash"]:
+                try:
+                    txt = client.models.generate_content(model=m, contents=prompt).text or ""
+                    cand = json.loads(re.search(r"\{.*\}", txt, re.S).group(0))["jobs"]
+                    if len(cand) == len(jobs) and all(0 < len(c["eligibility"]) <= 42 and 0 < len(c["salary"]) <= 34 for c in cand):
+                        out = cand
+                        break
+                except Exception as e:
+                    print(f"[WARN] gemini {m}: {e}")
+        except Exception as e:
+            print(f"[WARN] gemini: {e}")
+    for i, j in enumerate(jobs):
+        f = out[i] if out else fallback(j)
+        j["eligibility"] = f["eligibility"]
+        j["salary"] = f["salary"]
+        j["experience"] = j["experience"] or "Freshers"
+    return jobs
+
+
+# ---------------------------------------------------------------- 3. script (deterministic, so nothing is made up)
+SAY = {"Wipro": "Vipro", "Genpact": "Jen-pact", "Infosys": "Infosis", "TCS": "T.C.S", "HCL": "H.C.L", "HCLTech": "H.C.L Tech",
+       "LTIMindtree": "L.T.I Mindtree", "EY": "E.Y", "KPMG": "K.P.M.G", "PwC": "P.W.C", "IBM": "I.B.M", "SAP": "S.A.P"}
+
+
+def speakable(s):
+    s = re.sub(r"\b20(\d\d)\b", lambda m: f"twenty {int(m.group(1))}" if int(m.group(1)) > 9 else m.group(0), s)
+    s = re.sub(r"(\d+)\s*-\s*(\d+)", r"\1 to \2", s)
+    s = re.sub(r"\bYrs?\b", "years", s, flags=re.I)
+    s = re.sub(r"\bExp\b", "experience", s, flags=re.I)
+    for a, b in [("Jan", "January"), ("Feb", "February"), ("Mar", "March"), ("Apr", "April"), ("Jun", "June"),
+                 ("Jul", "July"), ("Aug", "August"), ("Sep", "September"), ("Sept", "September"), ("Oct", "October"),
+                 ("Nov", "November"), ("Dec", "December")]:
+        s = re.sub(rf"\b{a}\b", b, s)
+    s = s.replace("·", ",").replace("/", " or ").replace("B.Tech", "B Tech").replace("M.Tech", "M Tech")
+    s = re.sub(r"\b(ECE|EEE|CSE|IT|CS|MCA|BCA)\b", lambda m: ".".join(m.group(1)) if m.group(1) not in ("CS",) else "C.S", s)
+    for k, v in SAY.items():
+        s = re.sub(rf"\b{re.escape(k)}\b", v, s)
+    return s
+
+
+def fresher(j):
+    return bool(re.search(r"fresher|\b0\s*[-–to]+\s*\d|up to \d+ months|new grad|20(2[5-9])", j["experience"] + " " + j["role"]
+                          + " " + j.get("eligibility", ""), re.I))
+
+
+def hook_line(j):
+    return f"freshers in {j['location']}" if fresher(j) else f"in {j['location']}"
+
+
+def script(jobs):
+    top = jobs[0]
+    more = len(jobs) - 1
+    hook = f"{top['company']} is hiring {hook_line(top)}. "
+    if more:
+        hook += f"And {WORDS[more - 1]} more {'company is' if more == 1 else 'companies are'} hiring right now. "
+    hook += "Save this."
+    lines = [hook]
+    for i, j in enumerate(jobs):
+        l = f"Number {WORDS[i]}. {j['company']}. {j['role']}, in {j['location']}. {j['eligibility']}. {j['experience']}."
+        if j.get("last_date"):
+            l += f" Last date is {j['last_date']}."
+        lines.append(l)
+    nd = all(j["salary"].lower().startswith("not") for j in jobs)
+    lines.append(("None of them have disclosed the salary, so apply early. " if nd else "Salary details are on our website. ")
+                 + "All apply links are in our bio. Send this to a friend who needs a job, and follow for daily jobs.")
+    return lines
+
+
+# ---------------------------------------------------------------- 4. voice
+def voice(lines, outdir="voice_out"):
+    import imageio_ffmpeg
+    import torchaudio as ta
+    from chatterbox.tts import ChatterboxTTS
+    from faster_whisper import WhisperModel
+    os.makedirs(outdir, exist_ok=True)
+    ref = f"{outdir}/ref.wav"
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-v", "error", "-i", REF, "-t", "20", "-ac", "1", "-ar", "24000", ref], check=True)
+    model = ChatterboxTTS.from_pretrained(device="cpu")
+    wm = WhisperModel("small", device="cpu", compute_type="int8")
+    segs, wavs = [], []
+    for i, line in enumerate(lines):
+        t0 = time.time()
+        wav = model.generate(speakable(line), audio_prompt_path=ref, exaggeration=0.55, cfg_weight=0.45, temperature=0.75)
+        p = f"{outdir}/seg{i:02d}.wav"
+        ta.save(p, wav, model.sr)
+        dur = wav.shape[-1] / model.sr
+        ws, _ = wm.transcribe(p, word_timestamps=True, language="en")
+        heard = [w for s in ws for w in s.words]
+        a, b = (heard[0].start, heard[-1].end) if heard else (0.0, dur)
+        words, L = line.split(), None
+        L = [len(w) + 1 for w in words]
+        tot, t, timed = sum(L), a, []
+        for w, k in zip(words, L):  # captions show the script words, spread over the spoken span
+            d = (b - a) * k / tot
+            timed.append([w, round(t, 2), round(t + d, 2)])
+            t += d
+        segs.append({"dur": round(dur, 2), "words": timed})
+        wavs.append(p)
+        print(f"[VOICE] seg {i} {dur:.1f}s ({time.time() - t0:.0f}s) heard: {' '.join(w.word for w in heard)[:120]}")
+    return segs, wavs
+
+
+# ---------------------------------------------------------------- 5. post
+def main():
+    if NOW.hour < 15 and not os.environ.get("FORCE"):
+        print("[VOICE] not the evening batch, nothing to do")
+        return
+    import meta_post
+    from carousel import pick, story_frame
+    from post_to_telegram import big_first, wp_public_url, final_message
+    jobs = fetch_batch()
+    if len(jobs) < 2:
+        print(f"[VOICE] only {len(jobs)} new posts in the last 4 h, skipping")
+        return
+    jobs = shorten(big_first(jobs))
+    for j in jobs:
+        print("[JOB]", j["company"], "|", j["role"], "|", j["location"], "|", j["eligibility"], "|", j["experience"], "|",
+              j.get("last_date"), "|", j["salary"])
+    theme, hook, seed = pick(NOW, len(jobs))
+    stamp = NOW.strftime("%Y%m%d-%H%M")
+    text = final_message(jobs)
+    try:
+        lines = script(jobs)
+        segs, wavs = voice(lines)
+        from voice_reel import make_voice_reel
+        jobs[0]["hook_line"] = hook_line(jobs[0])
+        out = make_voice_reel(jobs, segs, wavs, theme, "voice_reel.mp4", NOW.strftime("%d %b"), seed=seed)
+        story = story_frame(jobs, "voice_story.jpg", NOW)
+        if DRY:
+            print("[DRY RUN] rendered", out)
+            return
+        vurl = wp_public_url(out, f"voice-reel-{stamp}.mp4")
+        surl = wp_public_url(story, f"voice-story-{stamp}.jpg")
+        if not vurl:
+            raise RuntimeError("video upload failed")
+        line, link, ig_ok = meta_post.post_jobs_reel(vurl, surl, jobs, hook, text, out)
+        if not ig_ok:
+            raise RuntimeError(f"instagram: {line}")
+        print(f"[VOICE] posted: {line} {link or ''}")
+        if "FAILED" in line:
+            admin(f"⚠️ 7 PM voice reel: {line}")
+    except Exception as e:
+        print(f"[WARN] voice reel failed: {e}; posting the normal motion reel instead")
+        admin(f"⚠️ 7 PM voice reel failed ({str(e)[:200]}). Posting the normal Reel instead.")
+        if DRY:
+            return
+        from reel import make_reel
+        out, _, _ = make_reel(jobs, hook, theme, "jobs_reel.mp4", seed=seed, date=NOW.strftime("%d %b"))
+        story = story_frame(jobs, "jobs_story.jpg", NOW)
+        vurl = wp_public_url(out, f"jobs-reel-{stamp}.mp4")
+        surl = wp_public_url(story, f"jobs-story-{stamp}.jpg")
+        if vurl:
+            meta_post.post_jobs_reel(vurl, surl, jobs, hook, text, out)
+
+
+if __name__ == "__main__":
+    main()

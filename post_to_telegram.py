@@ -297,6 +297,9 @@ def post_social(posts):
         now = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
         stamp = now.strftime("%Y%m%d-%H%M")
         update_bio_page(ordered)
+        if os.environ.get("VOICE_REEL_PM") == "1" and now.hour >= 15:
+            print("[META] evening slot: Instagram/Facebook get the voice-over Reel from voice-reel.yml (~20 min later)")
+            return None
         # 1) Reel
         try:
             from carousel import pick, story_frame

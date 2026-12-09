@@ -1,0 +1,75 @@
+name: MegaNaukri 7 PM voice-over Reel
+# Runs right after the daily job workflow. Does nothing for the 11 AM batch (exits in seconds).
+on:
+  workflow_run:
+    workflows: ["MegaNaukri Daily 5 IT Job Auto-Publisher"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Run outside the evening slot (1 = yes)'
+        default: ''
+      dry:
+        description: 'Dry run: render only, push video to lab-out branch, no posting (1 = yes)'
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: meganaukri-voice
+  cancel-in-progress: false
+jobs:
+  voice:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: evening slot?
+        id: slot
+        run: |
+          H=$(TZ=Asia/Kolkata date +%H)
+          if [ "$H" -ge 15 ] || [ "${{ github.event.inputs.force }}" = "1" ]; then echo "go=1" >> $GITHUB_OUTPUT; else echo "11 AM batch: nothing to do"; fi
+      - uses: actions/checkout@v4
+        if: steps.slot.outputs.go == '1'
+      - uses: actions/setup-python@v5
+        if: steps.slot.outputs.go == '1'
+        with: {python-version: '3.11'}
+      - name: free disk
+        if: steps.slot.outputs.go == '1'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/cache@v4
+        if: steps.slot.outputs.go == '1'
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+          key: voice-v1
+      - name: install
+        if: steps.slot.outputs.go == '1'
+        run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts faster-whisper imageio-ffmpeg google-genai
+          pip install -q -r requirements.txt
+      - name: voice reel
+        if: steps.slot.outputs.go == '1'
+        env:
+          FORCE: ${{ github.event.inputs.force }}
+          DRY_RUN: ${{ github.event.inputs.dry }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_IDS: ${{ secrets.TELEGRAM_CHAT_IDS }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+          POST_STATUS: publish
+        run: python voice_job.py
+      - name: dry-run output to lab-out branch
+        if: steps.slot.outputs.go == '1' && github.event.inputs.dry == '1'
+        run: |
+          git config user.name "voice-lab"; git config user.email "noreply@github.com"
+          git checkout -q --orphan lab-out && git rm -rq --cached .
+          git add -f voice_reel.mp4 voice_story.jpg && git commit -qm "voice reel dry run" && git push -qf origin lab-out
