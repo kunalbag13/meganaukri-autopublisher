@@ -1,0 +1,26 @@
+name: Transcribe voice sample (no posting)
+on:
+  push:
+    paths: ['tests/voice/*.mp3']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q faster-whisper
+      - run: |
+          python - <<'P'
+          import glob, json
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          for f in glob.glob("tests/voice/*.mp3"):
+              segs, info = m.transcribe(f, word_timestamps=True)
+              out = {"lang": info.language, "segments": []}
+              for s in segs:
+                  out["segments"].append({"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text,
+                                          "words": [[w.word, round(w.start, 2), round(w.end, 2)] for w in s.words]})
+              print("TRANSCRIPT_JSON " + json.dumps(out, ensure_ascii=False))
+          P
