@@ -5,7 +5,8 @@ from faster_whisper import WhisperModel
 
 os.makedirs("out", exist_ok=True)
 # reference: 20 s of clean speech from sample 1 (and print what the samples say)
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", "tests/lab/ref/s1.mp3", "-t", "20", "-ac", "1", "-ar", "24000", "out/ref.wav"], check=True)
+import imageio_ffmpeg
+subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-v", "error", "-i", "tests/lab/ref/s1.mp3", "-t", "20", "-ac", "1", "-ar", "24000", "out/ref.wav"], check=True)
 wm = WhisperModel("small", device="cpu", compute_type="int8")
 for f in ["s1", "s2", "s3"]:
     segs, info = wm.transcribe(f"tests/lab/ref/{f}.mp3")

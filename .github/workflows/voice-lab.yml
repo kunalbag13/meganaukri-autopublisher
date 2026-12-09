@@ -13,7 +13,7 @@ jobs:
       - name: install
         run: |
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts faster-whisper
+          pip install -q chatterbox-tts faster-whisper imageio-ffmpeg
       - name: tts
         run: python tests/lab/tts.py
       - uses: actions/upload-artifact@v4
