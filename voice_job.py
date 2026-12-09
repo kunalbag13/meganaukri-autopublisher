@@ -42,31 +42,31 @@ def section(content, hid):
     return clean(m.group(1))[:600] if m else ""
 
 
-def fetch_batch(hours=4):
+def fetch_batch():
+    """published_today.json (artifact of the daily run) + salary / last date from the live posts."""
+    batch = json.load(open("published_today.json", encoding="utf-8"))
     wp = os.environ["WP_URL"].rstrip("/")
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)
-    r = requests.get(f"{wp}/wp-json/wp/v2/posts", params={"per_page": 12, "orderby": "date", "order": "desc",
-                     "_fields": "date_gmt,title,link,content"}, auth=(os.environ["WP_USER"], os.environ["WP_APP_PASSWORD"]), timeout=60)
-    r.raise_for_status()
-    recent = [p for p in r.json() if datetime.fromisoformat(p["date_gmt"]).replace(tzinfo=timezone.utc) >= cutoff]
-    print(f"[VOICE] {len(r.json())} latest posts, {len(recent)} in the last {hours} h")
+    try:
+        r = requests.get(f"{wp}/wp-json/wp/v2/posts", params={"per_page": 12, "orderby": "date", "order": "desc",
+                         "_fields": "link,content"}, auth=(os.environ["WP_USER"], os.environ["WP_APP_PASSWORD"]), timeout=60)
+        content = {p["link"].rstrip("/"): p["content"]["rendered"] for p in r.json()}
+    except Exception as e:
+        print(f"[WARN] could not read posts: {e}")
+        content = {}
     jobs = []
-    for p in reversed(recent):
-        title = clean(p["title"]["rendered"])
-        c = p["content"]["rendered"]
-        parts = [x.strip() for x in title.split("|")]
-        m = re.match(r"(.+?)\s+(?:is\s+)?Hiring\s+(.+)", parts[0], re.I)
-        if not m:
-            continue
+    for b in batch:
+        c = content.get(b["post_url"].rstrip("/"), "")
         text = clean(c)
         ld = re.search(r"(?:last date|apply by|deadline)[^0-9A-Za-z]{0,20}([0-9]{1,2}\s*[A-Za-z]{3,9},?\s*20[0-9]{2}|[A-Za-z]{3,9}\s+[0-9]{1,2},?\s*20[0-9]{2})",
                        text, re.I)
-        jobs.append({"company": m.group(1).strip(), "role": m.group(2).strip(),
-                     "location": parts[1] if len(parts) > 1 else "India",
-                     "experience": parts[2] if len(parts) > 2 else "",
-                     "elig_raw": section(c, "eligibility"), "salary_raw": section(c, "salary"),
-                     "last_date": ld.group(1) if ld else None, "post_url": p["link"]})
-    return jobs[-5:]
+        parts = [x.strip() for x in b.get("post_title", "").split("|")]
+        jobs.append({"company": b["company"], "role": b["role"],
+                     "location": b.get("city") or (parts[1] if len(parts) > 1 else "") or b.get("location") or "India",
+                     "experience": parts[2] if len(parts) > 2 else (b.get("job_type") or ""),
+                     "elig_raw": b.get("eligibility") or section(c, "eligibility"), "salary_raw": section(c, "salary"),
+                     "last_date": ld.group(1) if ld else None, "post_url": b["post_url"]})
+    print(f"[VOICE] batch of {len(jobs)} from published_today.json")
+    return jobs[:5]
 
 
 # ---------------------------------------------------------------- 2. short facts (Gemini, validated; regex fallback)
@@ -101,6 +101,8 @@ def shorten(jobs):
             print(f"[WARN] gemini: {e}")
     for i, j in enumerate(jobs):
         f = out[i] if out else fallback(j)
+        if not out and j["elig_raw"] and len(j["elig_raw"]) <= 42:
+            f["eligibility"] = j["elig_raw"]
         j["eligibility"] = f["eligibility"]
         j["salary"] = f["salary"]
         j["experience"] = j["experience"] or "Freshers"

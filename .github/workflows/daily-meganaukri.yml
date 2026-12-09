@@ -68,3 +68,11 @@ jobs:
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
           VOICE_REEL_PM: '1'
         run: python post_to_telegram.py
+
+      - name: Save batch for the voice-over Reel
+        if: success() && hashFiles('published_today.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch
+          path: published_today.json
+          retention-days: 2
