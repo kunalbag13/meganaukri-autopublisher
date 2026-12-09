@@ -44,12 +44,14 @@ def section(content, hid):
 
 def fetch_batch(hours=4):
     wp = os.environ["WP_URL"].rstrip("/")
-    after = (datetime.now(timezone.utc) - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%S")
-    r = requests.get(f"{wp}/wp-json/wp/v2/posts", params={"after": after, "per_page": 10, "orderby": "date", "order": "asc",
-                     "_fields": "date,title,link,content"}, auth=(os.environ["WP_USER"], os.environ["WP_APP_PASSWORD"]), timeout=60)
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)
+    r = requests.get(f"{wp}/wp-json/wp/v2/posts", params={"per_page": 12, "orderby": "date", "order": "desc",
+                     "_fields": "date_gmt,title,link,content"}, auth=(os.environ["WP_USER"], os.environ["WP_APP_PASSWORD"]), timeout=60)
     r.raise_for_status()
+    recent = [p for p in r.json() if datetime.fromisoformat(p["date_gmt"]).replace(tzinfo=timezone.utc) >= cutoff]
+    print(f"[VOICE] {len(r.json())} latest posts, {len(recent)} in the last {hours} h")
     jobs = []
-    for p in r.json():
+    for p in reversed(recent):
         title = clean(p["title"]["rendered"])
         c = p["content"]["rendered"]
         parts = [x.strip() for x in title.split("|")]
