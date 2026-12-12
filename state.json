@@ -32,7 +32,8 @@
     "MegaNaukri_Resume_Kit_Preview.pdf": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Resume_Kit_Preview.pdf",
     "res-001.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-8.png",
     "ci-017-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-9.png",
-    "ci-017-n4.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-10.png"
+    "ci-017-n4.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-10.png",
+    "weekend-2026-12-12.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-11.png"
   },
   "poll": {
     "closed": "2026-12-07",
@@ -63,7 +64,9 @@
     "2026-12-10 Career Intelligence #4 (ci-017, interview) -> 25/25",
     "2026-12-10 FB OK | IG OK",
     "2026-12-11 Quiz #3 (Python Output) -> 25/25",
-    "2026-12-11 IG QUIZ REEL OK | FB QUIZ REEL OK"
+    "2026-12-11 IG QUIZ REEL OK | FB QUIZ REEL OK",
+    "2026-12-12 Weekend Apply List (10 jobs) -> 25/25",
+    "2026-12-12 FB OK | IG OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
@@ -84,6 +87,7 @@
     "MegaNaukri_Resume_Kit_Preview.pdf": 1659,
     "res-001.png": 1661,
     "ci-017-web.png": 1678,
-    "ci-017-n4.png": 1680
+    "ci-017-n4.png": 1680,
+    "weekend-2026-12-12.png": 1714
   }
 }
