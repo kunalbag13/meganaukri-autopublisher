@@ -36,13 +36,34 @@
     "weekend-2026-12-12.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-11.png"
   },
   "poll": {
-    "closed": "2026-12-07",
-    "votes": [
-      14,
-      13,
-      0,
-      5
-    ]
+    "sent": "2026-12-13",
+    "messages": {
+      "@Fresherjobs13": 52729,
+      "@freshers_jobs_group": 56288,
+      "@offcampusjobs_freshers": 2334,
+      "@meganaukri": 1830,
+      "@placement_jobs_india": 27232,
+      "@offcampus_drive": 26683,
+      "@MNC_Jobs": 20197,
+      "@mechanical_IT_jobs": 39573,
+      "@ITJobs_2022": 18871,
+      "@offcampus_drives": 20098,
+      "@offcampus_recruitment": 19599,
+      "@freshersjobs2022": 18370,
+      "@jobs_for2022": 17437,
+      "@tcs_wipro_infosys_accenture_jobs": 1753,
+      "@meganaukricom": 35753,
+      "@jobs_in": 2160,
+      "@latestgovernmentjobs2020": 2011,
+      "@off_campus_job": 2183,
+      "@campus_drives": 1899,
+      "@jobs_nagpur": 7825,
+      "@jobs_in_nagpur": 6850,
+      "@job_in_bangalore": 1700,
+      "@meganaukriofficial": 173,
+      "@placement_material": 615,
+      "@jobs_2022batch": 2179
+    }
   },
   "log": [
     "2026-12-02 Career Intelligence #1 (ci-015, resume) -> 25/25",
@@ -66,7 +87,9 @@
     "2026-12-11 Quiz #3 (Python Output) -> 25/25",
     "2026-12-11 IG QUIZ REEL OK | FB QUIZ REEL OK",
     "2026-12-12 Weekend Apply List (10 jobs) -> 25/25",
-    "2026-12-12 FB OK | IG OK"
+    "2026-12-12 FB OK | IG OK",
+    "2026-12-13 Sunday poll -> 25/25",
+    "2026-12-13 FB OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
