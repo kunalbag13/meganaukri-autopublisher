@@ -1,11 +1,12 @@
 {
-  "career_no": 5,
+  "career_no": 6,
   "quiz_no": 3,
   "used_career": [
     "ci-015",
     "ci-016",
     "ci-020",
-    "ci-017"
+    "ci-017",
+    "ci-018"
   ],
   "used_resources": [
     "res-001"
@@ -33,37 +34,18 @@
     "res-001.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-8.png",
     "ci-017-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-9.png",
     "ci-017-n4.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-10.png",
-    "weekend-2026-12-12.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-11.png"
+    "weekend-2026-12-12.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-11.png",
+    "ci-018-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-12.png",
+    "ci-018-n5.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-13.png"
   },
   "poll": {
-    "sent": "2026-12-13",
-    "messages": {
-      "@Fresherjobs13": 52729,
-      "@freshers_jobs_group": 56288,
-      "@offcampusjobs_freshers": 2334,
-      "@meganaukri": 1830,
-      "@placement_jobs_india": 27232,
-      "@offcampus_drive": 26683,
-      "@MNC_Jobs": 20197,
-      "@mechanical_IT_jobs": 39573,
-      "@ITJobs_2022": 18871,
-      "@offcampus_drives": 20098,
-      "@offcampus_recruitment": 19599,
-      "@freshersjobs2022": 18370,
-      "@jobs_for2022": 17437,
-      "@tcs_wipro_infosys_accenture_jobs": 1753,
-      "@meganaukricom": 35753,
-      "@jobs_in": 2160,
-      "@latestgovernmentjobs2020": 2011,
-      "@off_campus_job": 2183,
-      "@campus_drives": 1899,
-      "@jobs_nagpur": 7825,
-      "@jobs_in_nagpur": 6850,
-      "@job_in_bangalore": 1700,
-      "@meganaukriofficial": 173,
-      "@placement_material": 615,
-      "@jobs_2022batch": 2179
-    }
+    "closed": "2026-12-14",
+    "votes": [
+      14,
+      10,
+      4,
+      1
+    ]
   },
   "log": [
     "2026-12-02 Career Intelligence #1 (ci-015, resume) -> 25/25",
@@ -89,7 +71,9 @@
     "2026-12-12 Weekend Apply List (10 jobs) -> 25/25",
     "2026-12-12 FB OK | IG OK",
     "2026-12-13 Sunday poll -> 25/25",
-    "2026-12-13 FB OK"
+    "2026-12-13 FB OK",
+    "2026-12-14 Career Intelligence #5 (ci-018, safety) -> 25/25",
+    "2026-12-14 FB OK | IG OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
@@ -111,6 +95,8 @@
     "res-001.png": 1661,
     "ci-017-web.png": 1678,
     "ci-017-n4.png": 1680,
-    "weekend-2026-12-12.png": 1714
+    "weekend-2026-12-12.png": 1714,
+    "ci-018-web.png": 1742,
+    "ci-018-n5.png": 1744
   }
 }
