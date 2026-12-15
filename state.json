@@ -1,6 +1,6 @@
 {
   "career_no": 6,
-  "quiz_no": 3,
+  "quiz_no": 4,
   "used_career": [
     "ci-015",
     "ci-016",
@@ -73,7 +73,9 @@
     "2026-12-13 Sunday poll -> 25/25",
     "2026-12-13 FB OK",
     "2026-12-14 Career Intelligence #5 (ci-018, safety) -> 25/25",
-    "2026-12-14 FB OK | IG OK"
+    "2026-12-14 FB OK | IG OK",
+    "2026-12-15 Quiz #4 (Accenture Style | Cognitive) -> 25/25",
+    "2026-12-15 IG QUIZ REEL OK | FB QUIZ REEL OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
