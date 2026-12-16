@@ -9,10 +9,12 @@
     "ci-018"
   ],
   "used_resources": [
-    "res-001"
+    "res-001",
+    "res-002"
   ],
   "resource_urls": {
-    "res-001": "https://meganaukri.in/free-fresher-resume-kit-templates/"
+    "res-001": "https://meganaukri.in/free-fresher-resume-kit-templates/",
+    "res-002": "https://meganaukri.in/resume-mistakes-checklist-freshers/"
   },
   "media": {
     "ci-015-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-1.png",
@@ -36,7 +38,10 @@
     "ci-017-n4.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-10.png",
     "weekend-2026-12-12.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-11.png",
     "ci-018-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-12.png",
-    "ci-018-n5.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-13.png"
+    "ci-018-n5.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-13.png",
+    "MegaNaukri_Resume_Checklist_25.pdf": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Resume_Checklist_25.pdf",
+    "MegaNaukri_Resume_Checklist_25.docx": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Resume_Checklist_25.docx",
+    "res-002.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-14.png"
   },
   "poll": {
     "closed": "2026-12-14",
@@ -75,7 +80,9 @@
     "2026-12-14 Career Intelligence #5 (ci-018, safety) -> 25/25",
     "2026-12-14 FB OK | IG OK",
     "2026-12-15 Quiz #4 (Accenture Style | Cognitive) -> 25/25",
-    "2026-12-15 IG QUIZ REEL OK | FB QUIZ REEL OK"
+    "2026-12-15 IG QUIZ REEL OK | FB QUIZ REEL OK",
+    "2026-12-16 Free Resource (res-002) -> 25/25",
+    "2026-12-16 FB OK | IG OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
@@ -99,6 +106,9 @@
     "ci-017-n4.png": 1680,
     "weekend-2026-12-12.png": 1714,
     "ci-018-web.png": 1742,
-    "ci-018-n5.png": 1744
+    "ci-018-n5.png": 1744,
+    "MegaNaukri_Resume_Checklist_25.pdf": 1765,
+    "MegaNaukri_Resume_Checklist_25.docx": 1766,
+    "res-002.png": 1768
   }
 }
