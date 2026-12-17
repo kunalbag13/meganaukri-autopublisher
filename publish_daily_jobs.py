@@ -37,7 +37,8 @@ WP_USER = os.environ["WP_USER"]  # WordPress Editor username (NOT email)
 WP_APP_PASSWORD = os.environ["WP_APP_PASSWORD"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 POST_STATUS = os.environ.get("POST_STATUS", "publish").strip().lower()
-MAX_POSTS = int(os.environ.get("MAX_POSTS", "5"))
+# SEO fix 4: fewer, stronger posts. Hard cap per run (2 runs/day -> 6/day). Raise with repo variable SITE_MAX_POSTS.
+MAX_POSTS = min(int(os.environ.get("MAX_POSTS", "5")), int(os.environ.get("SITE_MAX_POSTS", "") or "3"))
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
 # Free-tier backups (AI Studio rate-limit page: Flash Lite = 15 RPM / 500 RPD). Used only if main model fails.
 FALLBACK_MODELS = [m.strip() for m in os.environ.get(
@@ -554,6 +555,27 @@ def discover_jobs_from_feeds(existing_posts):
     return found
 
 
+POST_FORMAT = os.environ.get("POST_FORMAT", "v1").strip().lower()
+if POST_FORMAT == "v2":
+    TITLE_RULES = """  "post_title": "[Company] Recruitment 2026 for [Role] | [City] | [Freshers / YYYY Batch Freshers / X-Y Years Exp]. For students/interns use: [Company] Internship 2026 for [Role] | [City] | [YYYY Batch]. Write 'Off Campus Drive' instead of 'Recruitment' ONLY if the page itself calls it a drive. Never repeat a word like Freshers.",
+  "seo_title": "Max 60 chars, starts with '[Company] Recruitment 2026' (or Internship 2026 / Off Campus Drive 2026) then the role",
+  "meta_description": "140-155 chars with company, role, city, eligibility (batch/degree) and the last date if listed",
+  "focus_keyword": "[Company] Recruitment 2026 (or [Company] Internship 2026 / [Company] Off Campus Drive 2026, same word as the title)",
+  "slug": "company-recruitment-role-city (or company-internship-role-city / company-off-campus-drive-role-city), lowercase, no year","""
+    EXTRA_FIELDS = """  "apply_if": ["2-3 short points: who SHOULD apply, only from the page (degree, batch, skills, location)"],
+  "skip_if": ["1-2 short points: who should NOT apply, only from the page (wrong batch, needs X years, needs a skill or location). Empty list if the page gives nothing"],
+  "selection_rounds": ["each round exactly as the page names it, in order. EMPTY list if the page does not list rounds; never guess"],
+  "prep_note": "For prep_topics below: exactly 3 topics, each tied to a skill or round NAMED in the page text. For faqs: exactly 3, each answerable from the page (no generic questions).",
+"""
+else:
+    TITLE_RULES = """  "post_title": "[Company] [Role] 2026 | [City] | [Freshers / YYYY Batch Freshers / Internship / X-Y Years Exp] (never repeat a word like Freshers; batch goes ONLY in the last part)",
+  "seo_title": "Max 60 chars Rank Math SEO title",
+  "meta_description": "140-155 chars with company, role, city, eligibility",
+  "focus_keyword": "[Company] [Role]",
+  "slug": "company-role-city","""
+    EXTRA_FIELDS = ""
+
+
 def generate_structured_post(client, instructions, cand, verified_page, existing_posts):
     """Generate structured job post JSON strictly from the verified official page text."""
     live = [p for p in existing_posts if p.get("status") == "publish" and "?p=" not in p["url"]]
@@ -586,11 +608,7 @@ Return ONLY valid JSON with these exact keys:
   "location": "City, State",
   "city_short": "City",
   "job_id": "Exact Job ID or Not listed",
-  "post_title": "[Company] [Role] 2026 | [City] | [Freshers / YYYY Batch Freshers / Internship / X-Y Years Exp] (never repeat a word like Freshers; batch goes ONLY in the last part)",
-  "seo_title": "Max 60 chars Rank Math SEO title",
-  "meta_description": "140-155 chars with company, role, city, eligibility",
-  "focus_keyword": "[Company] [Role]",
-  "slug": "company-role-city",
+{TITLE_RULES}
   "categories": ["Off-Campus Jobs"],
   "featured_image_text": "Company | Role | City",
   "telegram_eligibility": "max 80 chars, who can apply, e.g. 'B.E/B.Tech CS/IT, 2025-2026 Batch' or '0-2 Years, Any Graduate (Night Shift)'",
@@ -618,7 +636,7 @@ Return ONLY valid JSON with these exact keys:
     ["Experience:", "..."]
   ],
   "self_check": ["check 1", "check 2", "check 3"],
-  "salary_selection": "2-3 short sentences covering salary, last date, and selection rounds from official page.",
+{EXTRA_FIELDS}  "salary_selection": "2-3 short sentences covering salary, last date, and selection rounds from official page.",
   "key_skills_summary": "comma-separated key skills",
   "prep_intro": "1-2 short sentences.",
   "prep_topics": [
@@ -697,7 +715,32 @@ def social_box(heading, sub):
     )
 
 
-def render_gutenberg_post(template_str, data, apply_url):
+def quick_check_box(data, company, apply_u, source):
+    """v2: eligibility at a glance + who should / should not apply + how MegaNaukri checked the listing."""
+    rows = [(str(k).rstrip(":"), str(v)) for k, v in data.get("eligibility_items", []) if str(v).strip()]
+    ov = {str(k).lower(): str(v) for k, v in data.get("overview_rows", []) if str(v).strip()}
+    for key, label in (("eligible batch", "Batch"), ("last date", "Last date"), ("salary", "Salary")):
+        if ov.get(key):
+            rows.append((label, ov[key]))
+    li = "".join(f"<li><strong>{esc(k)}:</strong> {esc(v)}</li>" for k, v in rows)
+    yes = "".join(f"<li>{esc(x)}</li>" for x in data.get("apply_if") or [] if str(x).strip())
+    no = "".join(f"<li>{esc(x)}</li>" for x in data.get("skip_if") or [] if str(x).strip())
+    where = (f'the <a href="{apply_u}" target="_blank" rel="noopener noreferrer">official {company} careers listing</a>'
+             if source == "official" else
+             f'the <a href="{apply_u}" target="_blank" rel="noopener noreferrer">job listing</a> (the official page loads only with JavaScript, so we read the portal copy and checked the link opens)')
+    out = [f'<div id="quick-check" style="margin:0 0 20px;padding:20px 22px;background:#ffffff;border:2px solid {C_BLUE};border-radius:16px;">',
+           f'<p style="margin:0 0 10px;color:{C_DARK};font-size:1.2rem;font-weight:700;">Eligibility at a glance</p>',
+           f'<ul style="margin:0 0 12px;">{li}</ul>']
+    if yes:
+        out.append(f'<p style="margin:0 0 4px;font-weight:700;color:#0f7a3d;">Apply if</p><ul style="margin:0 0 12px;">{yes}</ul>')
+    if no:
+        out.append(f'<p style="margin:0 0 4px;font-weight:700;color:#b91c1c;">Skip if</p><ul style="margin:0 0 12px;">{no}</ul>')
+    out.append(f'<p style="margin:0;color:{C_MUTED};font-size:.92rem;">Checked by MegaNaukri on {esc(TODAY_DISPLAY)}: we opened {where} and confirmed it is live. Every fact on this page comes from that listing.</p>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def render_gutenberg_post(template_str, data, apply_url, source="official", past=None):
     """
     Builds the post in the SAME inline-styled HTML as the hand-made MegaNaukri posts
     (hero card + pills, jump-to links, accent H2s, card table, tap-to-open prep topics,
@@ -732,6 +775,8 @@ def render_gutenberg_post(template_str, data, apply_url):
         f'<div style="margin:0 0 8px;">{pills}</div>\n'
         f'<div style="margin:8px 0 0;color:{C_MUTED};font-size:.92rem;">Last updated: {esc(TODAY_DISPLAY)}</div>\n</div>'
     )
+    if POST_FORMAT == "v2":
+        parts.append(quick_check_box(data, company, apply_u, source))
     parts.append(social_box("Get job alerts on WhatsApp, Telegram and Instagram",
                             "We post fresher jobs, off-campus drives and internship updates every day. Follow the channel you use most."))
     jumps = [("overview", "Overview"), ("eligibility", "Eligibility"), ("apply", "How to apply"), ("prepare", "Interview prep"),
@@ -773,6 +818,11 @@ def render_gutenberg_post(template_str, data, apply_url):
 
     parts.append(f'<h2 id="salary" style="{H2}">Salary, last date and selection process</h2>')
     parts.append(f'<p>{esc(data["salary_selection"])}</p>')
+    if POST_FORMAT == "v2":
+        rounds = [r for r in data.get("selection_rounds") or [] if str(r).strip()]
+        if rounds:
+            parts.append(f'<h3 style="{H3}">Selection rounds listed by {company}</h3>\n<ol>\n'
+                         + "\n".join(f"<li>{esc(r)}</li>" for r in rounds) + "\n</ol>")
 
     step2 = (f"Check that the title is {role}, the location shows {city}, and the Job ID is {jid}." if jid
              else f"Check that the title is {role} and the location shows {city}.")
@@ -790,13 +840,14 @@ def render_gutenberg_post(template_str, data, apply_url):
         f"<strong>Stay safe:</strong> MegaNaukri never charges any fee. Apply only on {company}’s official careers site, and never pay money or send documents to anyone who calls or messages you claiming to offer this job.</p>"
     )
 
-    parts.append(f'<h2 id="documents" style="{H2}">Documents to keep ready</h2>')
-    parts.append(ul([
+    if POST_FORMAT != "v2":
+      parts.append(f'<h2 id="documents" style="{H2}">Documents to keep ready</h2>')
+      parts.append(ul([
         f"Updated resume (PDF) highlighting {data.get('key_skills_summary') or 'your relevant skills and projects'}",
         "Marksheets of all academic levels",
         "Certifications, internship letters, or project links, if you have them",
-    ]))
-    parts.append(f"<p>Share ID proof or certificates only when {company}’s HR team asks for them during the official hiring process.</p>")
+      ]))
+      parts.append(f"<p>Share ID proof or certificates only when {company}’s HR team asks for them during the official hiring process.</p>")
 
     parts.append(f'<h2 id="prepare" style="{H2}">How to prepare for this {role} role</h2>')
     prep_intro = esc(data.get("prep_intro") or "")
@@ -818,6 +869,11 @@ def render_gutenberg_post(template_str, data, apply_url):
     id_txt = f" (Job ID {jid})" if jid else ""
     parts.append(f'<h3 style="{H3}">How do I apply?</h3>\n<p>Click the Apply button on this page to open the official {company} listing{id_txt}, then follow the steps on the careers site to submit your resume and details.</p>')
 
+    if POST_FORMAT == "v2" and past:
+        parts.append(f'<h2 id="past-openings" style="{H2}">Earlier {company} openings on MegaNaukri</h2>')
+        parts.append("<p>Companies often hire for similar roles again. These are the earlier " + company
+                     + " jobs we posted, so you can see what they usually look for:</p>")
+        parts.append("<ul>\n" + "\n".join(f'<li><a href="{esc(u)}">{esc(t)}</a></li>' for t, u in past[:5]) + "\n</ul>")
     sims = [sj for sj in data.get("similar_jobs", []) if str(sj.get("url", "")).startswith("https://meganaukri.in/") and "?p=" not in sj.get("url", "")][:4]
     parts.append(f'<h2 id="more-jobs" style="{H2}">Similar jobs you may like</h2>')
     if sims:
@@ -988,6 +1044,10 @@ def main():
     print(f"============================================================")
 
     instructions = load_file("instructions.txt")
+    if POST_FORMAT == "v2":
+        instructions += ("\n\nFORMAT V2 OVERRIDES (these win over section 3 above): post_title, seo_title, focus_keyword and slug "
+                         "follow the descriptions in the JSON keys of the request. Keep the post tight: no filler, no generic advice "
+                         "that would fit any job; every sentence must say something about THIS job from the page text.")
     template_str = load_file("meganaukri-template.html")
     try:
         client = genai.Client(api_key=GEMINI_API_KEY, http_options=types.HttpOptions(timeout=100000))
@@ -1132,7 +1192,20 @@ def main():
                 skipped.append((label, f"Last date already passed ({schema_obj.get('validThrough')})"))
                 continue
 
-            gutenberg_html = render_gutenberg_post(template_str, post_data, verified_page["final_url"])
+            past = []
+            if POST_FORMAT == "v2":
+                ctoks = company_core_tokens(company)
+                try:
+                    rr = requests.get(f"{WP_URL}/wp-json/wp/v2/posts", params={"search": short_company(company), "per_page": 10,
+                                      "_fields": "link,title"}, timeout=20)
+                    for ep in rr.json() if rr.status_code == 200 else []:
+                        tt = BeautifulSoup(ep["title"]["rendered"], "html.parser").get_text(" ", strip=True)
+                        if ctoks and all(t in tt.lower() for t in ctoks):
+                            past.append((tt, ep["link"]))
+                except Exception as e:
+                    print(f"[WARN] past openings lookup failed: {e}")
+            gutenberg_html = render_gutenberg_post(template_str, post_data, verified_page["final_url"],
+                                                   verified_page["content_source"], past)
 
             # 4. Publish via WordPress REST API
             created = publish_wp_post(post_data, gutenberg_html, schema_obj, cat_map)

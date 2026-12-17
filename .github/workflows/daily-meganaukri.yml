@@ -49,6 +49,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           POST_STATUS: ${{ github.event.inputs.post_status || 'publish' }}
           MAX_POSTS: ${{ github.event.inputs.max_posts || '5' }}
+          SITE_MAX_POSTS: ${{ vars.SITE_MAX_POSTS }}
+          POST_FORMAT: ${{ vars.POST_FORMAT || 'v1' }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
           WP_AUTHOR_ID: ${{ vars.WP_AUTHOR_ID }}
         run: python publish_daily_jobs.py

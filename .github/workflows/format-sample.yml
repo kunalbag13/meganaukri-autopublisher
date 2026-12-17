@@ -1,0 +1,23 @@
+name: New post format sample (1 draft, no Telegram/social)
+on:
+  workflow_dispatch:
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements.txt
+      - env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          WP_AUTHOR_ID: ${{ vars.WP_AUTHOR_ID }}
+          POST_STATUS: draft
+          MAX_POSTS: '1'
+          POST_FORMAT: v2
+        run: python publish_daily_jobs.py
