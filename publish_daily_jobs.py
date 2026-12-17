@@ -37,8 +37,8 @@ WP_USER = os.environ["WP_USER"]  # WordPress Editor username (NOT email)
 WP_APP_PASSWORD = os.environ["WP_APP_PASSWORD"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 POST_STATUS = os.environ.get("POST_STATUS", "publish").strip().lower()
-# SEO fix 4: fewer, stronger posts. Hard cap per run (2 runs/day -> 6/day). Raise with repo variable SITE_MAX_POSTS.
-MAX_POSTS = min(int(os.environ.get("MAX_POSTS", "5")), int(os.environ.get("SITE_MAX_POSTS", "") or "3"))
+# SEO fix 4: fewer, stronger posts. Cap per run (2 runs/day -> 10/day). Raise with repo variable SITE_MAX_POSTS.
+MAX_POSTS = min(int(os.environ.get("MAX_POSTS", "5")), int(os.environ.get("SITE_MAX_POSTS", "") or "5"))
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
 # Free-tier backups (AI Studio rate-limit page: Flash Lite = 15 RPM / 500 RPD). Used only if main model fails.
 FALLBACK_MODELS = [m.strip() for m in os.environ.get(
