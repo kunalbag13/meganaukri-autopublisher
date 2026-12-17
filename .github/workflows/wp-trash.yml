@@ -1,0 +1,18 @@
+name: Move WP posts to trash (sample drafts)
+on:
+  workflow_dispatch:
+    inputs:
+      post_ids: {description: comma separated ids, required: true}
+jobs:
+  trash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          for id in $(echo "${{ inputs.post_ids }}" | tr ',' ' '); do
+            curl -s -o /dev/null -w "$id %{http_code}\n" -X DELETE -u "$WP_USER:$WP_APP_PASSWORD" "$WP_URL/wp-json/wp/v2/posts/$id"
+          done
