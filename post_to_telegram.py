@@ -365,6 +365,12 @@ def main():
         print("[INFO] No posts published today. Skipping Telegram post.")
         return
 
+    try:  # tell Google about the new job pages right away (Indexing API, job pages only)
+        from google_index import notify
+        if POST_STATUS == "publish" and os.environ.get("DRY_RUN", "").lower() not in ("1", "true", "yes"):
+            notify([p["post_url"] for p in posts if p.get("post_url")])
+    except Exception as e:
+        print(f"[WARN] indexing step failed: {e}")
     posts = big_first(posts)  # best-known company first everywhere (same numbers on Telegram, Reel, bio page)
     # Instagram/Facebook first, so the Telegram post can send people to the fresh Reel (first-hour push)
     reel_url = post_social(posts)
