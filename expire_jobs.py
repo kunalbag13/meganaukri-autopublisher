@@ -129,7 +129,7 @@ def main(mode):
         todo.append((p, kind, posted, vt))
     print("[REPORT]", stats)
     for p, kind, posted, vt in todo[:15]:
-        print(f"  {kind:6} {posted.date()} {html.unescape(p['title']['raw'])[:80]}")
+        print(f"  {kind:6} {posted.date()} vt={vt} {html.unescape(p['title']['raw'])[:80]}")
     if mode != "apply":
         return
     todo.sort(key=lambda x: x[2], reverse=True)   # newest first: those still get search traffic
