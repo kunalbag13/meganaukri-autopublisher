@@ -557,7 +557,7 @@ def discover_jobs_from_feeds(existing_posts):
 
 POST_FORMAT = os.environ.get("POST_FORMAT", "v1").strip().lower()
 if POST_FORMAT == "v2":
-    TITLE_RULES = """  "post_title": "[Company] Recruitment 2026 for [Role] | [City] | [Freshers / YYYY Batch Freshers / X-Y Years Exp]. For students/interns use: [Company] Internship 2026 for [Role] | [City] | [YYYY Batch]. Write 'Off Campus Drive' instead of 'Recruitment' ONLY if the page itself calls it a drive. Never repeat a word like Freshers.",
+    TITLE_RULES = """  "post_title": "[Company] Recruitment 2026 for [Role] | [City] | [Freshers / YYYY Batch Freshers / X-Y Years Exp]. For students/interns use: [Company] Internship 2026 for [Role] | [City] | [YYYY Batch]. Write 'Off Campus Drive' instead of 'Recruitment' ONLY if the page itself calls it a drive. Never repeat a word like Freshers. YEAR: use 2026, but if the role or programme names another year (e.g. 'Summer 2027 Intern'), use THAT year once and remove it from the role: 'Salesforce Internship 2027 for Software Engineer Intern'. Never show two different years in one title.",
   "seo_title": "Max 60 chars, starts with '[Company] Recruitment 2026' (or Internship 2026 / Off Campus Drive 2026) then the role",
   "meta_description": "140-155 chars with company, role, city, eligibility (batch/degree) and the last date if listed",
   "focus_keyword": "[Company] Recruitment 2026 (or [Company] Internship 2026 / [Company] Off Campus Drive 2026, same word as the title)",

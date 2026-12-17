@@ -1,0 +1,23 @@
+name: Dump a WP post to lab-out (for previews)
+on:
+  workflow_dispatch:
+    inputs:
+      post_id: {description: post id, required: true}
+permissions:
+  contents: write
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          curl -s -u "$WP_USER:$WP_APP_PASSWORD" "$WP_URL/wp-json/wp/v2/posts/${{ inputs.post_id }}?context=edit&_fields=id,title,content,meta,slug,status" -o post.json
+          python -c "import json;d=json.load(open('post.json'));print(d.get('title',{}).get('raw'));print(len(d.get('content',{}).get('rendered','')))"
+          git config user.name "lab"; git config user.email "noreply@github.com"
+          git checkout -q --orphan lab-out && git reset -q
+          git add -f post.json && git commit -qm "post dump" && git push -qf origin lab-out
