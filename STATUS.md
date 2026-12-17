@@ -48,3 +48,9 @@ Last updated: 8 Dec 2026
 - Page "Offcampus jobs India" sits in Jitendra's restricted business portfolio (ads blocked). Posting works; long-term move it to portfolio "kunal".
 - WordPress texturize turns `&` into `&#038;` inside page scripts: build URLs with URLSearchParams.
 - Theme fonts override page fonts: page CSS uses `html body .entry-content .mnx` selectors.
+
+## Google Indexing API (live since 17 Dec 2026)
+- Robot: indexing-bot@meganaukri-indexing.iam.gserviceaccount.com, key in GitHub secret GOOGLE_INDEXING_SA.
+- Search Console "Add user" failed (Google bug "email not found"), so the robot verified itself as owner via Site Verification API (site_verify.py, META method).
+- The meta tag lives in Rank Math > General Settings > Webmaster Tools > Custom Webmaster Tags. DO NOT delete it, or the robot loses owner access.
+- Every 11 AM / 7 PM batch: post_to_telegram.py calls google_index.notify() for new job URLs (limit 200/day). Check access: index-check.yml (200/404 = OK, 403 = not owner).
