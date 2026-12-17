@@ -1,12 +1,13 @@
 {
-  "career_no": 6,
+  "career_no": 7,
   "quiz_no": 4,
   "used_career": [
     "ci-015",
     "ci-016",
     "ci-020",
     "ci-017",
-    "ci-018"
+    "ci-018",
+    "ci-019"
   ],
   "used_resources": [
     "res-001",
@@ -82,7 +83,9 @@
     "2026-12-15 Quiz #4 (Accenture Style | Cognitive) -> 25/25",
     "2026-12-15 IG QUIZ REEL OK | FB QUIZ REEL OK",
     "2026-12-16 Free Resource (res-002) -> 25/25",
-    "2026-12-16 FB OK | IG OK"
+    "2026-12-16 FB OK | IG OK",
+    "2026-12-17 Career Intelligence #6 (ci-019, proof) -> 25/25",
+    "2026-12-17 FB OK | IG skipped"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
