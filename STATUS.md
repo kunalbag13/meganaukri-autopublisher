@@ -54,3 +54,9 @@ Last updated: 8 Dec 2026
 - Search Console "Add user" failed (Google bug "email not found"), so the robot verified itself as owner via Site Verification API (site_verify.py, META method).
 - The meta tag lives in Rank Math > General Settings > Webmaster Tools > Custom Webmaster Tags. DO NOT delete it, or the robot loses owner access.
 - Every 11 AM / 7 PM batch: post_to_telegram.py calls google_index.notify() for new job URLs (limit 200/day). Check access: index-check.yml (200/404 = OK, 403 = not owner).
+
+## SEO fixes (17 Dec 2026)
+- Fix 2 LIVE: expire_jobs.py + expire-jobs.yml (Sunday 02:47 IST, 120 posts/run). Adds a red "job closed / may be closed" notice (marker id="mn-closed") and sends URL_UPDATED to Google. First run: 120 marked, 334 left.
+- Fix 4 LIVE: max 3 posts per run (6/day). Change with repo variable SITE_MAX_POSTS.
+- Fix 3+5 READY, waiting for Kunal's OK: POST_FORMAT=v2 (eligibility box, apply if / skip if, how we checked, selection rounds only if listed, earlier openings of same company, no repeated sections; titles "[Company] Recruitment 2026 for [Role] | City | Freshers", Internship 2026 for interns, "Off Campus Drive" only if the page says drive). Turn on: repo variable POST_FORMAT=v2. Sample drafts in WP: ?p=1776, ?p=1897 (trash after review).
+- Fix 6: homepage and /home/ NOT touched (Kunal's call). Pagination noindex = Rank Math > Titles & Meta > Misc Pages > Noindex Paginated Pages (manual toggle).
