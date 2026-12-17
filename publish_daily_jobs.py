@@ -781,7 +781,8 @@ def render_gutenberg_post(template_str, data, apply_url, source="official", past
                             "We post fresher jobs, off-campus drives and internship updates every day. Follow the channel you use most."))
     jumps = [("overview", "Overview"), ("eligibility", "Eligibility"), ("apply", "How to apply"), ("prepare", "Interview prep"),
              ("faqs", "FAQs"), ("resume-check", "Resume check"), ("more-jobs", "Similar jobs")]
-    parts.append(
+    if POST_FORMAT != "v2":
+      parts.append(
         f'<div style="margin:0 0 20px;padding:16px 18px;border:1px solid {C_LINE};border-radius:14px;">\n'
         f'<div style="margin:0 0 10px;color:{C_DARK};font-weight:700;">Jump to</div>\n<div>'
         + "".join(f'<a href="#{i}" style="{JUMP}">{t}</a>' for i, t in jumps) + "</div>\n</div>"
@@ -810,10 +811,11 @@ def render_gutenberg_post(template_str, data, apply_url, source="official", past
     parts.append(f'<h3 style="{H3}">Required skills</h3>\n' + ul(data.get("required_skills", [])))
     parts.append(f'<p><strong>Who this role suits:</strong> {esc(data["who_suits"])}</p>')
 
-    parts.append(f'<h2 id="eligibility" style="{H2}">Eligibility criteria</h2>')
-    parts.append("<ul>\n" + "\n".join(
+    if POST_FORMAT != "v2":
+      parts.append(f'<h2 id="eligibility" style="{H2}">Eligibility criteria</h2>')
+      parts.append("<ul>\n" + "\n".join(
         f"<li><strong>{esc(str(k).rstrip(':'))}:</strong> {esc(v)}</li>" for k, v in data.get("eligibility_items", [])) + "\n</ul>")
-    if data.get("self_check"):
+    if data.get("self_check") and POST_FORMAT != "v2":
         parts.append(f'<h3 style="{H3}">Quick self-check before you apply</h3>\n' + ul(data["self_check"]))
 
     parts.append(f'<h2 id="salary" style="{H2}">Salary, last date and selection process</h2>')
@@ -827,7 +829,14 @@ def render_gutenberg_post(template_str, data, apply_url, source="official", past
     step2 = (f"Check that the title is {role}, the location shows {city}, and the Job ID is {jid}." if jid
              else f"Check that the title is {role} and the location shows {city}.")
     parts.append(f'<h2 id="apply" style="{H2}">How to apply for {company} {role}</h2>')
-    parts.append(
+    if POST_FORMAT == "v2":
+      parts.append(
+        "<ol>\n"
+        f'<li>Open the <a href="{apply_u}" {a}>official {company} listing</a>. {step2}</li>\n'
+        f"<li>Click <strong>{esc(data.get('apply_button_text') or 'Apply')}</strong>, upload your resume and fill in your details.</li>\n"
+        "<li>Save the confirmation email.</li>\n</ol>")
+    else:
+     parts.append(
         "<ol>\n"
         f'<li>Open the <a href="{apply_u}" {a}>official {company} careers listing</a>.</li>\n'
         f"<li>{step2}</li>\n<li>Read the eligibility and required skills once more.</li>\n"
@@ -867,7 +876,8 @@ def render_gutenberg_post(template_str, data, apply_url, source="official", past
             continue
         parts.append(f'<h3 style="{H3}">{esc(fq.get("q", ""))}</h3>\n<p>{esc(fq.get("a", ""))}</p>')
     id_txt = f" (Job ID {jid})" if jid else ""
-    parts.append(f'<h3 style="{H3}">How do I apply?</h3>\n<p>Click the Apply button on this page to open the official {company} listing{id_txt}, then follow the steps on the careers site to submit your resume and details.</p>')
+    if POST_FORMAT != "v2":
+      parts.append(f'<h3 style="{H3}">How do I apply?</h3>\n<p>Click the Apply button on this page to open the official {company} listing{id_txt}, then follow the steps on the careers site to submit your resume and details.</p>')
 
     if POST_FORMAT == "v2" and past:
         parts.append(f'<h2 id="past-openings" style="{H2}">Earlier {company} openings on MegaNaukri</h2>')
@@ -880,8 +890,10 @@ def render_gutenberg_post(template_str, data, apply_url, source="official", past
         parts.append("<ul>\n" + "\n".join(f'<li><a href="{esc(s["url"])}">{esc(s.get("title", s["url"]))}</a></li>' for s in sims) + "\n</ul>")
     parts.append('<p>Browse more: <a href="https://meganaukri.in/category/jobs/offcampus-jobs/">Off-campus jobs</a> | <a href="https://meganaukri.in/category/jobs/internship/">Internships</a> | <a href="https://meganaukri.in/category/placement-materials/">Placement materials</a></p>')
     parts.append(f'<p style="margin:16px 0;padding:14px 18px;background:{C_SOFT};border:1px solid {C_LINE};border-radius:12px;"><strong>Applied for this job?</strong> Tell other candidates in the comments which rounds you faced and how long {company} took to reply. Your update helps the next applicant.</p>')
-    parts.append('<p>Spotted a mistake in this post? Tell us on the <a href="https://meganaukri.in/contact-us/">Contact Us</a> page.</p>')
-    parts.append(social_box("Do not miss the next opening", "New jobs are posted on all three channels every day."))
+    if POST_FORMAT != "v2":
+      parts.append('<p>Spotted a mistake in this post? Tell us on the <a href="https://meganaukri.in/contact-us/">Contact Us</a> page.</p>')
+    if POST_FORMAT != "v2":
+        parts.append(social_box("Do not miss the next opening", "New jobs are posted on all three channels every day."))
     src_txt = f"{company} Careers, {role}" + (f", Job ID {jid}" if jid else "")
     parts.append(f'<p style="margin:0;padding:14px 18px;background:{C_SOFT};border:1px solid {C_LINE};border-radius:12px;font-size:.96rem;">Source: <a href="{apply_u}" {a}>{src_txt}</a></p>')
     parts.append('<div id="resume-check" style="scroll-margin-top:84px;"></div>')
