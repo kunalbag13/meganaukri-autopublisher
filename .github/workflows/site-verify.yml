@@ -1,0 +1,19 @@
+name: Site verification for indexing robot
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: token / verify / list
+        default: token
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q google-auth requests
+      - env:
+          GOOGLE_INDEXING_SA: ${{ secrets.GOOGLE_INDEXING_SA }}
+        run: python site_verify.py "${{ inputs.step }}"
