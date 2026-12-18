@@ -401,6 +401,8 @@ def main():
         if not ig_ok:
             raise RuntimeError(f"instagram: {line}")
         print(f"[VOICE] posted: {line} {link or ''}")
+        import yt_post
+        yt_post.share_voice_reel(out, jobs, NOW.strftime("%d %b"))
         if "FAILED" in line:
             admin(f"⚠️ 7 PM voice reel: {line}")
     except Exception as e:

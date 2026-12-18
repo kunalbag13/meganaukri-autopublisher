@@ -1,0 +1,114 @@
+"""YouTube Shorts upload for MegaNaukri (copied from stockwalo-autoreels/yt_post.py, 18 Dec 2026).
+Uses the SAME Google Cloud project/OAuth client as Stockwalo; YT_REFRESH_TOKEN is the MegaNaukri channel's.
+Only the 7 PM voice Reel goes to YouTube (no music -> no Content ID risk). The 11 AM motion Reel uses
+assets/music tracks of unknown licence, so it is NOT uploaded until Kunal confirms the licence.
+GO-LIVE SWITCH: config/youtube_on.
+Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. Upload costs 1600 of the 10,000 daily quota units.
+Note: until the Google Cloud project passes YouTube's API audit, uploads from it are forced to private.
+Every function returns (ok, info) and never raises.
+"""
+import json
+import os
+import sys
+
+import requests
+
+DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
+
+
+def access_token():
+    try:
+        r = requests.post("https://oauth2.googleapis.com/token", data={
+            "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+            "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=60)
+        js = r.json()
+        return js.get("access_token"), js
+    except Exception as e:
+        return None, str(e)
+
+
+def upload(path, title, description, tags=None, privacy="public", publish=True):
+    """publish=False uploads as private (a safe test; delete it from YouTube Studio afterwards)."""
+    if DRY:
+        return True, f"[DRY] YouTube {title}"
+    tok, info = access_token()
+    if not tok:
+        return False, f"YouTube token: {info}"
+    title = title[:95] + ("" if "#shorts" in title.lower() else " #Shorts")
+    # YouTube rejects titles/descriptions containing < or > (invalidDescription, e.g. "Close > Open")
+    fix = lambda s: s.replace("<", "‹").replace(">", "›")
+    title, description = fix(title), fix(description)
+    meta = {"snippet": {"title": title[:100], "description": description[:4900], "tags": tags or [], "categoryId": "27",
+                        "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+            "status": {"privacyStatus": privacy if publish else "private", "selfDeclaredMadeForKids": False,
+                       "containsSyntheticMedia": True}}
+    try:
+        r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                          headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
+                                   "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(os.path.getsize(path))},
+                          data=json.dumps(meta), timeout=60)
+        if r.status_code != 200:
+            return False, f"YouTube start {r.status_code}: {r.text[:300]}"
+        with open(path, "rb") as f:
+            u = requests.put(r.headers["Location"], headers={"Content-Type": "video/mp4"}, data=f, timeout=600)
+        js = u.json()
+    except Exception as e:
+        return False, f"YouTube upload: {e}"
+    if u.status_code not in (200, 201):
+        return False, f"YouTube upload {u.status_code}: {str(js)[:300]}"
+    st = js.get("status", {}).get("privacyStatus")
+    return True, f"https://youtube.com/shorts/{js['id']} ({st})"
+
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def enabled():
+    return os.path.exists(os.path.join(HERE, "config", "youtube_on")) and bool(os.environ.get("YT_REFRESH_TOKEN"))
+
+
+def jobs_meta(jobs, date):
+    top = jobs[0].get("company", "")
+    title = f"{len(jobs)} Jobs Today: {top} & More | {date}"
+    lines = [f"{len(jobs)} companies hiring today, checked on official career pages:", ""]
+    for i, j in enumerate(jobs, 1):
+        city = j.get("city") or str(j.get("location", "")).split(",")[0].strip()
+        lines.append(f"{i}. {j.get('company', '')} – {j.get('role', '')}" + (f" ({city})" if city else ""))
+    lines += ["", "Apply links for all jobs:", "https://meganaukri.in/jobs-today/?utm_source=youtube", "",
+              "Telegram: https://telegram.me/meganaukri",
+              "WhatsApp: https://whatsapp.com/channel/0029Vb7Aot5GJP8AAbFgKH3F",
+              "Instagram: https://www.instagram.com/offcampusjob/", "",
+              "New jobs daily on meganaukri.in. Job seekers never pay.", "#freshersjobs #offcampus #jobs"]
+    tags = ["fresher jobs", "off campus jobs", "jobs for freshers", "meganaukri", top]
+    return title, "\n".join(lines), tags
+
+
+def share_voice_reel(path, jobs, date):
+    """Called by voice_job.py after the voice Reel is posted. Never raises."""
+    if not enabled():
+        return "YOUTUBE skipped"
+    try:
+        title, desc, tags = jobs_meta(jobs, date)
+        ok, info = upload(path, title, desc, tags)
+        print(f"[YOUTUBE] {'OK ' if ok else 'FAILED: '}{info}")
+        return "YOUTUBE OK" if ok else "YOUTUBE FAILED"
+    except Exception as e:
+        print(f"[YOUTUBE] FAILED: {e}")
+        return "YOUTUBE FAILED"
+
+
+def check():
+    tok, info = access_token()
+    if not tok:
+        return f"YouTube token: {info}"
+    r = requests.get("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                     headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+    items = r.json().get("items", [])
+    return f"YouTube channel: {[i['snippet']['title'] for i in items]}"
+
+
+if __name__ == "__main__":
+    print(check())
+    print(f"go-live switch config/youtube_on: {'ON' if os.path.exists(os.path.join(HERE, 'config', 'youtube_on')) else 'OFF'}")
+    t, d, g = jobs_meta(json.load(open(os.path.join(HERE, "tests", "batch_sample.json")))[:5], "19 Dec")
+    print(f"sample title: {t}\n--- description ---\n{d}\ntags: {g}")
