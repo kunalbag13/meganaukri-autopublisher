@@ -283,6 +283,29 @@ def update_bio_page(posts):
         print(f"[WARN] bio page failed: {e}")
 
 
+def threads_start(video_url, posts):
+    """Start the Threads video container (no-op unless config/threads_on exists). Never raises."""
+    try:
+        import threads_post
+        cap = threads_post.jobs_caption(posts)
+        return threads_post.start_video(video_url, cap), cap
+    except Exception as e:
+        print(f"[WARN] threads start failed: {e}")
+        return None, None
+
+
+def threads_finish(cid, cap):
+    try:
+        import threads_post
+        if threads_post.enabled():
+            res = threads_post.finish(cid, fallback_text=cap)
+            print(f"[META] {res}")
+            return res == "THREADS OK"
+    except Exception as e:
+        print(f"[WARN] threads post failed: {e}")
+    return False
+
+
 def post_social(posts):
     """Reel (IG + FB) + IG story. Falls back to carousel, then single card. Returns IG reel link or None."""
     try:
@@ -311,7 +334,9 @@ def post_social(posts):
             vurl = wp_public_url(out, f"jobs-reel-{stamp}.mp4") if live else ("https://example/reel.mp4" if dry else None)
             surl = wp_public_url(story, f"jobs-story-{stamp}.jpg") if live else ("https://example/story.jpg" if dry else None)
             if vurl:
+                tcid, tcap = threads_start(vurl, ordered)  # Threads processes the video while IG posts
                 line, link, ig_ok = meta_post.post_jobs_reel(vurl, surl, ordered, hook, text, out)
+                threads_finish(tcid, tcap)
                 if ig_ok:
                     return link
                 print("[WARN] IG reel failed, trying carousel for Instagram")
@@ -336,6 +361,12 @@ def post_social(posts):
             elif dry:
                 urls = [f"https://example/{os.path.basename(p)}" for p in paths]
             meta_post.post_jobs_carousel(paths, urls, ordered, hook, text)
+            try:
+                import threads_post
+                if urls:
+                    threads_post.post_carousel(urls, threads_post.jobs_caption(ordered))
+            except Exception as e:
+                print(f"[WARN] threads carousel failed: {e}")
             return None
         except Exception as e:
             print(f"[WARN] carousel failed, falling back to single card: {e}")

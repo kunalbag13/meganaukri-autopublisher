@@ -367,7 +367,7 @@ def main():
         return
     import meta_post
     from carousel import pick, story_frame
-    from post_to_telegram import big_first, wp_public_url, final_message
+    from post_to_telegram import big_first, wp_public_url, final_message, threads_start, threads_finish
     jobs = fetch_batch()
     if len(jobs) < 2:
         print(f"[VOICE] only {len(jobs)} new posts in the last 4 h, skipping")
@@ -379,6 +379,7 @@ def main():
     theme, hook, seed = pick(NOW, len(jobs))
     stamp = NOW.strftime("%Y%m%d-%H%M")
     text = final_message(jobs)
+    threads_done = False  # so the fallback reel never double-posts to Threads
     try:
         lines = script(jobs)
         segs, wavs = voice(lines)
@@ -394,7 +395,9 @@ def main():
         surl = wp_public_url(story, f"voice-story-{stamp}.jpg")
         if not vurl:
             raise RuntimeError("video upload failed")
+        tcid, tcap = threads_start(vurl, jobs)
         line, link, ig_ok = meta_post.post_jobs_reel(vurl, surl, jobs, hook, text, out)
+        threads_done = threads_finish(tcid, tcap)
         if not ig_ok:
             raise RuntimeError(f"instagram: {line}")
         print(f"[VOICE] posted: {line} {link or ''}")
@@ -411,7 +414,10 @@ def main():
         vurl = wp_public_url(out, f"jobs-reel-{stamp}.mp4")
         surl = wp_public_url(story, f"jobs-story-{stamp}.jpg")
         if vurl:
+            tcid, tcap = (None, None) if threads_done else threads_start(vurl, jobs)
             meta_post.post_jobs_reel(vurl, surl, jobs, hook, text, out)
+            if not threads_done:
+                threads_finish(tcid, tcap)
 
 
 if __name__ == "__main__":

@@ -5,3 +5,4 @@ Pillow>=10.0.0
 numpy>=1.24
 imageio-ffmpeg>=0.5
 google-auth>=2.20
+cryptography>=42

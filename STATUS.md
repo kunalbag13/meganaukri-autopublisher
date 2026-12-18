@@ -1,6 +1,6 @@
 # MegaNaukri – STATUS (read this first in every new chat)
 
-Last updated: 8 Dec 2026
+Last updated: 18 Dec 2026
 
 ## Rules for working with Kunal
 - Reply in Hinglish (Roman script). Kunal = co-founder (content + tech). Jitendra Dhage = founder/partner (HR outreach, grievance officer).
@@ -60,3 +60,15 @@ Last updated: 8 Dec 2026
 - Fix 4: tried 3/run on 17 Dec 7 PM; Kunal chose back to 5/run (10/day) from 18 Dec. Judge by Search Console in 3-4 weeks.
 - Fix 3+5 LIVE from 18 Dec 11 AM (Kunal approved): POST_FORMAT=v2 (eligibility box, apply if / skip if, how we checked, selection rounds only if listed, earlier openings of same company, no repeated sections; titles "[Company] Recruitment 2026 for [Role] | City | Freshers", Internship 2026 for interns, "Off Campus Drive" only if the page says drive). Default v2 in daily workflow; repo variable POST_FORMAT=v1 goes back. Sample drafts trashed.
 - Fix 6: homepage and /home/ NOT touched (Kunal's call). Pagination noindex = Rank Math > Titles & Meta > Misc Pages > Noindex Paginated Pages (manual toggle).
+
+## Threads (code ready 18 Dec 2026, switch OFF)
+- Meta app "MegaNaukri Threads" (id 1961193878097136, portfolio kunal), use case Access the Threads API, threads_basic + threads_content_publish, @offcampusjob = Threads Tester (invite accepted).
+- threads_post.py: 11 AM motion Reel (post_to_telegram.py) and 7 PM voice Reel (voice_job.py) also go to Threads; container is started before IG posts so both process in parallel. Fallback: carousel images, then text post with link preview. Caption approved by Kunal: "N companies hiring today", list, one link /jobs-today/?utm_source=threads, topic tag "Fresher Jobs", <=490 bytes. Voice job never double-posts (threads_done flag).
+- GO-LIVE SWITCH: file config/threads_on. Without it nothing is posted.
+- Token: secret THREADS_TOKEN (60-day long-lived from app > Use cases > Settings > User Token Generator; Kunal pastes). threads.yml refreshes weekly (Thu 02:47 IST) and stores the new token ENCRYPTED in threads_token.enc (key = sha256 of IG_TOKEN); no PAT needed. A newly pasted THREADS_TOKEN wins automatically. Modes: check (posts nothing), test-post, refresh. Fails -> Telegram admin alert.
+- Not yet: 9 PM quiz on Threads (phase 2).
+
+## SEO check 18 Dec 2026
+- Search Console Job Postings: 5 valid, 0 invalid (warnings only: streetAddress, postalCode, baseSalary, addressRegion). Google Jobs traffic already seen (utm_source=google_jobs_apply). Rich Results Test on a new v2 post: JobPosting + Article valid.
+- addressRegion now filled from a fixed city->state map (publish_daily_jobs.add_region). Never invent street/postal/salary.
+- Rank Math Instant Indexing (IndexNow) was already ON; History shows every new/updated post submitted with 200.

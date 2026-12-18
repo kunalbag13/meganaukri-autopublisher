@@ -984,6 +984,41 @@ def clean_post_data(d):
     return d
 
 
+# Search Console warning "Missing field addressRegion" (18 Dec 2026). Fixed facts only: a city we know
+# gets its state; anything else is left empty. streetAddress/postalCode/baseSalary are NEVER invented.
+CITY_STATE = {
+    "bangalore": "Karnataka", "bengaluru": "Karnataka", "mysore": "Karnataka", "mysuru": "Karnataka",
+    "mangalore": "Karnataka", "mangaluru": "Karnataka", "hubli": "Karnataka",
+    "hyderabad": "Telangana", "secunderabad": "Telangana", "warangal": "Telangana",
+    "chennai": "Tamil Nadu", "coimbatore": "Tamil Nadu", "madurai": "Tamil Nadu", "tirunelveli": "Tamil Nadu",
+    "trichy": "Tamil Nadu", "tiruchirappalli": "Tamil Nadu", "hosur": "Tamil Nadu", "salem": "Tamil Nadu",
+    "pune": "Maharashtra", "mumbai": "Maharashtra", "navi mumbai": "Maharashtra", "thane": "Maharashtra",
+    "nagpur": "Maharashtra", "nashik": "Maharashtra", "aurangabad": "Maharashtra",
+    "gurgaon": "Haryana", "gurugram": "Haryana", "faridabad": "Haryana",
+    "noida": "Uttar Pradesh", "greater noida": "Uttar Pradesh", "lucknow": "Uttar Pradesh",
+    "ghaziabad": "Uttar Pradesh", "kanpur": "Uttar Pradesh",
+    "delhi": "Delhi", "new delhi": "Delhi",
+    "kolkata": "West Bengal", "durgapur": "West Bengal",
+    "ahmedabad": "Gujarat", "gandhinagar": "Gujarat", "vadodara": "Gujarat", "surat": "Gujarat",
+    "jaipur": "Rajasthan", "udaipur": "Rajasthan", "indore": "Madhya Pradesh", "bhopal": "Madhya Pradesh",
+    "kochi": "Kerala", "cochin": "Kerala", "trivandrum": "Kerala", "thiruvananthapuram": "Kerala",
+    "bhubaneswar": "Odisha", "chandigarh": "Chandigarh", "mohali": "Punjab", "visakhapatnam": "Andhra Pradesh",
+    "vizag": "Andhra Pradesh", "vijayawada": "Andhra Pradesh", "goa": "Goa", "patna": "Bihar",
+    "dehradun": "Uttarakhand", "guwahati": "Assam", "ranchi": "Jharkhand", "raipur": "Chhattisgarh",
+}
+
+
+def add_region(schema_obj):
+    locs = schema_obj.get("jobLocation")
+    for loc in (locs if isinstance(locs, list) else [locs]):
+        addr = loc.get("address") if isinstance(loc, dict) else None
+        if not isinstance(addr, dict) or addr.get("addressRegion"):
+            continue
+        city = str(addr.get("addressLocality", "")).strip().lower()
+        if city in CITY_STATE:
+            addr["addressRegion"] = CITY_STATE[city]
+
+
 def normalize_schema(schema_obj, data):
     """Guarantee datePosted and validThrough (today + 30d fallback) are always present."""
     if not isinstance(schema_obj, dict):
@@ -999,6 +1034,7 @@ def normalize_schema(schema_obj, data):
     if is_remote(data):
         schema_obj["jobLocationType"] = "TELECOMMUTE"
         schema_obj["applicantLocationRequirements"] = {"@type": "Country", "name": "India"}
+    add_region(schema_obj)
     bs = json.dumps(schema_obj.get("baseSalary", "")).lower()
     if JUNK_SALARY.search(bs):
         schema_obj.pop("baseSalary", None)
