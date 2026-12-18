@@ -61,7 +61,7 @@ Last updated: 18 Dec 2026
 - Fix 3+5 LIVE from 18 Dec 11 AM (Kunal approved): POST_FORMAT=v2 (eligibility box, apply if / skip if, how we checked, selection rounds only if listed, earlier openings of same company, no repeated sections; titles "[Company] Recruitment 2026 for [Role] | City | Freshers", Internship 2026 for interns, "Off Campus Drive" only if the page says drive). Default v2 in daily workflow; repo variable POST_FORMAT=v1 goes back. Sample drafts trashed.
 - Fix 6: homepage and /home/ NOT touched (Kunal's call). Pagination noindex = Rank Math > Titles & Meta > Misc Pages > Noindex Paginated Pages (manual toggle).
 
-## Threads (code ready 18 Dec 2026, switch OFF)
+## Threads (LIVE from 19 Dec 2026 11 AM, switch ON)
 - Meta app "MegaNaukri Threads" (id 1961193878097136, portfolio kunal), use case Access the Threads API, threads_basic + threads_content_publish, @offcampusjob = Threads Tester (invite accepted).
 - threads_post.py: 11 AM motion Reel (post_to_telegram.py) and 7 PM voice Reel (voice_job.py) also go to Threads; container is started before IG posts so both process in parallel. Fallback: carousel images, then text post with link preview. Caption approved by Kunal: "N companies hiring today", list, one link /jobs-today/?utm_source=threads, topic tag "Fresher Jobs", <=490 bytes. Voice job never double-posts (threads_done flag).
 - GO-LIVE SWITCH: file config/threads_on. Without it nothing is posted.
