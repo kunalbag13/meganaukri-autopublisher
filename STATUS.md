@@ -73,8 +73,8 @@ Last updated: 18 Dec 2026
 - addressRegion now filled from a fixed city->state map (publish_daily_jobs.add_region). Never invent street/postal/salary.
 - Rank Math Instant Indexing (IndexNow) was already ON; History shows every new/updated post submitted with 200.
 
-## YouTube Shorts (code ready 18 Dec 2026, switch OFF)
-- yt_post.py copied from stockwalo-autoreels; same Google Cloud project/OAuth client as Stockwalo (its Shorts show publicly, checked by Kunal in incognito 18 Dec). Secrets YT_CLIENT_ID, YT_CLIENT_SECRET (Stockwalo's) + YT_REFRESH_TOKEN (MegaNaukri channel, from OAuth Playground).
+## YouTube Shorts (LIVE from 19 Dec 2026 7 PM, switch ON)
+- yt_post.py copied from stockwalo-autoreels; OWN OAuth client "MegaNaukri YouTube" in GCP project meganaukri-indexing (consent app "MegaNaukri Uploader", External, In production, unverified). Secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (channel MegaNaukri, account meganaukri19@gmail.com, scopes youtube.upload + youtube.readonly). youtube-check.yml OK 19 Dec 00:05. Unverified project: first upload may be forced PRIVATE; check the 19 Dec 7 PM Short.
 - Only the 7 PM voice Reel (no music) is uploaded, from voice_job.py after IG posts; the fallback motion Reel is NOT (music licence unknown). Title "5 Jobs Today: X & More | date", description with list + /jobs-today/?utm_source=youtube + channels, containsSyntheticMedia=true (cloned voice).
 - GO-LIVE SWITCH: config/youtube_on. Test: youtube-check.yml (shows channel name, uploads nothing).
 - Open question: licence of assets/music tracks (needed before the 11 AM Reel goes to YouTube).
