@@ -229,6 +229,13 @@ def check():
     ok, d = gql('query { __type(name: "CreatePostInput") { inputFields { name type { name kind ofType { name } } } } }')
     if ok and d.get("__type"):
         print("CreatePostInput fields: " + ", ".join(f["name"] for f in d["__type"]["inputFields"]))
+        for f in d["__type"]["inputFields"]:
+            if f["name"] in ("assets", "metadata"):
+                tn = f["type"]["name"] or (f["type"]["ofType"] or {}).get("name")
+                ok2, d2 = gql('query T($n: String!) { __type(name: $n) { inputFields { name type { name ofType { name } } } } }', {"n": tn})
+                if ok2 and d2.get("__type"):
+                    print(f"  {f['name']} ({tn}): " + ", ".join(
+                        x["name"] + ":" + str(x["type"]["name"] or (x["type"]["ofType"] or {}).get("name")) for x in d2["__type"]["inputFields"]))
     ok, d = gql('query { __type(name: "ShareMode") { enumValues { name } } }')
     if ok and d.get("__type"):
         print("ShareMode: " + ", ".join(v["name"] for v in d["__type"]["enumValues"]))
