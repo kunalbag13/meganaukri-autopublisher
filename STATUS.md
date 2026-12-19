@@ -1,6 +1,6 @@
 # MegaNaukri – STATUS (read this first in every new chat)
 
-Last updated: 18 Dec 2026
+Last updated: 20 Dec 2026
 
 ## Rules for working with Kunal
 - Reply in Hinglish (Roman script). Kunal = co-founder (content + tech). Jitendra Dhage = founder/partner (HR outreach, grievance officer).
@@ -77,7 +77,8 @@ Last updated: 18 Dec 2026
 - yt_post.py copied from stockwalo-autoreels; OWN OAuth client "MegaNaukri YouTube" in GCP project meganaukri-indexing (consent app "MegaNaukri Uploader", External, In production, unverified). Secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (channel MegaNaukri, account meganaukri19@gmail.com, scopes youtube.upload + youtube.readonly). youtube-check.yml OK 19 Dec 00:05. Unverified project: first upload may be forced PRIVATE; check the 19 Dec 7 PM Short.
 - Only the 7 PM voice Reel (no music) is uploaded, from voice_job.py after IG posts; the fallback motion Reel is NOT (music licence unknown). Title "5 Jobs Today: X & More | date", description with list + /jobs-today/?utm_source=youtube + channels, containsSyntheticMedia=true (cloned voice).
 - GO-LIVE SWITCH: config/youtube_on. Test: youtube-check.yml (shows channel name, uploads nothing).
-- assets/music tracks: Kunal says they are AI-generated with a Google tool (19 Dec). Plan: if the 19 Dec 7 PM Short comes out PUBLIC, also send the 11 AM motion Reel to YouTube (one-line change in post_to_telegram.post_social). If PRIVATE, do the API audit first.
+- 19 Dec 7 PM first Short came out PUBLIC (https://youtube.com/shorts/yBEAxnvVLZI), so no API audit needed.
+- From 20 Dec 11 AM the 11 AM motion Reel also goes to YouTube (post_to_telegram.post_social -> yt_post.share_voice_reel(morning=True), title "Fresher Jobs: A, B & More | date Morning"). Music = AI-generated with a Google tool (Kunal, 19 Dec). 2 Shorts/day = 3,200 of 10,000 quota units.
 
 ## LinkedIn page (19 Dec 2026)
 - Page linkedin.com/company/meganaukri (admin id 37778647). Kunal's personal profile = super admin. Tagline/About/website/industry updated 19 Dec. All LinkedIn content in English. No automation on the "offcampusjob" personal-style profile (LinkedIn ToS); it only posts migration posts by hand.
