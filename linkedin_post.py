@@ -154,7 +154,7 @@ def jobs_caption(posts, day=None):
     day = day if day is not None else int(time.time() // 86400)
     lines += ["", TIPS[day % len(TIPS)], "",
               "Which of these roles fits your profile? Tell us your batch in the comments.", "",
-              f"Apply links for all {n} jobs are in the first comment. Follow MegaNaukri for verified jobs every day.",
+              f"Apply links for all {n} jobs are in the first comment.", "Follow MegaNaukri for verified jobs every day.",
               "", HASHTAGS]
     return "\n".join(lines)
 
