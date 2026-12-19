@@ -25,10 +25,11 @@ Bearer key; images must be uploaded first (uploads.buffer.com/uploads/url) and a
 createPost(input: {text, channelId, schedulingType: automatic, mode: shareNow, assets, metadata}).
 """
 
-import json
 import os
+import re
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -39,7 +40,8 @@ SWITCH = os.path.join(HERE, "config", "linkedin_on")
 DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
 JOBS_TODAY = "https://meganaukri.in/jobs-today/?utm_source=linkedin&utm_medium=social&utm_campaign=jobs"
 MAX_IMAGES = 9  # LinkedIn multi-image limit is 20; keep it short
-HASHTAGS = "#FresherJobs #OffCampus #Hiring #JobsInIndia #MegaNaukri"
+HASHTAGS = "#FresherJobs #OffCampusJobs #Hiring"
+POST_HOUR_IST = 17  # one jobs post a day, from the 11 AM batch
 
 
 def key():
@@ -104,19 +106,56 @@ def find_channel():
 
 
 # ---------------------------------------------------------------- caption
-def jobs_caption(posts):
-    lines = [f"{len(posts)} companies hiring today in India", ""]
+# Format from the 19 Dec 2026 research (see STATUS.md "LinkedIn page"): multi-image post, 900-1,300
+# characters with real detail per job, hook naming the best-known companies, one honest question,
+# 3 hashtags, link only in the first comment. One jobs post a day, published 5 PM IST.
+TIPS = [
+    "Tip: match 4-5 keywords from the job description in your resume before you apply.",
+    "Tip: apply on the official career page, never pay anyone for a job.",
+    "Tip: keep one resume per role type (developer, analyst, support), not one for all.",
+    "Tip: after applying, search the role on LinkedIn and send one short referral request.",
+    "Tip: read the eligibility line twice. Batch and degree rules are strict in mass hiring.",
+    "Tip: a 1-page resume with 2 strong projects beats 2 pages of course names.",
+    "Tip: track every application in a sheet: company, date, status, follow-up date.",
+]
+
+
+def _exp(p):
+    """'2025 & 2026 Batch Freshers' / '0-2 Years Exp' from the post title, or eligibility."""
+    t = str(p.get("post_title") or "")
+    parts = [x.strip() for x in t.split("|")]
+    if len(parts) >= 3 and parts[-1]:
+        return parts[-1]
+    return str(p.get("eligibility") or "").strip()[:60]
+
+
+def _city(p):
+    city = p.get("city") or p.get("city_short") or ""
+    if not city and p.get("location"):
+        city = str(p["location"]).split(",")[0].strip()
+    return city
+
+
+def jobs_caption(posts, day=None):
+    names = [p.get("company", "") for p in posts if p.get("company")]
+    n = len(posts)
+    if n >= 4:
+        hook = f"{names[0]}, {names[1]} and {names[2]} are hiring today, plus {n - 3} more."
+    elif n >= 2:
+        hook = f"{', '.join(names[:-1])} and {names[-1]} are hiring today."
+    else:
+        hook = f"{names[0] if names else 'A new company'} is hiring today."
+    lines = [hook, "", "We checked every opening below on the company's official career page before posting it.", ""]
     for i, p in enumerate(posts, 1):
-        city = p.get("city") or p.get("city_short") or ""
-        if not city and p.get("location"):
-            city = str(p["location"]).split(",")[0].strip()
-        row = f"{i}. {p.get('company', '')}" + (f" – {p['role']}" if p.get("role") else "")
-        if city:
-            row += f" ({city})"
-        lines.append(row)
-    lines += ["", "Every job is checked on the company's official career page.",
-              "Apply links are in the first comment.", "",
-              "Follow MegaNaukri for new jobs every day at 11 AM and 7 PM.", "", HASHTAGS]
+        lines.append(f"{i}. {p.get('company', '')}" + (f" – {p['role']}" if p.get("role") else ""))
+        meta = " · ".join(x for x in (_city(p), _exp(p)) if x)
+        if meta:
+            lines.append(f"    {meta}")
+    day = day if day is not None else int(time.time() // 86400)
+    lines += ["", TIPS[day % len(TIPS)], "",
+              "Which of these roles fits your profile? Tell us your batch in the comments.", "",
+              f"Apply links for all {n} jobs are in the first comment. Follow MegaNaukri for verified jobs every day.",
+              "", HASHTAGS]
     return "\n".join(lines)
 
 
@@ -152,14 +191,16 @@ CREATE = """mutation CreatePost($input: CreatePostInput!) {
   } }"""
 
 
-def create_post(channel_id, text, asset_ids=(), comment=None):
+def create_post(channel_id, text, asset_ids=(), comment=None, due_at=None):
     base = {"text": text, "channelId": channel_id, "schedulingType": "automatic", "mode": "shareNow"}
+    if due_at:
+        base.update(mode="customScheduled", dueAt=due_at)
     if asset_ids:
         base["assets"] = [{"image": {"id": a}} for a in asset_ids]
     tries = [dict(base, metadata={"linkedin": {"firstComment": comment}})] if comment else []
     # fallback: no first comment, link goes into the text instead
-    tries.append(dict(base, text=text.replace("Apply links are in the first comment.", "Apply links: " + JOBS_TODAY)
-                      if comment else text))
+    tries.append(dict(base, text=re.sub(r"Apply links for all \d+ jobs are in the first comment\.",
+                                        "Apply links: " + JOBS_TODAY, text)))
     last = ""
     for inp in tries:
         for attempt in range(3):
@@ -179,11 +220,29 @@ def create_post(channel_id, text, asset_ids=(), comment=None):
     return False, last
 
 
+def publish_time(now_utc=None):
+    """Today 5 PM IST as ISO UTC (LinkedIn's best 2-hour slot is 4-6 PM local), or None = post now."""
+    now = now_utc or datetime.now(timezone.utc)
+    ist = now + timedelta(hours=5, minutes=30)
+    target = ist.replace(hour=POST_HOUR_IST, minute=0, second=0, microsecond=0)
+    if target - ist < timedelta(minutes=20):
+        return None
+    return (target - timedelta(hours=5, minutes=30)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
+def slot_ok():
+    """One jobs post a day: only the 11 AM batch (LINKEDIN_ANY_SLOT=1 overrides for tests)."""
+    ist = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+    return ist.hour < 15 or bool(os.environ.get("LINKEDIN_ANY_SLOT"))
+
+
 def post_jobs(posts, image_urls=()):
     """Main entry from post_to_telegram.py. Returns 'LINKEDIN OK' / reason. Never raises."""
     try:
         if not enabled():
             return "LINKEDIN off (no config/linkedin_on or BUFFER_API_KEY)"
+        if not slot_ok():
+            return "LINKEDIN skipped (one jobs post a day, from the 11 AM batch)"
         text = jobs_caption(posts)
         if DRY:
             print("[LINKEDIN] DRY caption:\n" + text)
@@ -196,8 +255,9 @@ def post_jobs(posts, image_urls=()):
             a = upload_image(u, org, f"linkedin-jobs-{i:02d}.jpg")
             if a:
                 ids.append(a)
-        ok, info = create_post(ch, text, ids, first_comment())
-        return f"LINKEDIN OK ({len(ids)} images)" if ok else f"LINKEDIN FAILED: {str(info)[:200]}"
+        due = publish_time()
+        ok, info = create_post(ch, text, ids, first_comment(), due)
+        return f"LINKEDIN OK ({len(ids)} images, {'5 PM IST' if due else 'now'})" if ok else f"LINKEDIN FAILED: {str(info)[:200]}"
     except Exception as e:
         return f"LINKEDIN FAILED: {type(e).__name__}: {e}"[:300]
 

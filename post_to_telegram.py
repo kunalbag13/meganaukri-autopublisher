@@ -383,8 +383,8 @@ def post_linkedin(posts):
     """LinkedIn company page via Buffer (no-op unless config/linkedin_on + BUFFER_API_KEY). Never raises."""
     try:
         import linkedin_post
-        if not linkedin_post.enabled():
-            print("[LINKEDIN] off, skipped")
+        if not linkedin_post.enabled() or not linkedin_post.slot_ok():
+            print("[LINKEDIN] off or not the 11 AM batch, skipped")
             return
         urls = []
         live = POST_STATUS == "publish" and not linkedin_post.DRY
