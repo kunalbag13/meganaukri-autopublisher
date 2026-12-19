@@ -154,7 +154,7 @@ def jobs_caption(posts, day=None):
     day = day if day is not None else int(time.time() // 86400)
     lines += ["", TIPS[day % len(TIPS)], "",
               "Which of these roles fits your profile? Tell us your batch in the comments.", "",
-              f"Apply links for all {n} jobs are in the first comment. Follow MegaNaukri for verified jobs every day.",
+              f"Apply links for all {n} jobs are in the first comment.", "Follow MegaNaukri for verified jobs every day.",
               "", HASHTAGS]
     return "\n".join(lines)
 
@@ -197,8 +197,10 @@ def create_post(channel_id, text, asset_ids=(), comment=None, due_at=None):
         base.update(mode="customScheduled", dueAt=due_at)
     if asset_ids:
         base["assets"] = [{"image": {"id": a}} for a in asset_ids]
-    tries = [dict(base, metadata={"linkedin": {"firstComment": comment}})] if comment else []
-    # fallback: no first comment, link goes into the text instead
+    # Buffer's free plan refuses LinkedIn first comments (seen 19 Dec 2026), so the link goes in the text
+    # unless BUFFER_FIRST_COMMENT=1 (paid plan). Data: first comment vs link in text ~no reach difference.
+    use_fc = comment and os.environ.get("BUFFER_FIRST_COMMENT") == "1"
+    tries = [dict(base, metadata={"linkedin": {"firstComment": comment}})] if use_fc else []
     tries.append(dict(base, text=re.sub(r"Apply links for all \d+ jobs are in the first comment\.",
                                         "Apply links: " + JOBS_TODAY, text)))
     last = ""
