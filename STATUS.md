@@ -42,7 +42,7 @@ Last updated: 18 Dec 2026
 3b. Growth plan agreed for after 15 Dec (Kunal: "abhi chlne do, 15 ke baad dekhte"): (1) face Reels 2x/week by Kunal/Jitendra, Claude writes 30-40 s scripts (insider hiring view); (2) 'Comment RESUME' lead-magnet automation in Meta Business Suite + weekly Reel using content/resources.md kits; (3) Collab posts with college/coding pages (Jitendra outreach; API `collaborators` field); weekly (not daily) Telegram promo for Instagram; Trial Reels for face content (manual). Comment-to-message automation 'JOB DM' exists in Business Suite (Instagram, keywords JOB/Job/job/JOBS/jobs/Link/link/apply, DM -> meganaukri.in/jobs-today/, 15-min Meta delay). Caption/reel switch: create config/comment_dm_on ONLY after Kunal confirms the test DM arrived.
 4. After 15 Dec: HR outreach by Jitendra (doc "MegaNaukri HR Outreach Kit": paid posts Rs 1,999 / 3,499 / 7,999; checkpoints 20 Dec, 31 Dec = 3 paying companies, 28 Feb). Build /for-companies/ page.
 5. Talent pool Google Form with consent (fields + consent line are in the Privacy Policy draft doc), then poll + waitlist post.
-6. Later: Job-Match Telegram bot, LinkedIn auto-posting (linkedin.com/company/meganaukri), Google Indexing API, January content batch (Gemini images need Kunal's PC on), real student feedback post.
+6. Later: Job-Match Telegram bot, Google Indexing API, January content batch (Gemini images need Kunal's PC on), real student feedback post.
 
 ## Watch-outs
 - Page "Offcampus jobs India" sits in Jitendra's restricted business portfolio (ads blocked). Posting works; long-term move it to portfolio "kunal".
@@ -78,3 +78,7 @@ Last updated: 18 Dec 2026
 - Only the 7 PM voice Reel (no music) is uploaded, from voice_job.py after IG posts; the fallback motion Reel is NOT (music licence unknown). Title "5 Jobs Today: X & More | date", description with list + /jobs-today/?utm_source=youtube + channels, containsSyntheticMedia=true (cloned voice).
 - GO-LIVE SWITCH: config/youtube_on. Test: youtube-check.yml (shows channel name, uploads nothing).
 - assets/music tracks: Kunal says they are AI-generated with a Google tool (19 Dec). Plan: if the 19 Dec 7 PM Short comes out PUBLIC, also send the 11 AM motion Reel to YouTube (one-line change in post_to_telegram.post_social). If PRIVATE, do the API audit first.
+
+## LinkedIn page (19 Dec 2026)
+- Page linkedin.com/company/meganaukri (admin id 37778647). Kunal's personal profile = super admin. Tagline/About/website/industry updated 19 Dec. All LinkedIn content in English. No automation on the "offcampusjob" personal-style profile (LinkedIn ToS); it only posts migration posts by hand.
+- Auto-posting via Buffer API (linkedin_post.py, called from post_to_telegram.py): ONE jobs post a day from the 11 AM batch, scheduled 5 PM IST; carousel slides as multi-image post; ~900-char English caption (hook with top companies, city + batch/exp per job, rotating tip, one question, 3 hashtags); apply link in first comment. Based on 19 Dec research (multi-image 5+ imgs ~1.75x page reach; 4-6 PM local +17%; 900-1,300 chars +12%; links in body -18%; fully AI-generic posts lose reach; employee reshares in own words ~7.7x engagement). Needs secret BUFFER_API_KEY; go-live switch config/linkedin_on. Check: dispatch linkedin.yml (mode check / test-post).

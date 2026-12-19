@@ -71,6 +71,8 @@ jobs:
           VOICE_REEL_PM: '1'
           GOOGLE_INDEXING_SA: ${{ secrets.GOOGLE_INDEXING_SA }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_LINKEDIN_CHANNEL: ${{ secrets.BUFFER_LINKEDIN_CHANNEL }}
         run: python post_to_telegram.py
 
       - name: Save batch for the voice-over Reel
