@@ -32,7 +32,9 @@ def main(cmd):
     else:
         r = s.get(f"{API}/webResource")
     print("HTTP", r.status_code)
-    print(r.text)
+    # Repo is public: never print owner emails (webResource lists them).
+    import re
+    print(re.sub(r"[\w.+-]+@(?!meganaukri-indexing\.iam)[\w-]+\.[\w.]+", "<email hidden>", r.text))
     if r.status_code >= 400:
         sys.exit(1)
 
