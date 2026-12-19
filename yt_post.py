@@ -1,7 +1,7 @@
 """YouTube Shorts upload for MegaNaukri (copied from stockwalo-autoreels/yt_post.py, 18 Dec 2026).
 Uses the SAME Google Cloud project/OAuth client as Stockwalo; YT_REFRESH_TOKEN is the MegaNaukri channel's.
-Only the 7 PM voice Reel goes to YouTube (no music -> no Content ID risk). The 11 AM motion Reel uses
-assets/music tracks of unknown licence, so it is NOT uploaded until Kunal confirms the licence.
+The 7 PM voice Reel and (since 20 Dec 2026) the 11 AM motion Reel go to YouTube. Kunal confirmed the
+assets/music tracks are AI-generated with a Google tool, and the first public Short (19 Dec) worked.
 GO-LIVE SWITCH: config/youtube_on.
 Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. Upload costs 1600 of the 10,000 daily quota units.
 Note: until the Google Cloud project passes YouTube's API audit, uploads from it are forced to private.
@@ -67,9 +67,13 @@ def enabled():
     return os.path.exists(os.path.join(HERE, "config", "youtube_on")) and bool(os.environ.get("YT_REFRESH_TOKEN"))
 
 
-def jobs_meta(jobs, date):
+def jobs_meta(jobs, date, morning=False):
     top = jobs[0].get("company", "")
-    title = f"{len(jobs)} Jobs Today: {top} & More | {date}"
+    if morning:  # 11 AM motion Reel: different title so two Shorts a day don't look like duplicates
+        second = jobs[1].get("company", "") if len(jobs) > 1 else ""
+        title = f"Fresher Jobs: {top}" + (f", {second}" if second else "") + f" & More | {date} Morning"
+    else:
+        title = f"{len(jobs)} Jobs Today: {top} & More | {date}"
     lines = [f"{len(jobs)} companies hiring today, checked on official career pages:", ""]
     for i, j in enumerate(jobs, 1):
         city = j.get("city") or str(j.get("location", "")).split(",")[0].strip()
@@ -83,12 +87,13 @@ def jobs_meta(jobs, date):
     return title, "\n".join(lines), tags
 
 
-def share_voice_reel(path, jobs, date):
-    """Called by voice_job.py after the voice Reel is posted. Never raises."""
+def share_voice_reel(path, jobs, date, morning=False):
+    """Called by voice_job.py (7 PM voice Reel) and post_to_telegram.py (11 AM motion Reel, morning=True).
+    Never raises."""
     if not enabled():
         return "YOUTUBE skipped"
     try:
-        title, desc, tags = jobs_meta(jobs, date)
+        title, desc, tags = jobs_meta(jobs, date, morning)
         ok, info = upload(path, title, desc, tags)
         print(f"[YOUTUBE] {'OK ' if ok else 'FAILED: '}{info}")
         return "YOUTUBE OK" if ok else "YOUTUBE FAILED"

@@ -337,6 +337,12 @@ def post_social(posts):
                 tcid, tcap = threads_start(vurl, ordered)  # Threads processes the video while IG posts
                 line, link, ig_ok = meta_post.post_jobs_reel(vurl, surl, ordered, hook, text, out)
                 threads_finish(tcid, tcap)
+                if live:  # 11 AM motion Reel -> YouTube Shorts (7 PM voice Reel goes from voice_job.py)
+                    try:
+                        import yt_post
+                        yt_post.share_voice_reel(out, ordered, now.strftime("%d %b"), morning=True)
+                    except Exception as e:
+                        print(f"[YOUTUBE] FAILED: {e}")
                 if ig_ok:
                     return link
                 print("[WARN] IG reel failed, trying carousel for Instagram")

@@ -73,6 +73,9 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_LINKEDIN_CHANNEL: ${{ secrets.BUFFER_LINKEDIN_CHANNEL }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python post_to_telegram.py
 
       - name: Save batch for the voice-over Reel
