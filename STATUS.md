@@ -44,6 +44,12 @@ Last updated: 20 Dec 2026
 5. Talent pool Google Form with consent (fields + consent line are in the Privacy Policy draft doc), then poll + waitlist post.
 6. Later: Job-Match Telegram bot, Google Indexing API, January content batch (Gemini images need Kunal's PC on), real student feedback post.
 
+## Repo is PUBLIC (since 19 Dec 2026)
+- Made public so GitHub Actions minutes are free (private plan's 2,000 min/month ran out ~22 Dec at ~70-90 min/day).
+- NEVER commit keys, tokens, passwords or personal emails. Everything secret stays in GitHub Secrets. Never print secrets or account owner lists in logs (Actions logs are public too).
+- Pre-public scan 19 Dec: full history + all Actions logs clean; one old site-verify log with personal emails deleted.
+- Index status check: index-status.yml (URL Inspection API, read-only). Baseline 19 Dec, latest 60 posts: 10 indexed, 22 discovered-not-indexed, 28 unknown.
+
 ## Watch-outs
 - Page "Offcampus jobs India" sits in Jitendra's restricted business portfolio (ads blocked). Posting works; long-term move it to portfolio "kunal".
 - WordPress texturize turns `&` into `&#038;` inside page scripts: build URLs with URLSearchParams.
