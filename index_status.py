@@ -1,4 +1,4 @@
-"""Read-only: ask Search Console (URL Inspection API) whether recent job posts are indexed.
+"""Ask Search Console (URL Inspection API) whether recent job posts are indexed.
 
 Uses the same robot as google_index.py (GOOGLE_INDEXING_SA, Owner of the property).
 Needs "Google Search Console API" enabled in GCP project meganaukri-indexing.
@@ -14,7 +14,7 @@ from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
 
 SITE = "https://meganaukri.in"
-SCOPE = "https://www.googleapis.com/auth/webmasters.readonly"
+SCOPE = "https://www.googleapis.com/auth/webmasters"
 
 
 def main():
@@ -26,7 +26,14 @@ def main():
     r = s.get("https://www.googleapis.com/webmasters/v3/sites", timeout=30)
     print("[SITES]", r.status_code, r.text[:400].replace("\n", " "))
     sites = [x["siteUrl"] for x in r.json().get("siteEntry", [])] if r.ok else []
-    prop = next((x for x in sites if "meganaukri" in x), "sc-domain:meganaukri.in")
+    prop = next((x for x in sites if "meganaukri" in x), None)
+    if not prop:
+        # Robot is a verified owner (site_verify.py, URL-prefix) but the property is not in its own
+        # Search Console list yet: add it (harmless, only affects the robot's account).
+        from urllib.parse import quote
+        prop = SITE + "/"
+        a = s.put("https://www.googleapis.com/webmasters/v3/sites/" + quote(prop, safe=""), timeout=30)
+        print("[ADD]", a.status_code, a.text[:200].replace("\n", " "))
     print("[PROPERTY]", prop)
 
     posts = []
