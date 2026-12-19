@@ -3,6 +3,8 @@ name: LinkedIn - Buffer check / test post
 # test-post : like check, then posts ONE short text test post on the LinkedIn page (only when Kunal asks).
 # Daily posting itself happens inside daily-meganaukri.yml (post_to_telegram.py), only when config/linkedin_on exists.
 on:
+  push:  # check-only run on the PR branch (posts nothing); remove before merge
+    branches: [claude/project-thread-oq68ys]
   workflow_dispatch:
     inputs:
       mode:
