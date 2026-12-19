@@ -379,6 +379,29 @@ def post_social(posts):
     return None
 
 
+def post_linkedin(posts):
+    """LinkedIn company page via Buffer (no-op unless config/linkedin_on + BUFFER_API_KEY). Never raises."""
+    try:
+        import linkedin_post
+        if not linkedin_post.enabled():
+            print("[LINKEDIN] off, skipped")
+            return
+        urls = []
+        live = POST_STATUS == "publish" and not linkedin_post.DRY
+        if live:
+            try:
+                from carousel import make_carousel
+                stamp = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%Y%m%d-%H%M")
+                paths, _, _ = make_carousel(posts, "li_carousel_out")
+                urls = [u for u in (wp_public_url(p, f"li-jobs-{stamp}-{i:02d}.jpg") for i, p in enumerate(paths, 1)) if u]
+            except Exception as e:
+                print(f"[WARN] linkedin slides failed, text-only post: {e}")
+        if live or linkedin_post.DRY:
+            print(f"[LINKEDIN] {linkedin_post.post_jobs(posts, urls)}")
+    except Exception as e:
+        print(f"[WARN] linkedin step failed: {e}")
+
+
 def main():
     ids = chat_ids()
     if not BOT_TOKEN or not ids:
@@ -405,6 +428,7 @@ def main():
     posts = big_first(posts)  # best-known company first everywhere (same numbers on Telegram, Reel, bio page)
     # Instagram/Facebook first, so the Telegram post can send people to the fresh Reel (first-hour push)
     reel_url = post_social(posts)
+    post_linkedin(posts)
     text = final_message(posts, reel_url=reel_url)
     if os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes"):
         print(text)

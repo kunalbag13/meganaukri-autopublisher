@@ -1,0 +1,27 @@
+name: LinkedIn - Buffer check / test post
+# check     : key works? Buffer organization + channels, MegaNaukri LinkedIn channel found, sample caption. Posts NOTHING.
+# test-post : like check, then posts ONE short text test post on the LinkedIn page (only when Kunal asks).
+# Daily posting itself happens inside daily-meganaukri.yml (post_to_telegram.py), only when config/linkedin_on exists.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check / test-post'
+        default: 'check'
+permissions:
+  contents: read
+jobs:
+  linkedin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q requests
+      - name: run
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_LINKEDIN_CHANNEL: ${{ secrets.BUFFER_LINKEDIN_CHANNEL }}
+          MODE: ${{ github.event.inputs.mode || 'check' }}
+        run: python linkedin_post.py "$MODE"
