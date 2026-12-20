@@ -22,6 +22,19 @@ from urllib.parse import urlparse
 
 import requests
 from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
+# Network blips on the runner ("Network is unreachable", DNS, connect timeouts) used to kill the
+# whole batch (20 Dec 2026, 11 AM). Retry ONLY connection failures: the request never reached the
+# server, so retrying is safe even for POSTs (no duplicate posts). Waits 10s, 20s, 40s, 80s, 160s.
+_retry = Retry(total=None, connect=5, read=0, status=0, other=0, redirect=10,
+               backoff_factor=10, allowed_methods=None, raise_on_status=False)
+_session = requests.Session()
+_session.mount("https://", HTTPAdapter(max_retries=_retry))
+_session.mount("http://", HTTPAdapter(max_retries=_retry))
+requests.get, requests.post, requests.put, requests.delete, requests.head, requests.request = (
+    _session.get, _session.post, _session.put, _session.delete, _session.head, _session.request)
 from google import genai
 from google.genai import types
 
