@@ -1,5 +1,5 @@
 {
-  "career_no": 7,
+  "career_no": 8,
   "quiz_no": 5,
   "used_career": [
     "ci-015",
@@ -7,7 +7,8 @@
     "ci-020",
     "ci-017",
     "ci-018",
-    "ci-019"
+    "ci-019",
+    "ci-021"
   ],
   "used_resources": [
     "res-001",
@@ -43,37 +44,18 @@
     "MegaNaukri_Resume_Checklist_25.pdf": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Resume_Checklist_25.pdf",
     "MegaNaukri_Resume_Checklist_25.docx": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Resume_Checklist_25.docx",
     "res-002.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-14.png",
-    "weekend-2026-12-19.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-15.png"
+    "weekend-2026-12-19.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-15.png",
+    "ci-021-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-16.png",
+    "ci-021-n7.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-17.png"
   },
   "poll": {
-    "sent": "2026-12-20",
-    "messages": {
-      "@Fresherjobs13": 52757,
-      "@freshers_jobs_group": 56311,
-      "@offcampusjobs_freshers": 2357,
-      "@meganaukri": 1853,
-      "@placement_jobs_india": 27259,
-      "@offcampus_drive": 26706,
-      "@MNC_Jobs": 20256,
-      "@mechanical_IT_jobs": 39597,
-      "@ITJobs_2022": 18895,
-      "@offcampus_drives": 20122,
-      "@offcampus_recruitment": 19623,
-      "@freshersjobs2022": 18393,
-      "@jobs_for2022": 17460,
-      "@tcs_wipro_infosys_accenture_jobs": 1776,
-      "@meganaukricom": 35802,
-      "@jobs_in": 2183,
-      "@latestgovernmentjobs2020": 2034,
-      "@off_campus_job": 2206,
-      "@campus_drives": 1922,
-      "@jobs_nagpur": 7851,
-      "@jobs_in_nagpur": 6874,
-      "@job_in_bangalore": 1723,
-      "@meganaukriofficial": 196,
-      "@placement_material": 638,
-      "@jobs_2022batch": 2202
-    }
+    "closed": "2026-12-21",
+    "votes": [
+      10,
+      7,
+      6,
+      0
+    ]
   },
   "log": [
     "2026-12-02 Career Intelligence #1 (ci-015, resume) -> 25/25",
@@ -113,7 +95,9 @@
     "2026-12-19 Weekend Apply List (10 jobs) -> 25/25",
     "2026-12-19 FB OK | IG OK",
     "2026-12-20 Sunday poll -> 25/25",
-    "2026-12-20 FB OK"
+    "2026-12-20 FB OK",
+    "2026-12-21 Career Intelligence #7 (ci-021, interview) -> 25/25",
+    "2026-12-21 FB OK | IG OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
@@ -141,6 +125,8 @@
     "MegaNaukri_Resume_Checklist_25.pdf": 1765,
     "MegaNaukri_Resume_Checklist_25.docx": 1766,
     "res-002.png": 1768,
-    "weekend-2026-12-19.png": 1939
+    "weekend-2026-12-19.png": 1939,
+    "ci-021-web.png": 2097,
+    "ci-021-n7.png": 2099
   }
 }
