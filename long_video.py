@@ -354,7 +354,7 @@ def render(script, chapter_durs, audio, out, music=None):
            "-i", "-", "-i", audio]
     if music:
         cmd += ["-stream_loop", "-1", "-i", music, "-filter_complex",
-                "[2:a]volume=0.06,afade=t=in:d=2[m];[1:a][m]amix=inputs=2:duration=first:dropout_transition=0[a]",
+                "[2:a]volume=0.06,afade=t=in:d=2[m];[1:a][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]",
                 "-map", "0:v", "-map", "[a]"]
     else:
         cmd += ["-map", "0:v", "-map", "1:a"]
