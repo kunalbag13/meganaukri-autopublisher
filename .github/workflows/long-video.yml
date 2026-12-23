@@ -1,0 +1,50 @@
+name: MegaNaukri long-form video
+# Manual: pick a script from content/long/. Voices it with Gemini TTS (Puck), renders 1920x1080, makes thumbnails.
+# dry=1: render only (video is in the run's artifacts). dry empty: also uploads to YouTube as PRIVATE.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'Script path, e.g. content/long/v01-fake-offer-letter.json'
+        required: true
+      dry:
+        description: 'Dry run: render only, no YouTube upload (1 = yes)'
+        default: '1'
+permissions:
+  contents: read
+concurrency:
+  group: meganaukri-long
+  cancel-in-progress: false
+jobs:
+  long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: 'pip'}
+      - name: install
+        run: pip install -r requirements.txt
+      - name: reuse voice from an earlier run of the same script (saves TTS quota)
+        uses: actions/cache@v4
+        with:
+          path: long_out/*/ch*.wav
+          key: long-tts-${{ hashFiles(github.event.inputs.script) }}
+      - name: make video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LONG_TTS_KEY: ${{ secrets.LONG_TTS_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DRY_RUN: ${{ github.event.inputs.dry }}
+        run: python long_job.py "${{ github.event.inputs.script }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: long-video
+          path: |
+            long_out/*/*.mp4
+            long_out/*/thumb_*.jpg
+            long_out/*/description.txt
+          retention-days: 14
