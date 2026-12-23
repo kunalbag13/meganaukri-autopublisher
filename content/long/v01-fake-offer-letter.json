@@ -1,0 +1,151 @@
+{
+  "id": "v01-fake-offer-letter",
+  "pillar": "safejob",
+  "voice": "Puck",
+  "title": "Fake Offer Letter Kaise Pehchane? 7 Red Flags Every Fresher Must Know",
+  "summary": "Fake job offer ya real? Is video me 7 red flags hain jo TCS, Infosys aur Accenture ke official fraud alerts se liye gaye hain, plus 2 minute ka verification checklist aur paise chale gaye to kya karna hai.",
+  "tags": ["fake offer letter", "fake job offer", "job scam india", "how to identify fake job offer letter", "tcs fake job offer", "fresher jobs", "offer letter check", "job fraud", "off campus jobs", "meganaukri"],
+  "checked": "23 Dec 2026",
+  "sources": [
+    "TCS recruitment fraud alert: https://www.tcs.com/careers/india/recruitment-fraud-alert",
+    "Infosys recruitment fraud alert: https://www.infosys.com/careers/apply/recruitment-fraud-alert.html",
+    "Accenture India important notice: https://www.accenture.com/in-en/careers/support/important-notice",
+    "Indeed survey via Business Today (9 Jul 2026): https://www.businesstoday.in/jobs/story/more-than-9-in-10-job-seekers-encounter-fake-job-offers-542006-2026-07-09",
+    "Free Press Journal, Pune recruitment scams (4 Jun 2026): https://www.freepressjournal.in/pune/inside-punes-it-recruitment-scams-the-pattern-behind-three-cases-that-duped-1000-job-seekers",
+    "National Cyber Crime Reporting Portal: https://cybercrime.gov.in (helpline 1930)"
+  ],
+  "description_extra": ["Ye video awareness ke liye hai. Companies ke rules unke official pages se liye gaye hain; apply karne se pehle hamesha company ka official careers page check karo."],
+  "thumbnails": [
+    {"small": "Freshers, careful", "big": "Offer Letter FAKE hai?", "color": "red", "badge": "7 RED FLAGS"},
+    {"small": "Before you pay", "big": "Rs 15,000 Deposit = SCAM?", "color": "red", "badge": "CHECK IN 2 MIN"}
+  ],
+  "chapters": [
+    {
+      "title": "Intro",
+      "beats": [
+        {"cap": "Offer letter aaya, salary 4.5 LPA, company ka logo bhi hai. Bas ek chhoti si condition hai: joining se pehle 15,000 rupees laptop deposit.",
+         "say": "Offer letter आया, salary four point five LPA, company का logo भी है. बस एक छोटी सी condition है: joining से पहले पंद्रह हज़ार rupees laptop deposit.",
+         "show": {"type": "email", "from_name": "HR Team", "from": "hr.onboarding.careers@gmail.com", "subject": "Offer Letter - Associate Software Engineer (4.5 LPA)", "body": ["Congratulations! You are selected for the role of Associate Software Engineer.", "To confirm your joining, pay a refundable laptop security deposit of Rs 15,000 within 24 hours.", "Reply on WhatsApp for payment details."]}},
+        {"cap": "Agar ye tumhare saath hua hai, ruko. Pay mat karna.",
+         "say": "अगर ये तुम्हारे साथ हुआ है, रुको. Pay मत करना.",
+         "show": {"type": "email", "from_name": "HR Team", "from": "hr.onboarding.careers@gmail.com", "subject": "Offer Letter - Associate Software Engineer (4.5 LPA)", "body": ["Congratulations! You are selected for the role of Associate Software Engineer.", "To confirm your joining, pay a refundable laptop security deposit of Rs 15,000 within 24 hours.", "Reply on WhatsApp for payment details."], "stamp": "SCAM ALERT"}},
+        {"cap": "Indeed ke survey me 93% job seekers ne bola ki unhe suspicious ya fake job offers mile hain.",
+         "say": "Indeed के survey में ninety three percent job seekers ने बोला कि उन्हें suspicious या fake job offers मिले हैं.",
+         "show": {"type": "stat", "value": "93%", "label": "job seekers ko suspicious ya fake job offers mile", "source": "Indeed survey via Business Today, Jul 2026", "color": "red"}},
+        {"cap": "Aur 51% ko confidence nahi tha ki real recruiter aur scammer me fark pehchan payenge.",
+         "say": "और fifty one percent को confidence नहीं था कि real recruiter और scammer में फ़र्क पहचान पाएंगे.",
+         "show": {"type": "stat", "value": "51%", "label": "real recruiter aur scammer me fark nahi pehchan paate", "source": "Indeed survey via Business Today, Jul 2026", "color": "acc"}},
+        {"cap": "Is video ke end tak tumhare paas 7 red flags aur 2 minute ka checklist hoga, jo TCS, Infosys aur Accenture ke official fraud alerts se bana hai. No guesswork.",
+         "say": "इस video के end तक तुम्हारे पास seven red flags और two minute का checklist होगा, जो TCS, Infosys और Accenture के official fraud alerts से बना है. No guesswork.",
+         "show": {"type": "title", "kicker": "Is video me", "text": "7 Red Flags + 2-Minute Offer Check", "sub": "Official fraud alerts of TCS, Infosys and Accenture se", "color": "acc"}}
+      ]
+    },
+    {
+      "title": "The scam pattern",
+      "beats": [
+        {"cap": "Pehle samjho scam kaise kaam karta hai. Pune me news reports ke mutabik teen alag cases me 1000 se zyada job seekers phase.",
+         "say": "पहले समझो scam कैसे काम करता है. Pune में news reports के मुताबिक़ तीन अलग cases में one thousand से ज़्यादा job seekers फँसे.",
+         "show": {"type": "stat", "value": "1000+", "label": "job seekers, Pune ke 3 recruitment scam cases me (news reports ke mutabik)", "source": "Free Press Journal, Jun 2026", "color": "red"}},
+        {"cap": "Ek case me trainees se 15,000 ka laptop deposit liya gaya, phir salary ruki aur office band. Dusre me freshers se 1.6 se 2.9 lakh tak liye gaye, 3 se 6 LPA ki job ke naam pe.",
+         "say": "एक case में trainees से fifteen thousand का laptop deposit लिया गया, फिर salary रुकी और office बंद. दूसरे में freshers से one point six से two point nine lakh तक लिए गए, three से six LPA की job के नाम पे.",
+         "show": {"type": "list", "title": "Reports ke mutabik kya hua", "mark": "x", "items": ["Rs 15,000 laptop deposit, phir salary band, phir office band", "Rs 1.6 - 2.9 lakh liye, 3 - 6 LPA job ka promise", "~Rs 1 lakh liye, 2 mahine me nikaal diya"]}},
+        {"cap": "Pattern har baar same hai. Pehle bada promise, phir joining se pehle paise, phir koi bahana, aur last me company gayab.",
+         "say": "Pattern हर बार same है. पहले बड़ा promise, फिर joining से पहले पैसे, फिर कोई बहाना, और last में company ग़ायब.",
+         "show": {"type": "steps", "title": "Har scam ka same pattern", "items": ["Big promise: high salary, quick joining", "Pay before joining: deposit, training fee", "Excuses: delay, test fail, 'process chal raha hai'", "Gone: salary band, office band, number off"]}}
+      ]
+    },
+    {
+      "title": "Red flags 1-2",
+      "beats": [
+        {"cap": "Red flag number 1: paise ki demand. Kisi bhi naam se. Deposit, training fee, registration, laptop, verification fee.",
+         "say": "Red flag number one: पैसे की demand. किसी भी नाम से. Deposit, training fee, registration, laptop, verification fee.",
+         "show": {"type": "title", "kicker": "Red flag #1", "text": "Joining se pehle paise ki demand", "sub": "Deposit, training fee, registration, laptop fee: naam koi bhi ho", "color": "red"}},
+        {"cap": "TCS ka official page saaf bolta hai: TCS recruitment ke kisi bhi stage pe koi payment ya security deposit nahi maangta.",
+         "say": "TCS का official page साफ़ बोलता है: TCS recruitment के किसी भी stage पे कोई payment या security deposit नहीं माँगता.",
+         "show": {"type": "quote", "text": "TCS does not ask for any sort of payment or security deposit from candidates at any stage of the recruitment process.", "by": "TCS, Recruitment Fraud Alert", "source": "tcs.com/careers/india/recruitment-fraud-alert"}},
+        {"cap": "Infosys aur Accenture bhi same bolte hain. Real company tumhe pay karti hai, tumse paise nahi leti.",
+         "say": "Infosys और Accenture भी same बोलते हैं. Real company तुम्हें pay करती है, तुमसे पैसे नहीं लेती.",
+         "show": {"type": "compare", "left": "Scam", "right": "Real company", "rows": [["Pay a refundable deposit", "No fee at any stage"], ["Pay for training or laptop", "Company gives laptop and training"], ["Pay to 'confirm' your seat", "Offer confirmed by email/portal, free"]]}},
+        {"cap": "Red flag number 2: email ka domain. TCS ke mails sirf @tcs.com se aate hain, Infosys ke @infosys.com se. Gmail, Yahoo ya Rediff wala offer? Seedha fake.",
+         "say": "Red flag number two: email का domain. TCS के mails सिर्फ़ at tcs dot com से आते हैं, Infosys के at infosys dot com से. Gmail, Yahoo या Rediff वाला offer? सीधा fake.",
+         "show": {"type": "email", "from_name": "TCS Recruitment", "from": "tcs.hr.recruitment2026@gmail.com", "subject": "Your TCS Offer Letter is Ready", "body": ["Dear Candidate, you are shortlisted for TCS Digital.", "Download your offer letter from the link below after paying the processing fee."], "stamp": "WRONG DOMAIN"}},
+        {"cap": "Ek catch hai: Infosys khud warn karta hai ki scammers sender name me bhi fake domain dikha sakte hain. Isliye sirf domain dekh ke trust mat karo, aage ke checks bhi karo.",
+         "say": "एक catch है: Infosys ख़ुद warn करता है कि scammers sender name में भी fake domain दिखा सकते हैं. इसलिए सिर्फ़ domain देख के trust मत करो, आगे के checks भी करो.",
+         "show": {"type": "title", "kicker": "But careful", "text": "Sahi domain bhi fake ho sakta hai", "sub": "Infosys ke fraud alert ke mutabik scammers sender field spoof kar sakte hain", "color": "acc"}}
+      ]
+    },
+    {
+      "title": "Red flags 3-4",
+      "beats": [
+        {"cap": "Red flag number 3: offer ya interview WhatsApp, Telegram ya SMS pe. TCS clearly bolta hai ki wo messaging apps, social media ya agencies se offers nahi bhejta.",
+         "say": "Red flag number three: offer या interview WhatsApp, Telegram या SMS पे. TCS clearly बोलता है कि वो messaging apps, social media या agencies से offers नहीं भेजता.",
+         "show": {"type": "title", "kicker": "Red flag #3", "text": "Offer on WhatsApp, Telegram or SMS", "sub": "Big companies offers official email ya apne portal pe dete hain", "color": "red"}},
+        {"cap": "Infosys bhi bolta hai ki wo kisi instant messaging app pe interview nahi leta.",
+         "say": "Infosys भी बोलता है कि वो किसी instant messaging app पे interview नहीं लेता.",
+         "show": {"type": "quote", "text": "Infosys will not request an interview on any instant messaging application.", "by": "Infosys, Recruitment Fraud Alert", "source": "infosys.com/careers/apply/recruitment-fraud-alert.html"}},
+        {"cap": "Red flag number 4: bina interview ke selection. Infosys ke hiring me kam se kam ek interview hota hai, virtual ya in-person. Apply kiya hi nahi aur offer aa gaya? Ye bhi red flag hai.",
+         "say": "Red flag number four: बिना interview के selection. Infosys की hiring में कम से कम एक interview होता है, virtual या in-person. Apply किया ही नहीं और offer आ गया? ये भी red flag है.",
+         "show": {"type": "list", "title": "Red flag #4: Too easy selection", "mark": "x", "items": ["No test, no interview, direct offer", "Tumne apply hi nahi kiya, phir bhi 'you are selected'", "Interview sirf 5 minute ki WhatsApp call"]}}
+      ]
+    },
+    {
+      "title": "Red flags 5-7",
+      "beats": [
+        {"cap": "Red flag number 5: urgency. 24 ghante me pay karo, warna seat chali jayegi. Real companies tumhe joining ke liye time deti hain, panic nahi karwati.",
+         "say": "Red flag number five: urgency. Twenty four घंटे में pay करो, वरना seat चली जाएगी. Real companies तुम्हें joining के लिए time देती हैं, panic नहीं करवातीं.",
+         "show": {"type": "title", "kicker": "Red flag #5", "text": "\"Pay within 24 hours\"", "sub": "Pressure aur panic scammer ka sabse bada tool hai", "color": "red"}},
+        {"cap": "Red flag number 6: job guarantee. Paise do aur job pakki. Accenture ka page kehta hai ki usne kisi agency ya insaan ko job ke liye paise lene ka authority nahi diya.",
+         "say": "Red flag number six: job guarantee. पैसे दो और job पक्की. Accenture का page कहता है कि उसने किसी agency या इंसान को job के लिए पैसे लेने की authority नहीं दी.",
+         "show": {"type": "quote", "text": "Accenture has not authorized any agency, company or individual to collect money for a job.", "by": "Accenture India, Important Notice (paraphrased)", "source": "accenture.com/in-en/careers/support/important-notice"}},
+        {"cap": "Red flag number 7: offer letter ka link galat website pe. Accenture ke offer letters sirf india.jobs.accenture.com se download hote hain. Koi aur link? Not genuine.",
+         "say": "Red flag number seven: offer letter का link ग़लत website पे. Accenture के offer letters सिर्फ़ india dot jobs dot accenture dot com से download होते हैं. कोई और link? Not genuine.",
+         "show": {"type": "compare", "left": "Fake link", "right": "Official", "rows": [["accenture-offer-letter.in", "india.jobs.accenture.com"], ["bit.ly/tcs-offer-2026", "tcs.com careers portal"], ["Google Form for 'onboarding'", "Company ka apna portal"]]}},
+        {"cap": "Toh quick recap. Paise ki demand, galat email domain, WhatsApp offer, bina interview selection, urgency, job guarantee, aur galat link. Ek bhi dikha, ruk jao.",
+         "say": "तो quick recap. पैसे की demand, ग़लत email domain, WhatsApp offer, बिना interview selection, urgency, job guarantee, और ग़लत link. एक भी दिखा, रुक जाओ.",
+         "show": {"type": "list", "title": "7 Red Flags", "mark": "x", "reveal": false, "items": ["Money before joining", "Wrong email domain (gmail, yahoo)", "Offer on WhatsApp / Telegram / SMS", "Selected without interview", "\"Pay in 24 hours\" pressure", "Job guarantee for money", "Offer link on a random website"]}}
+      ]
+    },
+    {
+      "title": "2-minute offer check",
+      "beats": [
+        {"cap": "Ab 2 minute ka checklist. Step 1: company ke official careers page pe jao aur dekho ye role wahan listed hai ya nahi.",
+         "say": "अब two minute का checklist. Step one: company के official careers page पे जाओ और देखो ये role वहाँ listed है या नहीं.",
+         "show": {"type": "steps", "title": "2-minute offer check", "items": ["Official careers page pe role check karo", "Company ka offer verification tool use karo", "Official helpline / email pe confirm karo", "MCA portal pe company registration dekho"]}},
+        {"cap": "Step 2: badi companies ke paas offer verify karne ka tool hai. TCS ka offer verification tool hai, aur Infosys ka offer validation page career.infosys.com pe hai.",
+         "say": "Step two: बड़ी companies के पास offer verify करने का tool है. TCS का offer verification tool है, और Infosys का offer validation page career dot infosys dot com पे है.",
+         "show": {"type": "list", "title": "Official verify options", "mark": "ok", "reveal": true, "items": ["TCS: offer verification tool (TCS careers site)", "Infosys: career.infosys.com/offerValidation", "Accenture: offer only on india.jobs.accenture.com"]}},
+        {"cap": "Step 3: shak ho to company se khud poochho. TCS ki careers helpline 1800-209-3111 hai aur email careers@tcs.com. Accenture ke liye india.fc.check@accenture.com.",
+         "say": "Step three: शक हो तो company से ख़ुद पूछो. TCS की careers helpline one eight zero zero, two zero nine, three one one one है और email careers at tcs dot com. Accenture के लिए india dot f c dot check at accenture dot com.",
+         "show": {"type": "list", "title": "Confirm directly", "mark": "ok", "reveal": true, "items": ["TCS: 1800-209-3111, careers@tcs.com", "Accenture: india.fc.check@accenture.com", "Number ya email offer letter se nahi, official website se lo"]}},
+        {"cap": "Step 4: chhoti ya unknown company ho to MCA ki website pe uska registration check karo, aur LinkedIn pe dekho kya waha sach me employees kaam karte hain.",
+         "say": "Step four: छोटी या unknown company हो तो MCA की website पे उसका registration check करो, और LinkedIn पे देखो क्या वहाँ सच में employees काम करते हैं.",
+         "show": {"type": "list", "title": "Small company? Check this", "mark": "ok", "reveal": true, "items": ["mca.gov.in: company master data (CIN se)", "LinkedIn: real employees, real posts", "Google: company name + scam / reviews"]}}
+      ]
+    },
+    {
+      "title": "Already paid?",
+      "beats": [
+        {"cap": "Aur agar paise already chale gaye? Time waste mat karo. Turant 1930 pe call karo, ye national cyber crime helpline hai.",
+         "say": "और अगर पैसे already चले गए? Time waste मत करो. तुरंत one nine three zero पे call करो, ये national cyber crime helpline है.",
+         "show": {"type": "stat", "value": "1930", "label": "National Cyber Crime Helpline: paise gaye to turant call karo", "source": "cybercrime.gov.in", "color": "acc"}},
+        {"cap": "Phir cybercrime.gov.in pe complaint file karo. Screenshots, payment receipt, UPI ID aur phone numbers sab save rakho.",
+         "say": "फिर cybercrime dot gov dot in पे complaint file करो. Screenshots, payment receipt, UPI ID और phone numbers सब save रखो.",
+         "show": {"type": "list", "title": "Paise gaye? Ye karo", "mark": "ok", "reveal": true, "items": ["Call 1930 immediately", "Complaint on cybercrime.gov.in", "Save screenshots, receipts, UPI ID, numbers", "Company ko bhi report karo (official email)"]}}
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {"cap": "Simple rule yaad rakho: real job tumhe paisa deti hai, tumse paisa nahi leti.",
+         "say": "Simple rule याद रखो: real job तुम्हें पैसा देती है, तुमसे पैसा नहीं लेती.",
+         "show": {"type": "title", "kicker": "One rule", "text": "Real job pays you. It never asks you to pay.", "color": "acc"}},
+        {"cap": "MegaNaukri 2019 se freshers ke liye verified jobs share kar raha hai, sirf official career links ke saath, aur hum kabhi bhi paise nahi maangte. Roz ki jobs ke liye description me link hai.",
+         "say": "MegaNaukri twenty nineteen से freshers के लिए verified jobs share कर रहा है, सिर्फ़ official career links के साथ, और हम कभी भी पैसे नहीं माँगते. रोज़ की jobs के लिए description में link है.",
+         "show": {"type": "cta", "text": "Verified jobs. Official links. Zero fees.", "lines": ["meganaukri.in/jobs-today", "Telegram: t.me/meganaukri"]}},
+        {"cap": "Ye video us dost ko bhejo jo abhi job dhoondh raha hai. Ek share kisi ke 15,000 bacha sakta hai.",
+         "say": "ये video उस dost को भेजो जो अभी job ढूँढ रहा है. एक share किसी के fifteen thousand बचा सकता है.",
+         "show": {"type": "title", "kicker": "Share karo", "text": "Ek share = kisi ke Rs 15,000 bache", "sub": "Us dost ko bhejo jo abhi job dhoondh raha hai", "color": "acc"}}
+      ]
+    }
+  ]
+}

@@ -27,21 +27,24 @@ def access_token():
         return None, str(e)
 
 
-def upload(path, title, description, tags=None, privacy="public", publish=True):
-    """publish=False uploads as private (a safe test; delete it from YouTube Studio afterwards)."""
+def upload(path, title, description, tags=None, privacy="public", publish=True, shorts=True, synthetic=True):
+    """publish=False uploads as private (a safe test; delete it from YouTube Studio afterwards).
+    shorts=False for long-form videos (no #Shorts in the title). synthetic=False when the voice imitates no real
+    person (generic TTS voice such as Puck); the cloned Kunal voice needs True."""
     if DRY:
         return True, f"[DRY] YouTube {title}"
     tok, info = access_token()
     if not tok:
         return False, f"YouTube token: {info}"
-    title = title[:95] + ("" if "#shorts" in title.lower() else " #Shorts")
+    if shorts:
+        title = title[:95] + ("" if "#shorts" in title.lower() else " #Shorts")
     # YouTube rejects titles/descriptions containing < or > (invalidDescription, e.g. "Close > Open")
     fix = lambda s: s.replace("<", "‹").replace(">", "›")
     title, description = fix(title), fix(description)
     meta = {"snippet": {"title": title[:100], "description": description[:4900], "tags": tags or [], "categoryId": "27",
                         "defaultLanguage": "en", "defaultAudioLanguage": "en"},
             "status": {"privacyStatus": privacy if publish else "private", "selfDeclaredMadeForKids": False,
-                       "containsSyntheticMedia": True}}
+                       "containsSyntheticMedia": synthetic}}
     try:
         r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                           headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
@@ -57,7 +60,25 @@ def upload(path, title, description, tags=None, privacy="public", publish=True):
     if u.status_code not in (200, 201):
         return False, f"YouTube upload {u.status_code}: {str(js)[:300]}"
     st = js.get("status", {}).get("privacyStatus")
+    if not shorts:
+        return True, f"https://youtu.be/{js['id']} ({st})"
     return True, f"https://youtube.com/shorts/{js['id']} ({st})"
+
+
+def set_thumbnail(video_id, jpg):
+    """Custom thumbnails need a phone-verified channel; returns (ok, info) and never raises."""
+    if DRY:
+        return True, "[DRY] thumbnail"
+    tok, info = access_token()
+    if not tok:
+        return False, f"YouTube token: {info}"
+    try:
+        with open(jpg, "rb") as f:
+            r = requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}",
+                              headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"}, data=f, timeout=120)
+        return r.status_code == 200, f"thumbnail {r.status_code}: {r.text[:200]}"
+    except Exception as e:
+        return False, f"thumbnail: {e}"
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
