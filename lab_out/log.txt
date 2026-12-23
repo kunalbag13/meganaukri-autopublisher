@@ -1,0 +1,7 @@
+[OK] gemini-3.8-flash-lite-tts Puck hi (style in metadata) 3.3s
+[OK] gemini-3.8-flash-lite-tts Puck en (style in metadata) 3.2s
+[OK] gemini-3.8-flash-lite-tts Sadachbia hi (style in metadata) 3.7s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+gemini-3.8-flash-lite-tts_Puck_meta_en.wav          13.1s match=0.96 |  No campus placement? Relax. Watch this. Infosys is hiring freshers in Pune. 2025 and 2026 batch  both can apply. Last date is 31st December. Link is in our bio and send this to the friend who  really needs a job.
+gemini-3.8-flash-lite-tts_Puck_meta_hi.wav          14.2s match=0.92 |  यार, campus placement नहीं हुआ,  tension मतले, Infosys Freshers  को hire कर रहा है, पूने में,  2025 और 2026 batch,  दोनों apply कर सकते हैं, last date  31 December है, link bio में है,  और ये reel उस दोस्त को भेज, जिसे job चाहिए,
+gemini-3.8-flash-lite-tts_Sadachbia_meta_hi.wav     14.9s match=0.89 |  यार, campus placement नहीं हुआ,  tension मतले, Infosys freshers को hire कर रहा है,  पूने में, 2025 और 2026 batch दोनों apply कर सकते हैं,  last date 31 December है,  link bio में है, और ये reel उस दोस को भेच,  जिसे job चाहिए,
