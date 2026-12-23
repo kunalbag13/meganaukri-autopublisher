@@ -41,29 +41,30 @@ def wav_dur(path):
 
 
 def tts(text, voice, path):
-    """One Gemini TTS request; tries each model in MODELS. Raises on total failure."""
-    from google import genai
-    from google.genai import types
-    client = genai.Client(api_key=os.environ.get("LONG_TTS_KEY") or os.environ["GEMINI_API_KEY"])
-    cfg = types.GenerateContentConfig(
-        response_modalities=["AUDIO"],
-        speech_config=types.SpeechConfig(voice_config=types.VoiceConfig(
-            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice))))
+    """One Gemini TTS request (REST, v1beta); tries each model in MODELS. Raises on total failure."""
+    import base64
+    import requests
+    key = os.environ.get("LONG_TTS_KEY") or os.environ["GEMINI_API_KEY"]
+    body = {"contents": [{"parts": [{"text": STYLE + text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     errs = []
     for model in MODELS:
         for attempt in range(2):
             try:
-                r = client.models.generate_content(model=model, contents=STYLE + text, config=cfg)
-                data = r.candidates[0].content.parts[0].inline_data.data
-                if not data:
-                    raise RuntimeError("empty audio")
-                pcm_to_wav(data, path)
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                  headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                                  json=body, timeout=300)
+                if r.status_code != 200:
+                    raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+                part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+                pcm_to_wav(base64.b64decode(part["data"]), path)
                 return model
             except Exception as e:
                 msg = str(e)
-                errs.append(f"{model}: {msg[:160]}")
-                if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "404" in msg or "not found" in msg.lower():
-                    break  # quota or unknown model: next model, don't burn a retry
+                errs.append(f"{model}: {msg[:200]}")
+                if msg[:3] in ("429", "404", "400", "403"):
+                    break  # quota, unknown model or bad request: next model, don't burn a retry
                 time.sleep(8)
     raise RuntimeError("TTS failed: " + " | ".join(errs))
 
