@@ -1,6 +1,6 @@
 name: MegaNaukri long-form video
 # Manual: pick a script from content/long/. Voices it with Gemini TTS (Puck), renders 1920x1080, makes thumbnails.
-# dry=1: render only (video is in the run's artifacts). dry empty: also uploads to YouTube as PRIVATE.
+# dry=1: render only (video is in the run's artifacts and on the lab-long branch). dry empty: also uploads to YouTube as PRIVATE.
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ on:
         description: 'Dry run: render only, no YouTube upload (1 = yes)'
         default: '1'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: meganaukri-long
   cancel-in-progress: false
@@ -48,3 +48,10 @@ jobs:
             long_out/*/thumb_*.jpg
             long_out/*/description.txt
           retention-days: 14
+      - name: dry-run output to lab-long branch (for review)
+        if: github.event.inputs.dry == '1'
+        run: |
+          git config user.name "long-lab"; git config user.email "noreply@github.com"
+          git checkout -q --orphan lab-long && git reset -q
+          git add -f long_out/*/*.mp4 long_out/*/thumb_*.jpg long_out/*/description.txt
+          git commit -qm "long video dry run" && git push -qf origin lab-long
