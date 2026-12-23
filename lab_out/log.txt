@@ -1,0 +1,3 @@
+2026-12-23T13:53:18Z [('Deloitte', 'Returnship')]
+2026-12-23T05:48:28Z [('HPE', 'Networking Software Engineer – Data Plane'), ('Cognizant', 'Developer'), ('Oracle', 'Application Software Engineer 1'), ('Amazon', 'SPS Associate'), ('PayPal', 'Data Scientist')]
+2026-12-22T14:00:44Z [('Cognizant', 'SPE-Sales & Support'), ('Siemens', 'Data Business Analyst – Quality Management')]
