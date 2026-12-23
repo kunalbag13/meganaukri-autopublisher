@@ -1,6 +1,6 @@
 set -u
 mkdir -p lab_out
-case "$1" in
-  gem2) pip install -q requests faster-whisper; python tests/reel_lab/audition.py gem2 score 2>&1 | tee lab_out/log.txt ;;
-  broll|music) pip install -q requests pillow imageio-ffmpeg; python tests/reel_lab/fetch.py "$1" 2>&1 | tee lab_out/log.txt ;;
-esac
+pip install -q requests numpy imageio-ffmpeg
+if [ "$1" = score ]; then pip install -q faster-whisper; git fetch -q origin lab-reels && git worktree add -q prev FETCH_HEAD; fi
+python tests/reel_lab/lab2.py "$1" 2>&1 | tee lab_out/log.txt
+rm -rf prev

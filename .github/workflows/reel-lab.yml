@@ -5,6 +5,7 @@ on:
     paths: ['tests/reel_lab/go.txt']
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: reel-lab-${{ github.sha }}
   cancel-in-progress: false
@@ -15,13 +16,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        what: [gem2, broll, music]
+        what: [score, music, clips, batch]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - name: run
         env:
+          GH_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: bash tests/reel_lab/run.sh ${{ matrix.what }}
       - name: output to lab-reels-${{ matrix.what }} branch
