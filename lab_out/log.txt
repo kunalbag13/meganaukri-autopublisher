@@ -1,0 +1,25 @@
+738   Hip Hop 02                   bpm=97 pulse=0.24 loudstart=0.4s mid_share=0.26 dur=115
+369   Need for speed               bpm=94 pulse=0.50 loudstart=13.9s mid_share=0.13 dur=98
+349   Basketball Training          bpm=90 pulse=0.17 loudstart=4.5s mid_share=0.46 dur=112
+431   Young Trizzy 02              bpm=94 pulse=0.61 loudstart=14.1s mid_share=0.07 dur=97
+101   Smooth Grooves               bpm=100 pulse=0.44 loudstart=0.4s mid_share=0.30 dur=97
+301   Never Going Broke            bpm=78 pulse=0.38 loudstart=1.5s mid_share=0.06 dur=120
+282   Sweet September              bpm=150 pulse=0.24 loudstart=13.0s mid_share=0.04 dur=99
+400   C.B.P.D                      bpm=97 pulse=0.44 loudstart=52.9s mid_share=0.02 dur=99
+699   Pop 07                       bpm=90 pulse=0.29 loudstart=22.9s mid_share=0.25 dur=120
+32    Driving Ambition             bpm=100 pulse=0.34 loudstart=38.1s mid_share=0.12 dur=102
+839   Tears of Joy                 bpm=125 pulse=0.67 loudstart=7.8s mid_share=0.20 dur=120
+288   One More Dance               bpm=109 pulse=0.19 loudstart=12.7s mid_share=0.26 dur=100
+31    Dreaming Big                 bpm=143 pulse=0.14 loudstart=73.1s mid_share=0.31 dur=110
+1140  Funkee Monkeee               bpm=120 pulse=0.62 loudstart=8.1s mid_share=0.21 dur=98
+158   Happy Times                  bpm=120 pulse=0.44 loudstart=0.5s mid_share=0.17 dur=100
+1001  I Do!                        bpm=128 pulse=0.57 loudstart=37.4s mid_share=0.21 dur=120
+1091  Carry On                     bpm=143 pulse=0.17 loudstart=13.1s mid_share=0.23 dur=95
+1183  Karma                        bpm=128 pulse=0.37 loudstart=14.7s mid_share=0.09 dur=120
+935   Disco Ain't Old School       bpm=125 pulse=0.37 loudstart=19.2s mid_share=0.18 dur=98
+173   Better Times are Coming      bpm=120 pulse=0.33 loudstart=0.5s mid_share=0.17 dur=100
+200   Oh Lord                      bpm=113 pulse=0.29 loudstart=18.7s mid_share=0.09 dur=120
+77    Running Out of Time          bpm=130 pulse=0.28 loudstart=2.3s mid_share=0.19 dur=96
+131   Sun in Your Eyes             bpm=100 pulse=0.17 loudstart=7.7s mid_share=0.08 dur=106
+1012  Take this Higher             bpm=125 pulse=0.62 loudstart=11.8s mid_share=0.10 dur=99
+1048  Turn This Up a Little Louder! bpm=80 pulse=0.44 loudstart=7.8s mid_share=0.23 dur=113
