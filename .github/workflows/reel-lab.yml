@@ -6,12 +6,16 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: reel-lab
-  cancel-in-progress: true
+  group: reel-lab-${{ github.sha }}
+  cancel-in-progress: false
 jobs:
   lab:
     runs-on: ubuntu-latest
     timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [gem2, broll, music]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,11 +23,11 @@ jobs:
       - name: run
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: bash tests/reel_lab/run.sh
-      - name: output to lab-reels branch
+        run: bash tests/reel_lab/run.sh ${{ matrix.what }}
+      - name: output to lab-reels-${{ matrix.what }} branch
         if: always()
         run: |
           git config user.name "reel-lab"; git config user.email "noreply@github.com"
           mkdir -p lab_out; echo done > lab_out/_done.txt
-          git checkout -q --orphan lab-reels && git reset -q
-          git add -f lab_out && git commit -qm "reel lab output" && git push -qf origin lab-reels
+          git checkout -q --orphan lab-reels-${{ matrix.what }} && git reset -q
+          git add -f lab_out && git commit -qm "reel lab output" && git push -qf origin lab-reels-${{ matrix.what }}

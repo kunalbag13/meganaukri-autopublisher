@@ -29,6 +29,23 @@ def gemini():
     for m, v in [("gemini-3.8-flash-lite-tts", "Puck"), ("gemini-3.8-flash-lite-tts", "Kore"), ("gemini-2.5-flash-preview-tts", "Puck")]:
         for l, t in (("hi", HI), ("en", EN)):
             step(f"{m} {v} {l}", lambda: g(m, v, t, f"{O}/{m}_{v}_{l}.wav"))
+def gem2():
+    """3.8 models: style goes in metadata, never in the text (Interactions API)."""
+    import requests
+    def g(model, voice, text, out):
+        r = requests.post("https://generativelanguage.googleapis.com/v1beta/interactions", timeout=200,
+            headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, json={"model": model,
+            "input": [{"type": "user_input", "content": [{"type": "text", "text": text, "annotations": [{"type": "speech_metadata",
+             "style": "young energetic Indian creator talking to a friend in an Instagram reel, fast, warm, punchy, natural Indian accent"}]}]}],
+            "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": voice}]}})
+        if r.status_code != 200: raise RuntimeError(f"{r.status_code} {r.text[:700]}")
+        a = [c for st in r.json()["steps"] if st["type"] == "model_output" for c in st["content"] if c["type"] == "audio"][-1]
+        d = base64.b64decode(a["data"])
+        if d[:4] == b"RIFF": open(out, "wb").write(d)
+        else: save(d, out)
+    m = "gemini-3.8-flash-lite-tts"
+    for v, l, t in (("Puck", "hi", HI), ("Puck", "en", EN), ("Sadachbia", "hi", HI)):
+        step(f"{m} {v} {l} (style in metadata)", lambda: g(m, v, t, f"{O}/{m}_{v}_meta_{l}.wav"))
 def kokoro():
     import soundfile as sf
     from kokoro_onnx import Kokoro
