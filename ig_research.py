@@ -2,14 +2,14 @@
 
 research/accounts.txt  one username per line -> followers, posts, first post date, likes per post by format.
 research/deep.txt      usernames whose best posts are also saved as small preview images.
-Output goes to research_out/. The workflow encrypts it (this repo is public) before saving it as an artifact.
+Output goes to research_out/. The workflow encrypts it (this repo is public) before committing it to the working branch.
 """
 import io
 import json
 import os
 import statistics as stat
 import sys
-import time
+from concurrent.futures import ThreadPoolExecutor
 
 import requests
 from PIL import Image
@@ -134,13 +134,14 @@ def own_insights():
 def main():
     os.makedirs(OUT, exist_ok=True)
     deep = names("research/deep.txt")
-    rows = []
-    for u in list(dict.fromkeys(names("research/accounts.txt") + deep)):
+
+    def one(u):
         a = account(u)
-        rows.append(a)
         if u in deep and not a.get("error"):
             previews(a)
-        time.sleep(1)
+        return a
+    with ThreadPoolExecutor(5) as ex:
+        rows = list(ex.map(one, dict.fromkeys(names("research/accounts.txt") + deep)))
     json.dump(rows, open(f"{OUT}/accounts.json", "w"), ensure_ascii=False)
     if "--own" in sys.argv:
         json.dump(own_insights(), open(f"{OUT}/own.json", "w"), ensure_ascii=False)
