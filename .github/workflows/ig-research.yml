@@ -1,0 +1,28 @@
+name: Instagram research (read-only, no posting)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['research/go.txt']
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install requests Pillow
+      - env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python ig_research.py --own
+      # Repo and artifacts are public: the numbers are encrypted for the key in research/pub.pem
+      - run: |
+          tar czf out.tgz research_out
+          openssl smime -encrypt -binary -aes256 -outform DER -in out.tgz -out out.enc research/pub.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ig-research
+          path: out.enc
+          retention-days: 3
