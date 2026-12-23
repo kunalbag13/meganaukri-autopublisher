@@ -1,0 +1,109 @@
+{
+ "id": "v02-fresher-resume-mistakes",
+ "pillar": "resume",
+ "voice": "Puck",
+ "title": "Fresher Resume: 7 Mistakes Jo Shortlist Rokti Hain | ATS Friendly",
+ "summary": "Fresher resume pe calls nahi aa rahi? Is video me 7 common resume mistakes aur unke exact fix hain: ATS friendly format, skills, projects, file name, aur 25-point checklist. Free fresher resume templates (Word + Google Docs) link description me.",
+ "tags": ["resume for freshers", "fresher resume", "resume mistakes to avoid", "ats resume format for freshers", "resume kaise banaye", "ats friendly resume", "resume for freshers with no experience", "fresher jobs", "off campus jobs", "meganaukri"],
+ "checked": "24 Dec 2026",
+ "sources": [
+  "MegaNaukri Resume Mistakes Checklist (25 checks): https://meganaukri.in/resume-mistakes-checklist-freshers/",
+  "MegaNaukri Free Fresher Resume Kit: https://meganaukri.in/free-fresher-resume-kit-templates/"
+ ],
+ "description_extra": [
+  "Free Fresher Resume Kit (4 sample resumes + 2 templates, Word & Google Docs): https://meganaukri.in/free-fresher-resume-kit-templates/?utm_source=youtube&utm_medium=video&utm_campaign=resume&utm_content=v02-fresher-resume-mistakes",
+  "25-point Resume Checklist: https://meganaukri.in/resume-mistakes-checklist-freshers/?utm_source=youtube&utm_medium=video&utm_campaign=resume&utm_content=v02-fresher-resume-mistakes"
+ ],
+ "thumbnails": [
+  {"small": "Freshers, no calls?", "big": "Resume Me Ye 7 Galtiyan", "color": "red", "badge": "FIX IN 15 MIN"},
+  {"small": "ATS friendly", "big": "Resume Shortlist Kyun Nahi Hota?", "color": "acc", "badge": "FREE TEMPLATE"}
+ ],
+ "chapters": [
+  {"title": "Intro", "beats": [
+   {"cap": "100 applications. Zero calls. Aur tum soch rahe ho, shayad mujhme hi kuch kami hai.",
+    "say": "Hundred applications. Zero calls. और तुम सोच रहे हो, शायद मुझमें ही कुछ कमी है.",
+    "show": {"type": "stat", "value": "100 → 0", "label": "applications bheje, ek bhi call nahi", "color": "red"}},
+   {"cap": "Honestly, bahut baar problem tum nahi ho. Tumhara resume reject nahi ho raha, wo padha hi nahi ja raha.",
+    "say": "Honestly, बहुत बार problem तुम नहीं हो. तुम्हारा resume reject नहीं हो रहा, वो पढ़ा ही नहीं जा रहा.",
+    "show": {"type": "title", "kicker": "Real problem", "text": "Resume reject nahi hota. Padha hi nahi jaata.", "color": "acc"}},
+   {"cap": "Recruiter ke paas ek opening pe sau resumes hote hain, aur har resume pe bas kuch seconds. Pehle software filter karta hai, phir insaan.",
+    "say": "Recruiter के पास एक opening पे सौ resumes होते हैं, और हर resume पे बस कुछ seconds. पहले software filter करता है, फिर इंसान.",
+    "show": {"type": "steps", "title": "Tumhare resume ka safar", "items": ["ATS software scan karta hai", "Recruiter kuch seconds dekhta hai", "Shortlist ya ignore"]}},
+   {"cap": "Is video me 7 galtiyan aur har ek ka exact fix. Aur end me free resume template aur 25-point checklist ka link bhi milega.",
+    "say": "इस video में seven गलतियाँ और हर एक का exact fix. और end में free resume template और twenty five point checklist का link भी मिलेगा.",
+    "show": {"type": "title", "kicker": "Is video me", "text": "7 Resume Mistakes + Exact Fix", "sub": "Free template + 25-point checklist end me", "color": "acc"}}
+  ]},
+  {"title": "Mistake 1-2: Format", "beats": [
+   {"cap": "Mistake number 1: fancy Canva resume. Do column, photo, icons, skill bars. Dekhne me aesthetic lagta hai.",
+    "say": "Mistake number one: fancy Canva resume. दो column, photo, icons, skill bars. देखने में aesthetic लगता है.",
+    "show": {"type": "title", "kicker": "Mistake #1", "text": "Fancy design wala resume", "sub": "2 columns, photo, icons, skill bars", "color": "red"}},
+   {"cap": "But bahut saare ATS tables aur columns ko theek se read nahi kar paate. Tumhari skills galat jagah chali jaati hain, ya gayab ho jaati hain.",
+    "say": "But बहुत सारे ATS tables और columns को ठीक से read नहीं कर पाते. तुम्हारी skills गलत जगह चली जाती हैं, या गायब हो जाती हैं.",
+    "show": {"type": "compare", "left": "Avoid", "right": "Use", "rows": [["2 columns, tables", "1 column, simple"], ["Photo, icons", "Sirf text"], ["Skill bars, stars, %", "Skills ki list"], ["3 alag fonts", "1 font, 10.5-12 pt"]]}},
+   {"cap": "Fix: one page, one column, ek normal font, aur clear headings: Education, Skills, Projects, Internship.",
+    "say": "Fix: one page, one column, एक normal font, और clear headings: Education, Skills, Projects, Internship.",
+    "show": {"type": "list", "title": "Fix: ATS friendly format", "mark": "ok", "items": ["One page, one column", "Ek font, body 10.5-12 pt", "Headings: Education, Skills, Projects, Internship", "Dates right side, ek hi style me"]}},
+   {"cap": "Mistake number 2: top pe copy-paste career objective. To work in a reputed organization where I can utilize my skills. Ye line sabke resume me hai.",
+    "say": "Mistake number two: top पे copy paste career objective. To work in a reputed organization where I can utilize my skills. ये line सबके resume में है.",
+    "show": {"type": "quote", "text": "To work in a reputed organization where I can utilize my skills...", "by": "Har doosra fresher resume", "source": "isse hatao"}},
+   {"cap": "Fix: naam ke neeche target role likho, jaise Java Developer Fresher. Phir 2-3 line ka summary, jisme job post ki skills ho.",
+    "say": "Fix: नाम के नीचे target role लिखो, जैसे Java Developer Fresher. फिर दो तीन line का summary, जिसमें job post की skills हों.",
+    "show": {"type": "compare", "left": "Before", "right": "After", "rows": [["Career Objective: reputed organization...", "Java Developer (Fresher)"], ["Generic line, koi skill nahi", "Java, Spring Boot, SQL; 2 projects with live links"]]}}
+  ]},
+  {"title": "Mistake 3-4: Skills & projects", "beats": [
+   {"cap": "Mistake number 3: skills ki lambi list. Java, Python, C++, React, AWS, Machine Learning, sab kuch. Aur interview me ek pe bhi teen sawaal nahi jhel paate.",
+    "say": "Mistake number three: skills की लंबी list. Java, Python, C plus plus, React, AWS, Machine Learning, सब कुछ. और interview में एक पे भी तीन सवाल नहीं झेल पाते.",
+    "show": {"type": "title", "kicker": "Mistake #3", "text": "Har skill likh di, ek bhi pakki nahi", "color": "red"}},
+   {"cap": "Fix: sirf wo skills likho jin pe tum 2-3 sawaalon ka jawab de sako. Unhe category me rakho, aur job post ki kam se kam 3 skills resume ke upar wale half me dikhni chahiye.",
+    "say": "Fix: सिर्फ़ वो skills लिखो जिन पे तुम दो तीन सवालों का जवाब दे सको. उन्हें category में रखो, और job post की कम से कम three skills resume के ऊपर वाले half में दिखनी चाहिए.",
+    "show": {"type": "list", "title": "Skills section ka rule", "mark": "ok", "items": ["Sirf wahi skill jis pe 2-3 sawaal jhel sako", "Category: Languages, Tools, Databases", "Job post ki 3 skills upper half me"]}},
+   {"cap": "Mistake number 4: projects bina proof ke. Built an e-commerce website. Okay, link kahan hai?",
+    "say": "Mistake number four: projects बिना proof के. Built an e-commerce website. Okay, link कहाँ है?",
+    "show": {"type": "title", "kicker": "Mistake #4", "text": "Project hai, proof nahi", "sub": "\"Built an e-commerce website\"... link?", "color": "red"}},
+   {"cap": "Fresher ke liye projects hi experience hain. Har project ke saath GitHub ya live link do. Har bullet action verb se shuru karo, tool ka naam likho, aur result batao. Bas sach wala number.",
+    "say": "Fresher के लिए projects ही experience हैं. हर project के साथ GitHub या live link दो. हर bullet action verb से शुरू करो, tool का नाम लिखो, और result बताओ. बस सच वाला number.",
+    "show": {"type": "compare", "left": "Before", "right": "After", "rows": [["Built an e-commerce website", "Built a shopping site in React + Node; 40 products, cart, Razorpay test mode"], ["Worked on a team project", "Made the login API in Spring Boot for a 4-member team"], ["No link", "github.com/... + live link"]]}}
+  ]},
+  {"title": "Mistake 5-6: Same resume everywhere", "beats": [
+   {"cap": "Mistake number 5: ek hi resume, har job pe. Data analyst ho, Java developer ho, ya support role, same PDF.",
+    "say": "Mistake number five: एक ही resume, हर job पे. Data analyst हो, Java developer हो, या support role, same PDF.",
+    "show": {"type": "title", "kicker": "Mistake #5", "text": "Ek resume, har job pe", "color": "red"}},
+   {"cap": "Fix: poora resume dobara mat likho. Bas har role type ke liye summary aur skills adjust karo. Pehle job description padho, uske keywords apne resume me sach me ho to upar lao.",
+    "say": "Fix: पूरा resume दोबारा मत लिखो. बस हर role type के लिए summary और skills adjust करो. पहले job description पढ़ो, उसके keywords अपने resume में सच में हों तो ऊपर लाओ.",
+    "show": {"type": "steps", "title": "5 minute tailoring", "items": ["Job description ke 5 keywords nikaalo", "Jo sach me aate hain, summary me lao", "Skills ka order role ke hisaab se badlo", "Save as a new PDF"]}},
+   {"cap": "Mistake number 6: chhoti chhoti galtiyan jo bada impression kharab karti hain. Spelling mistake, broken LinkedIn link, aur funny email ID.",
+    "say": "Mistake number six: छोटी छोटी गलतियाँ जो बड़ा impression खराब करती हैं. Spelling mistake, broken LinkedIn link, और funny email ID.",
+    "show": {"type": "list", "title": "Mistake #6: Chhoti galtiyan", "mark": "x", "items": ["Spelling mistakes", "LinkedIn / GitHub link khulta hi nahi", "Email: rockstar_boy99@...", "File: Resume_final_final2.pdf"]}},
+   {"cap": "Fix: professional email rakho, naam wala. Har link khol ke check karo. Aur file ka naam Firstname Lastname Resume dot PDF.",
+    "say": "Fix: professional email रखो, नाम वाला. हर link खोल के check करो. और file का नाम Firstname Lastname Resume dot PDF.",
+    "show": {"type": "list", "title": "Fix", "mark": "ok", "items": ["Email: firstname.lastname@gmail.com", "Har link click karke test karo", "File: Rahul_Verma_Resume.pdf", "Ek baar zor se padh ke proofread"]}}
+  ]},
+  {"title": "Mistake 7: Wrong place to apply", "beats": [
+   {"cap": "Mistake number 7: resume theek hai, but bhej kahan rahe ho? Random WhatsApp groups aur unknown links pe.",
+    "say": "Mistake number seven: resume ठीक है, but भेज कहाँ रहे हो? Random WhatsApp groups और unknown links पे.",
+    "show": {"type": "title", "kicker": "Mistake #7", "text": "Resume galat jagah bhejna", "sub": "Random links, unknown groups", "color": "red"}},
+   {"cap": "Hamesha company ke official careers page se apply karo. Aur yaad rakho, agar koi apply karne ke liye fee maange, to wo job nahi hai.",
+    "say": "हमेशा company के official careers page से apply करो. और याद रखो, अगर कोई apply करने के लिए fee माँगे, तो वो job नहीं है.",
+    "show": {"type": "compare", "left": "Avoid", "right": "Do this", "rows": [["Unknown form link", "Official careers page"], ["\"Registration fee Rs 499\"", "Apply free, always"], ["Resume on random groups", "Direct apply + referral"]]}}
+  ]},
+  {"title": "Free template + 25-point check", "beats": [
+   {"cap": "Ab practical part. Humne MegaNaukri pe ek free fresher resume kit banaya hai: 4 sample resumes aur 2 ATS friendly templates, Word aur Google Docs dono me.",
+    "say": "अब practical part. हमने MegaNaukri पे एक free fresher resume kit बनाया है: four sample resumes और two ATS friendly templates, Word और Google Docs दोनों में.",
+    "show": {"type": "title", "kicker": "Free", "text": "Fresher Resume Kit", "sub": "4 sample resumes + 2 templates (Word & Google Docs)", "color": "green"}},
+   {"cap": "Aur apply karne se pehle 25-point checklist chala lo. 25 me 25 hai to apply karo. 20 se 24 hai to fix karke apply. 20 se kam hai to pehle resume dobara likho.",
+    "say": "और apply करने से पहले twenty five point checklist चला लो. Twenty five में twenty five है तो apply करो. Twenty से twenty four है तो fix करके apply. Twenty से कम है तो पहले resume दोबारा लिखो.",
+    "show": {"type": "list", "title": "25-point score", "mark": "ok", "reveal": true, "items": ["25/25: apply now", "20-24: fix, then apply", "Below 20: rewrite first"]}},
+   {"cap": "Dono ke links description me hain. Free hain, koi sign-up nahi.",
+    "say": "दोनों के links description में हैं. Free हैं, कोई sign up नहीं.",
+    "show": {"type": "cta", "text": "Free Resume Kit + 25 Checks", "lines": ["meganaukri.in/free-fresher-resume-kit-templates", "Link description me"]}}
+  ]},
+  {"title": "Recap", "beats": [
+   {"cap": "Quick recap. Simple one-column format. Copy-paste objective hatao. Sirf pakki skills. Projects ka proof. Har role ke liye thoda tailoring. Chhoti galtiyan check. Aur sirf official page se apply.",
+    "say": "Quick recap. Simple one column format. Copy paste objective हटाओ. सिर्फ़ पक्की skills. Projects का proof. हर role के लिए थोड़ा tailoring. छोटी गलतियाँ check. और सिर्फ़ official page से apply.",
+    "show": {"type": "list", "title": "7 Fixes", "mark": "ok", "reveal": false, "items": ["1 column, 1 page, simple", "Target role + 2-3 line summary", "Sirf pakki skills", "Projects with links + results", "Har role ke liye tailoring", "Spelling, links, email, file name", "Official careers page, no fee"]}},
+   {"cap": "Resume ready ho gaya, to ab apply karo. Roz ki verified fresher jobs MegaNaukri pe milti hain, aur Telegram pe alert bhi. Comment me batao, tumhare resume me kaunsi galti thi.",
+    "say": "Resume ready हो गया, तो अब apply करो. रोज़ की verified fresher jobs MegaNaukri पे मिलती हैं, और Telegram पे alert भी. Comment में बताओ, तुम्हारे resume में कौन सी गलती थी.",
+    "show": {"type": "cta", "text": "Verified fresher jobs. Daily.", "lines": ["meganaukri.in/jobs-today", "Telegram: t.me/meganaukri"]}}
+  ]}
+ ]
+}

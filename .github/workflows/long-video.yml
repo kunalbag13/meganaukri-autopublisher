@@ -10,6 +10,9 @@ on:
       dry:
         description: 'Dry run: render only, no YouTube upload (1 = yes)'
         default: '1'
+      tts_models:
+        description: 'Optional TTS model order, e.g. gemini-2.5-flash-preview-tts (empty = default order)'
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -38,6 +41,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           DRY_RUN: ${{ github.event.inputs.dry }}
+          LONG_TTS_MODELS: ${{ github.event.inputs.tts_models }}
         run: python long_job.py "${{ github.event.inputs.script }}"
       - uses: actions/upload-artifact@v4
         if: always()
