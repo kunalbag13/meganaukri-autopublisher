@@ -12,11 +12,13 @@
   ],
   "used_resources": [
     "res-001",
-    "res-002"
+    "res-002",
+    "res-003"
   ],
   "resource_urls": {
     "res-001": "https://meganaukri.in/free-fresher-resume-kit-templates/",
-    "res-002": "https://meganaukri.in/resume-mistakes-checklist-freshers/"
+    "res-002": "https://meganaukri.in/resume-mistakes-checklist-freshers/",
+    "res-003": "https://meganaukri.in/referral-cold-email-templates-freshers/"
   },
   "media": {
     "ci-015-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-1.png",
@@ -46,7 +48,10 @@
     "res-002.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-14.png",
     "weekend-2026-12-19.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-15.png",
     "ci-021-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-16.png",
-    "ci-021-n7.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-17.png"
+    "ci-021-n7.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-17.png",
+    "MegaNaukri_Referral_Email_Templates.docx": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Referral_Email_Templates.docx",
+    "MegaNaukri_Referral_Email_Templates.pdf": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Referral_Email_Templates.pdf",
+    "res-003.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-18.png"
   },
   "poll": {
     "closed": "2026-12-21",
@@ -99,7 +104,9 @@
     "2026-12-21 Career Intelligence #7 (ci-021, interview) -> 25/25",
     "2026-12-21 FB OK | IG OK",
     "2026-12-22 Quiz #6 (Wipro Style | Aptitude) -> 25/25",
-    "2026-12-22 IG QUIZ REEL OK | FB QUIZ REEL OK"
+    "2026-12-22 IG QUIZ REEL OK | FB QUIZ REEL OK",
+    "2026-12-23 Free Resource (res-003) -> 25/25",
+    "2026-12-23 FB OK | IG OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
@@ -129,6 +136,9 @@
     "res-002.png": 1768,
     "weekend-2026-12-19.png": 1939,
     "ci-021-web.png": 2097,
-    "ci-021-n7.png": 2099
+    "ci-021-n7.png": 2099,
+    "MegaNaukri_Referral_Email_Templates.docx": 2123,
+    "MegaNaukri_Referral_Email_Templates.pdf": 2124,
+    "res-003.png": 2126
   }
 }
