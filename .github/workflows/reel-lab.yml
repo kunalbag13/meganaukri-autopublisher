@@ -1,0 +1,29 @@
+name: Reel lab (voice auditions + dry renders, never posts)
+on:
+  push:
+    branches: ['claude/project-thread-sqzwab']
+    paths: ['tests/reel_lab/go.txt']
+permissions:
+  contents: write
+concurrency:
+  group: reel-lab
+  cancel-in-progress: true
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: run
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: bash tests/reel_lab/run.sh
+      - name: output to lab-reels branch
+        if: always()
+        run: |
+          git config user.name "reel-lab"; git config user.email "noreply@github.com"
+          mkdir -p lab_out; echo done > lab_out/_done.txt
+          git checkout -q --orphan lab-reels && git reset -q
+          git add -f lab_out && git commit -qm "reel lab output" && git push -qf origin lab-reels
