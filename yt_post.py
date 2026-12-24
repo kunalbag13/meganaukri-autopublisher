@@ -13,6 +13,8 @@ import sys
 
 import requests
 
+from job_facts import role_short
+
 DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
 
 
@@ -90,12 +92,12 @@ def enabled():
 
 def jobs_meta(jobs, date, morning=False):
     top = jobs[0].get("company", "")
-    if morning:  # 11 AM motion Reel: different title so two Shorts a day don't look like duplicates
-        second = jobs[1].get("company", "") if len(jobs) > 1 else ""
-        title = f"Fresher Jobs: {top}" + (f", {second}" if second else "") + f" & More | {date} Morning"
+    if morning or len(jobs) == 1:  # the 11 AM Reel (and any one-job batch) is about one company
+        title = f"{top} is Hiring: {role_short(jobs[0].get('role', ''))} | {date}"[:100]
     else:
         title = f"{len(jobs)} Jobs Today: {top} & More | {date}"
-    lines = [f"{len(jobs)} companies hiring today, checked on official career pages:", ""]
+    lines = [f"{len(jobs)} companies hiring today, checked on official career pages:" if len(jobs) > 1 else
+             f"{top} is hiring, checked on the official career page:", ""]
     for i, j in enumerate(jobs, 1):
         city = j.get("city") or str(j.get("location", "")).split(",")[0].strip()
         lines.append(f"{i}. {j.get('company', '')} – {j.get('role', '')}" + (f" ({city})" if city else ""))
@@ -109,7 +111,7 @@ def jobs_meta(jobs, date, morning=False):
 
 
 def share_voice_reel(path, jobs, date, morning=False):
-    """Called by voice_job.py (7 PM voice Reel) and post_to_telegram.py (11 AM motion Reel, morning=True).
+    """Called by voice_job.py (7 PM voice Reel) and post_to_telegram.py (11 AM Reel, morning=True).
     Never raises."""
     if not enabled():
         return "YOUTUBE skipped"

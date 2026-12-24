@@ -124,7 +124,7 @@ def refresh():
 def jobs_caption(posts):
     """Approved by Kunal 18 Dec 2026. 'hiring today' (not 'freshers'): some jobs ask for 1+ years."""
     def build(with_city):
-        lines = [f"{len(posts)} companies hiring today 👇", ""]
+        lines = [f"{len(posts)} companies hiring today 👇" if len(posts) > 1 else "Hiring today 👇", ""]
         for i, p in enumerate(posts, 1):
             city = p.get("city") or p.get("city_short") or ""
             if not city and p.get("location"):
