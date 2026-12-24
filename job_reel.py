@@ -583,10 +583,10 @@ def make_job_reel(jobs, mode, out="job_reel.mp4", now=None, voice_path="reel_voi
                             y += s.height - 36
             else:
                 lt = t - t_cta
-                put(c, follow, W / 2, 640, scale=out_back(lt / 0.3), alpha=min(1, lt * 8))
+                put(c, follow, W / 2, 600, scale=out_back(lt / 0.3), alpha=min(1, lt * 8))
                 k = (lt - 0.55) / 0.35
-                put(c, send, W / 2, 830, scale=0.6 + 0.4 * out_back(k), alpha=min(1, max(0, k * 3)), angle=-2)
-                put(c, plane, W / 2 + 14 * math.sin(lt * 7), 1130 + 10 * math.sin(lt * 9), scale=out_back(k), alpha=min(1, max(0, k * 3)),
+                put(c, send, W / 2, 775, scale=0.6 + 0.4 * out_back(k), alpha=min(1, max(0, k * 3)), angle=-2)
+                put(c, plane, W / 2 + 14 * math.sin(lt * 7), 1055 + 10 * math.sin(lt * 9), scale=out_back(k), alpha=min(1, max(0, k * 3)),
                     angle=8 * math.sin(lt * 7))
             caps.draw(c, t)
             put(c, brand, W / 2, 168)
