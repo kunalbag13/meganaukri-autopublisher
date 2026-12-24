@@ -1,0 +1,1128 @@
+# 100 carousels, day 1 = 24 Dec 2026 (insta_daily.START). Day 101 starts again from the top.
+#   === look | title      looks: story, say, tweet, guide, chat
+#   cover: hook   (*word* = accent colour, | = new line)     sub: small line on the cover (say, guide)
+#   - slide       say: "galat => sahi"   tweet/guide: "heading :: text"
+#                 chat: messages split by " / "; hr> left, me> right, n> yellow note. name: / tease: = chat header, first message
+#   end: last slide    cap: first caption line    ask: question for the comments
+# Check after editing: python insta_render.py check      See one: python insta_render.py carousel 12
+=== story | Papa ka roz ka sawaal
+cover: Papa ne pucha,|"kuch *hua* kya?"
+- Main har raat bolta tha,|"haan papa, *process mein hai.*"
+- Process mein kuch nahi tha.|Bas 84 applications|aur 0 replies.
+- Ek raat paani lene utha.|Papa phone pe the.|"Mera beta *mehnati* hai. Ho jayega."
+- Unhone mujhse kabhi nahi bola|ki unhe *sab pata hai.*
+- Us raat maine ek bhi|application nahi bheji.|Bas *resume theek kiya.*
+- Kuch mahine baad phir pucha,|"kuch hua kya?"|Is baar maine sirf *offer letter* aage kar diya.
+end: Agar tum abhi "process mein hai" wale phase mein ho, *ruk mat jaana.*
+cap: Har fresher ne ye jhooth bola hai: "process mein hai papa."
+ask: Tumhare ghar pe sabse pehle kaun puchta hai?
+=== say | Interview mein ye mat bolo
+cover: Interview mein|ye *mat bolna*
+sub: Baat same hai. Bas kehne ka tareeka alag.
+- Mujhe is job ki *bahut zaroorat* hai. => Ye role meri skills se match karta hai.
+- Mera koi experience nahi hai. => Job nahi ki, par ye *project* khud banaya hai.
+- Mujhe ye nahi aata. => Ye use nahi kiya. Aise *seekhunga*.
+- Salary kuch bhi chalegi. => Is role ki *range* kya hai?
+- Nahi, koi question nahi hai. => Pehle 3 mahine mein mera kaam kya hoga?
+end: Interview se pehle ye *5 lines* zor se bolke practice karo.
+cap: Interview mein ye 5 lines mat bolna.
+ask: Inme se kaunsi line tumne boli hai?
+=== tweet | College ne nahi sikhaya
+cover: College ye *5 cheezein* nahi sikhata. First job mein pehle din yahi kaam aati hain:
+- Email likhna :: Subject mein kaam ki baat. Pehli line mein kya chahiye. Bas.|"Hope you are doing well" ke baad 3 paragraph koi nahi padhta.
+- "Samajh nahi aaya" bolna :: Meeting mein chup rehna smart nahi lagta.|Ek baar puch lo, 2 din ka galat kaam bach jayega.
+- Kaam ka update dena :: Manager ke puchne se pehle bata do: kya hua, kya atka, kab hoga.
+- CTC aur in-hand ka fark :: Offer mein bada number CTC hota hai. Bank mein aane wala number alag. Hamesha *monthly in-hand* pucho.
+- Na bolna :: "Aaj ye kar raha hoon, wo kal kar dunga" bhi ek professional jawab hai.
+end: Inme se *kaunsi* cheez tumhe sabse late pata chali?
+cap: College ne DBMS sikhaya, email likhna nahi.
+ask: 1 se 5 mein se tumhe kya nahi aata tha?
+=== guide | Resume ka top half
+cover: Resume ka|*top half*|hi asli resume hai
+sub: Neeche tak koi tab jata hai jab upar kuch dikhe.
+- Naam ke neeche role likho :: "Fresher" role nahi hai.|"Java Developer" ya "Data Analyst" role hai.
+- Objective hata do :: "To work in a reputed organisation" har resume mein hai. Uski jagah 2 line: degree, skill, project.
+- Skills ko group karo :: Languages: Java, SQL|Tools: Git, Postman|15 cheezein ek line mein mat thoonso.
+- Best project upar lao :: Kya banaya, kisse banaya, kya result mila. *Teen line* kaafi hain.
+- Photo, father's name, religion hatao :: IT aur corporate jobs ke resume mein inki zaroorat nahi hoti. Wo jagah *proof* ke liye rakho.
+end: Aaj sirf *top half* theek karo. Baaki kal.
+cap: Resume ka top half theek karo, pehle.
+ask: Tumhare resume ki pehli line kya hai? Comment mein likho.
+=== chat | Expected salary
+cover: HR ne pucha|"*expected salary?*"
+name: HR
+tease: hr> What is your expected CTC?
+- hr> What is your expected CTC? / me> Kuch bhi chalega sir 🙏 / n> Yahin game *khatam*
+- n> Same question, better jawab / hr> What is your expected CTC? / me> Is role ke liye company ki range kya hai?
+- hr> We'd like to hear from you first. / me> Maine is role aur city ka market dekha hai. *X se Y* ke beech theek rahega.
+- hr> That's a bit high for a fresher. / me> Samajh sakta hoon. Fixed aur variable ka split bata sakte hain? / n> Number se pehle *structure* samjho
+- hr> Sure, I'll share the breakup. / me> Thank you. Monthly in-hand bhi mention kar dijiyega 🙂
+end: "Kuch bhi chalega" bolne se *kuch bhi* hi milta hai.
+cap: Expected salary ka jawab "kuch bhi chalega" nahi hota.
+ask: Tumne kya jawab diya tha?
+=== story | Group photo se bahar
+cover: Sabki job lagi.|*Meri nahi.*
+- College group ka naam|"Final Year Boys" se|*"Corporate Majdoor"* ho gaya.
+- Roz ID card ki photo.|Roz "first day at work".|Main bas ❤️ react karta raha.
+- Ek din group mute kiya.|Phir Instagram.|Phir *dost.*
+- Teen hafte baad Rohit ka call.|"Bhai gayab kyun hai? Resume bhej, *chup chaap.*"
+- Usne roast bhi kiya,|theek bhi kiya,|aur refer bhi kiya.
+- Job kahin aur lagi.|Par us call ne mujhe|*wapas khada* kiya tha.
+end: Jis dost ne group mein likhna band kar diya hai, *usko aaj call karo.*
+cap: Group mute karne wala dost sabse zyada akela hota hai.
+ask: Us dost ko tag mat karo. Seedha call karo. Karoge?
+=== say | Tell me about yourself
+cover: "Tell me about|*yourself*"
+sub: Ye tumhari biography nahi hai.
+- Myself Rahul Kumar. => Hi, I'm Rahul, a 2026 *CS graduate*.
+- My father is a farmer, my mother is a housewife. => I build small web apps with *Java and SQL*.
+- My hobbies are cricket and music. => My last project *tracks college attendance*.
+- I am a hardworking person. => I finished it in *3 weeks* and 40 students use it.
+- That's all about me. => I'm looking for a backend role, *like this one*.
+end: 4 line: kaun ho, kya aata hai, kya banaya, *kya chahiye.*
+cap: "Myself Rahul" aaj se band. (Numbers apne sach wale daalna.)
+ask: Apna intro ek line mein likho, English mein.
+=== tweet | 2026 ka hisaab
+cover: 2026 mein job nahi lagi? Naye saal se pehle ye *5 cheezein* apne aap se puch lo:
+- Kitni jagah sach mein fit the? :: 200 random applications se 20 sahi applications behtar hain.
+- Resume kitni baar badla? :: Agar poore saal ek hi resume gaya, toh problem *tum nahi*, resume hai.
+- Kitne logon se baat ki? :: Senior, batchmate, LinkedIn pe koi. Referral maangne se pehle rishta banta hai.
+- Kitne interviews record kiye? :: Dimaag mein nahi, notes mein. Kaunsa question atka, wahi agle interview mein phir aayega.
+- Ek cheez jo sach mein seekhi? :: Ek bhi hai toh saal *waste nahi* hua. Usko resume mein daalo.
+end: 2027 mein naya tum nahi chahiye. Bas *naya tareeka* chahiye.
+cap: Saal khatam ho raha hai, tumhari kahani nahi.
+ask: 2026 ko ek word mein describe karo.
+=== guide | January ka job plan
+cover: 1 January se|*4 hafte ka*|job plan
+sub: Resolution nahi, calendar. Isko save kar lo.
+- Week 1: Resume :: Ek target role chuno. Usi role ke hisaab se top half likho. Ek dost se padhwao jo *sach bolta ho.*
+- Week 2: Proof :: Ek chhota project poora karo. GitHub ya drive link banao. Resume mein teen line.
+- Week 3: Apply :: Roz 5 sahi jobs, official career page se. Har job ka naam aur date sheet mein likho.
+- Week 4: Follow up :: Jahan apply kiya, wahan ke 10 logon ko ek *short* message. Saath mein 2 mock interviews.
+- Har Sunday: 20 minute :: Sheet kholo. Kya chala, kya nahi. Agla hafta usi se decide karo.
+end: 31 January ko khud ko *thank you* bologe.
+cap: Naya saal, naya resume, same tum. Kaafi hai.
+ask: Tumhara 2027 ka target role kya hai?
+=== chat | Scam HR
+cover: "Sir you are|*selected* 🎉"
+name: "HR Department"
+tease: hr> Congratulations dear!!
+- hr> Congratulations dear!! You are selected in MNC company / me> Par maine toh interview diya hi nahi?
+- hr> Direct joining dear. Salary 45,000 / me> Company ka naam? / hr> Big MNC dear / n> 🚩 Naam nahi bataya
+- hr> Only *2,500* refundable for laptop registration / me> Offer letter bhejiye pehle / hr> After payment dear / n> 🚩 Paise pehle
+- hr> Only 2 seats left. Pay in 30 minutes / n> 🚩 Jaldi machana
+- me> Company ki official mail ID se likhiye / hr> ... / hr> last seen today / n> *Case closed.*
+- n> Paise bhej diye? 1930 pe turant call karo aur *cybercrime.gov.in* pe report karo
+end: Asli job mein *paise milte* hain, liye nahi jaate.
+cap: "Dear" se shuru, "refundable" pe khatam.
+ask: Tumhe aisa message aaya hai? Screenshot mat, kahani likho.
+=== story | Tatkal ticket
+cover: Interview Pune mein.|Paise *zero.*
+- Raat 11 baje mail aaya:|"Interview, kal 2 PM, Pune."
+- Ticket 1,100 ki thi.|Account mein *340.*
+- Mummy ne kuch nahi pucha.|Bas masale ke dabbe se|mude hue *note* nikale.
+- General dabbe mein khade khade|"Tell me about yourself"|*40 baar* bola.
+- Interview 12 minute chala.|Reject.
+- Wapas aake note lautaye toh boli,|"rakh le. *Agla wala* bhi toh hoga."
+end: Tumhari job mein kisi aur ki *chupchaap* di hui savings lagi hoti hai.
+cap: Masale ke dabbe wale paise. Jinke ghar mein the, wahi samjhenge.
+ask: Tumhare ghar mein paise kahan chhupte the?
+=== say | HR ko mail
+cover: HR ko aisa|mail *mat bhejna*
+sub: Subject line se hi pata chal jata hai.
+- Subject: *Job* => Subject: Data Analyst, Job ID 1234, Neha Patil
+- Respected Sir/Madam, I am in need of job. => Hi Priya, I'm applying for the Data Analyst role.
+- PFA my CV. Kindly do the needful. => Resume attached. My *sales dashboard* link is below.
+- resume_final_new2.pdf => Neha_Patil_Data_Analyst.pdf
+- Waiting for your positive reply!!! => Happy to share more. Thank you, Neha
+end: 5 line ka mail padha jata hai. *50 line* ka nahi.
+cap: "Kindly do the needful" ko retire karne ka time aa gaya.
+ask: Tumhari resume file ka naam kya hai? Sach batana.
+=== tweet | Fake job ke signs
+cover: Job offer aaya hai? Khush hone se pehle ye *6 cheezein* check karo:
+- Paise maange? :: Registration, training, laptop deposit. Naam kuch bhi ho, *job ke liye paise* matlab fake.
+- Mail kahan se aaya? :: HR ka mail @gmail se? Company ki website ka domain milao. Ek letter ka bhi fark dekho.
+- Interview hua tha? :: Bina interview, bina test, seedha offer letter? *Ruk jao.*
+- Job official site pe hai? :: Company ke career page pe wahi role dhoondho. Nahi mila toh company ko khud likho.
+- OTP ya bank details? :: Offer se pehle bank login, OTP ya card number koi asli HR *nahi maangta.*
+- "Aaj hi pay karo" :: Jaldi machane wala darr bech raha hai, job nahi.
+end: Ye post us dost ko bhejo jo *har link* pe apply karta hai.
+cap: Desperation ko scammers sabse pehle pehchante hain.
+ask: Tumhare saath kabhi aisa hua? Dusron ko warn karo.
+=== guide | Project line formula
+cover: Project likhne ka|*ek formula*
+sub: Same project, 10 guna behtar line.
+- Formula :: *Kya banaya* + kisse banaya + kiske kaam aaya. Bas teen cheezein.
+- Pehle :: "Library management system using Java."|Isme naya kya hai? Kuch nahi dikhta.
+- Baad mein :: "Built a library app in *Java and MySQL* that tracks issued books and late fees."
+- Number ho toh lagao :: Users, records, pages, time. *Sachcha* number. Nahi hai toh mat banao.
+- Link do :: GitHub, live link ya 1 minute ka screen recording. *Link khulta ho*, incognito mein check karo.
+- Do kaafi hain :: 6 projects ki list se 2 achhe projects behtar. Dono *samjhane* aane chahiye.
+end: Apni sabse kamzor project line *abhi* theek karo.
+cap: Library management system wale, ye tumhare liye. Pyaar se.
+ask: Apni project line comment karo.
+=== chat | Papa ka message
+cover: Papa WhatsApp|pe *typing...*
+name: Papa
+tease: hr> Beta
+- hr> Beta / hr> Interview kaisa raha / me> Theek tha papa
+- hr> Theek matlab / me> Nahi hua 😔 / n> Papa is typing... / n> Papa is typing...
+- hr> Koi baat nahi / hr> Khana khaya? / me> Haan / n> Jhooth. *Dono taraf se.*
+- hr> 500 bheje hain. Kuch achha kha lena / me> Papa zaroorat nahi hai / hr> Mujhe pata hai / hr> Phir bhi
+- n> 4 mahine baad / me> Papa. *Ho gaya.* / n> Papa is typing... / hr> Maine sabko pehle hi bol diya tha
+end: Unke paas shabd kam hain. *Pyaar nahi.*
+cap: "Phir bhi" mein poora pyaar hai.
+ask: Papa ka sabse chhota par sabse bada message kya tha?
+=== story | Pehli salary
+cover: Pehli salary aayi.|*3 minute* tiki.
+- 10:02 AM. Message aaya.|"Your account is credited."|Maine *4 baar* padha.
+- 10:03. Papa ko screenshot bheja.|Blue tick.|Koi reply nahi.
+- 10:05. Mummy ka call.|"Tere papa office mein|*sabko phone dikha* rahe hain."
+- Shaam ko dono ke liye kapde liye.|Papa bole, "itna kharcha kyun?"
+- Agle din wahi shirt pehni.|Sunday ko.|*Ghar pe.*
+- Salary to 30 din mein khatam ho gayi.|Wo shirt aaj bhi|"naya wala" hai.
+end: Pehli salary se *kya loge?* Abhi se likh do.
+cap: "Itna kharcha kyun?" matlab: mujhe tujhpe garv hai.
+ask: Pehli salary se kiske liye kya loge?
+=== say | Weakness wala sawaal
+cover: "What is your|*weakness?*"
+sub: Sabse zyada ratta maara hua jawab yahi hota hai.
+- I am a *perfectionist*. => I spend too long on small details. Now I set a time limit.
+- I work too hard. => I used to say yes to everything. Now I ask *what's urgent*.
+- I have no weakness. => Public speaking was hard. I now present in class every month.
+- I get angry fast. => I took feedback personally. Now I *write it down first*.
+- My English is weak. => My spoken English is improving. I practise *10 minutes* daily.
+end: Formula: asli kami + uspe *kya kar rahe ho.*
+cap: "I am a perfectionist" sunke HR andar se thak jata hai.
+ask: Tumhari asli weakness kya hai? Safe space hai.
+=== tweet | Free cheezein laptop pe
+cover: Laptop pe *paid course* kharidne se pehle ye 5 free cheezein try karo:
+- freeCodeCamp :: Web development, Python, data. Browser mein code likho, turant check hota hai.
+- NPTEL / SWAYAM :: IIT ke professors ke course. *Padhna free* hai, exam certificate ki fees alag hoti hai.
+- Kaggle Learn :: Python, SQL aur data ke chhote lessons, asli data ke saath.
+- CS50 :: Harvard ka intro course, YouTube pe free. Mushkil hai. Isliye kaam ka hai.
+- Official docs :: Python, React, MySQL. Boring lagti hain. Interviewer wahi se puchta hai.
+end: Ek chuno. *Khatam* karo. Phir dusra.
+cap: Course ki kami nahi hai. Khatam karne ki hai.
+ask: Kitne courses adhoore pade hain? Number batao.
+=== guide | Cold email
+cover: Aisa *cold email*|jo padha jaye
+sub: 90 shabd. Isse zyada nahi.
+- Subject :: "Data Analyst fresher, SQL + Power BI, *sales dashboard inside*"|"Job request" nahi.
+- Line 1: kyun unhe :: "I saw your team is hiring for a Data Analyst in Pune."
+- Line 2: tum kaun :: "I'm a 2026 graduate who built a *sales dashboard* with 3 years of sample data."
+- Line 3: proof :: "Here's the link: ..."|Ek link. Paanch nahi.
+- Line 4: chhota ask :: "Could I send my resume for this role?"|*Haan ya na* mein jawab ho sake.
+- Ek hi follow up :: 5 working days baad. Usi thread mein. *Do line.* Phir chhod do.
+end: Aaj *3 log* chuno. Teeno ko alag mail.
+cap: Lambe mail kal ke liye chhod diye jaate hain. Kal kabhi nahi aata.
+ask: Kaunsi line sabse mushkil lagti hai?
+=== chat | Referral done right
+cover: Is message pe|*reply aaya*
+name: Senior (2024 batch)
+tease: me> Hi Ankit!
+- me> Hi sir please refer me / n> Seen. *3 din ho gaye.*
+- n> Dobara, dhang se / me> Hi Ankit, main bhi XYZ college se hoon, 2026 batch.
+- me> Aapki company mein QA role khula hai, *Job ID 7781*. Mera Selenium project isse match karta hai.
+- me> Resume attached. Agar refer karna theek lage toh achha, *nahi toh bhi thank you.* / hr> Hey! Haan college ka naam dekh ke yaad aa gaya 😄
+- hr> Resume theek hai, project upar kar de. Phir bhej, main aaj daal deta hoon / me> 10 minute mein bhejta hoon 🙌
+end: Job ID + match + *exit.* Bas itna hi formula hai.
+cap: Same insaan, same senior, bas message alag.
+ask: Kis senior ko aaj message karoge?
+=== story | Gap year
+cover: "Beta *gap*|kyun hai?"
+- Interview mein 11th question tha.|"2025 se 2026, *kya kiya?*"
+- Main bolna chahta tha:|subah 6 baje uthke jobs dekhi.
+- Hospital mein papa ke saath raha.|Tuition padhaya.|Raat ko *SQL seekha.*
+- Par resume mein likha tha:|2025 - 2026 ________
+- Is baar maine khaali jagah|*bhar di.* Sach se.|"Family ki responsibility. Saath mein 2 projects."
+- Unhone sir hilaya|aur bole, "SQL wala project|dikhaiye."
+end: Gap chhupane se *shak* hota hai. Batane se *baat* hoti hai.
+cap: Gap khaali nahi hota. Bas likha nahi hota.
+ask: Tumne apne gap mein kya kiya? Ek line.
+=== say | Referral maangna
+cover: Referral *aise*|mat maango
+sub: Stranger ko kaam mat do. Kaam aasaan karo.
+- Hi sir, please refer me. => Hi Amit, I'm applying for *Job ID 5521* at your company.
+- Any vacancy for fresher? => This QA role matches my *Selenium project*.
+- Please sir, it's urgent. => I've attached my resume and the job link.
+- Check my profile once. => Two lines you can paste: *skills + project*.
+- Sir??? Hello??? => No worries if you can't. Thanks for reading.
+end: Referral *favour* nahi, 30 second ka kaam hona chahiye.
+cap: "Sir please refer me" ka blue tick sabko mila hai.
+ask: Is template ko save karo. Kal kisko bhejoge?
+=== tweet | 0 reply kyun
+cover: 100 applications, 0 reply. Problem *tum nahi* ho. Shayad ye 5 cheezein hain:
+- Sabko ek hi resume :: Java role aur data role ko same PDF gaya. Dono ko laga ye *mere liye nahi* hai.
+- Late apply :: Purani post pe hazaron log ho chuke. Nayi jobs pe pehle din apply karo.
+- Eligibility miss :: Batch, branch, percentage. Ek bhi match nahi toh system aage nahi bhejta.
+- Easy Apply ki aadat :: Jo sabse aasaan hai, wahi sabse bheed wala hai. *Career page* pe bhi apply karo.
+- Follow up zero :: Apply ke baad usi team ke ek insaan ko chhota message. Bas ek.
+end: Is hafte 100 nahi. *10 dhang ki* bhejo aur fark dekho.
+cap: 100 galat darwaazon se 10 sahi behtar.
+ask: Kitni applications bhej chuke ho ab tak?
+=== guide | LinkedIn profile 20 min
+cover: LinkedIn profile|*20 minute* mein
+sub: Timer lagao. Shuru.
+- 0-3 min: Photo :: Saaf chehra, simple background, din ki roshni. Shaadi wali *crop* photo nahi.
+- 3-7 min: Headline :: "Student at XYZ" hatao. *"Java Developer | Spring Boot, SQL | 2026 grad"* likho.
+- 7-12 min: About :: 4 line. Kaun ho, kya banaya, kya seekh rahe ho, kaisa role chahiye.
+- 12-16 min: Featured :: Best project ka link aur resume. *Sabse upar* yahi dikhta hai.
+- 16-18 min: Skills :: Top 3 wahi rakho jo target job mein hain.
+- 18-20 min: Open to work :: Role aur city set karo. *Recruiters only* option bhi hota hai.
+end: Baaki log scroll karenge. Tum *20 minute* mein theek kar loge.
+cap: Headline mein "Aspiring" likha hai? Timer lagao.
+ask: Apni nayi headline comment karo.
+=== chat | Family group
+cover: *Family group* mein|job ka sawaal
+name: Sharma Parivaar 🙏
+tease: hr> Good morning 🌹
+- hr> Good morning 🌹 / hr> Rahul beta job lagi? / n> 43 log ne dekha
+- me> Process mein hai uncle / hr> Mera beta toh Dubai mein hai / n> Kisi ne *pucha nahi* tha
+- hr> Government ki tayyari karo beta / hr> Bank ka form bhara? / hr> 🌹🌹 / me> 🙏
+- n> Dadi ne pehli baar type kiya / hr> Rahul ko pareshan mat karo / n> Group mein *sannata*
+- hr> Beta tu khana kha le / me> Haan dadi ❤️
+end: Har group mein ek *dadi* honi chahiye.
+cap: Good morning ke phool ke saath kaanta free.
+ask: Tumhare group mein sabse zyada sawaal kaun puchta hai?
+=== story | Sharma ji ka beta
+cover: Sharma ji ka beta|bhi *rota hai*
+- Har shaadi mein ek hi naam.|"Sharma ji ka beta *12 LPA* pe hai."
+- Main plate leke|kone mein khada ho jata tha.
+- Ek din wahi mila. Terrace pe.|Akela.
+- Bola, "8 mahine se neend nahi aati.|Ghar pe *bol nahi sakta.*|Sab proud hain na."
+- Us raat usne mujhse|mera resume manga.|Maine usse uski *neend.*
+- Ab shaadiyon mein|dono ek hi plate se khate hain.
+end: Comparison karne wale *dono ki* kahani nahi jaante.
+cap: Jiska example milta hai, usse koi nahi puchta wo kaisa hai.
+ask: Tumhare ghar ka "Sharma ji ka beta" kaun hai?
+=== say | Why should we hire you
+cover: "Why should|we *hire you?*"
+sub: Adjective nahi, proof do.
+- Because I am hardworking. => I built the *exact thing* your job post asks for.
+- I am a quick learner. => I learnt React in a month and shipped *2 pages*.
+- I am a team player. => I led 4 people in our final year project.
+- I need a chance, sir. => I can start with testing and *grow into* development.
+- I am better than others. => I can't speak for others. Here's *what I've done*.
+end: Har adjective ke peeche ek *example* lagao.
+cap: Hardworking sab hain. Proof kam logon ke paas hai.
+ask: Apna ek proof likho. Ek line.
+=== tweet | HR kya dekhta hai
+cover: Resume khulte hi aankh *kahan jaati hai?* Is order mein:
+- Role aur naam :: "Data Analyst" likha hai ya sirf "Resume"? Pehla sawaal: ye *kis job* ke liye hai?
+- Batch aur degree :: Eligible hai ya nahi. Isliye passing year chhupao mat, saaf likho.
+- Skills :: Job post wale shabd dikh rahe hain? "JS" aur "JavaScript" mein se job post wala likho.
+- Project ya internship :: Kya banaya aur kisne use kiya. Yahan ruke toh *tum andar ho.*
+- Contact :: Phone aur email chalta ho. coolboy_rockstar@ wala email *college ke saath* chhod do.
+end: Apna resume kholo. *10 second* dekho. Kya dikha?
+cap: Resume padha baad mein jata hai, dekha pehle jata hai.
+ask: Tumhara pehla email ID kya tha? Sharam mat karo.
+=== guide | STAR method
+cover: "Tell me about a time|when..." ka *jawab*
+sub: STAR method, bina kitaabi language ke.
+- S: Scene kya tha? :: "Final year project, *10 din bache* the, ek member chala gaya." Do line. Bas.
+- T: Tumhara kaam kya tha? :: "Login wala part mere paas aa gaya, jo *mujhe aata nahi tha.*"
+- A: Tumne kya kiya? :: Sabse zyada time yahin. "Do din seekha, chhota version banaya, roz team ko dikhaya."
+- R: Hua kya? :: "Time pe submit hua. Aur mujhe *authentication* aa gaya."
+- Sabse badi galti :: "Hum ne kiya, hum ne socha..." Panel *tumhe* hire kar raha hai. *"Maine"* bolo.
+- Taiyari :: 3 kahaniyan likho: mushkil, jhagda, galti. *15 questions* inhi se cover.
+end: Kahani chhoti. *Tumhara hissa* bada.
+cap: "Tell me about a time" sunte hi dimaag blank? Save this.
+ask: Tumhari "mushkil" wali kahani kya hai? 2 line.
+=== chat | HR ghosting
+cover: HR ka *last seen*|aur meri umeed
+name: HR Priya
+tease: hr> We'll get back to you soon
+- hr> You did well! We'll get back to you soon 🙂 / me> Thank you so much! / n> Din 1: *mithai ka plan*
+- n> Din 4 / me> Hi, any update on the role? / n> ✓✓
+- n> Din 9 / n> HR Priya: *online* / me> (type kiya, delete kiya, type kiya, delete kiya)
+- n> Din 12 / me> Hi Priya, maine ek aur offer pe *Friday* tak jawab dena hai. Kya aapki taraf se timeline mil sakti hai?
+- hr> Hi! Sorry for the delay. Let me check today. / n> Saaf sawaal. *Saaf jawab.*
+- n> Offer sach mein ho tabhi likhna. Warna bas *timeline* pucho
+end: Wait karo, par *ruk ke* mat baitho. Apply chalu rakho.
+cap: "We'll get back to you" duniya ki sabse lambi line hai.
+ask: Sabse lamba HR ghosting kitne din ka?
+=== story | Laptop EMI
+cover: Laptop ki EMI|*papa* bhar rahe the
+- "Coding ke liye chahiye."|Papa ne ek minute socha.|"Theek hai."
+- Maine do hafte code kiya.|Phir teen mahine|*series dekhi.*
+- Ek din drawer mein papa ka chashma dikha.|Tape laga hua.
+- "Naya kyun nahi liya?"|"Agle mahine. Abhi *EMI hai.*"
+- Us raat laptop khola.|Netflix nahi.|*Ek adhoora project.*
+- Aaj EMI main bharta hoon.|Unke chashme ki.|Wo mana karte hain. Main *sunta nahi.*
+end: Ghar mein dekho. Kiska *"agle mahine"* tumhare liye ruka hua hai?
+cap: Kisi ka tuta chashma, kisi ka course.
+ask: Kisne tumhare liye kuch chhoda hai?
+=== say | Resume lines
+cover: Resume mein ye|likhna *band karo*
+sub: Same kaam, dusre shabd.
+- Good knowledge of Java. => Built a *library app* in Java and MySQL.
+- Responsible for social media. => Posted *4 times a week* for the college fest page.
+- Did a project on machine learning. => Predicted house prices with Python, *explained the errors*.
+- Hardworking and punctual. => Balanced part-time tuition with *a full degree*.
+- Computer: MS Office, Internet. => Excel: *pivot tables, VLOOKUP*, charts.
+end: "Knowledge of" hatao. *"Built, led, fixed, made"* lagao.
+cap: "Good knowledge of" resume ka sabse khaali phrase hai.
+ask: Apni ek purani line bhejo, comment mein theek karte hain.
+=== tweet | Salary slip samjho
+cover: Offer letter mein *6 LPA* likha hai. Account mein 50,000 kyun nahi aate?
+- CTC poora kharcha hai :: Company tumpe saal mein kitna kharch karegi. Tumhe kitna milega, wo alag number hai.
+- PF :: Tumhara hissa salary se kat-ta hai. Kai offers mein company ka hissa bhi *CTC ke andar* gina hota hai.
+- Gratuity :: CTC mein dikhti hai, har mahine nahi milti. Uske apne rules hain.
+- Variable :: Performance pe depend karta hai. Pucho: *kab* milta hai aur pichhle saal kitna mila?
+- Joining bonus :: Ek baar milta hai. Jaldi chhoda toh wapas dena pad sakta hai. Letter padho.
+end: HR se ek hi sawaal: *"Monthly in-hand kitna hoga?"*
+cap: LPA dekh ke khush, slip dekh ke chup.
+ask: Pehli slip dekh ke tumhara reaction?
+=== guide | Job seeker ke haq
+cover: Job dhoondhte waqt|ye *5 baatein*|yaad rakhna
+sub: Naukri maang rahe ho, bheekh nahi.
+- Paise maange toh ruko :: Registration, laptop deposit, training fee. Asli company job dene ke *paise nahi leti.*
+- Original documents mat do :: Verification ke liye dikhana alag baat hai. Kisi ke paas original marksheet chhodna alag.
+- Offer likhit mein lo :: Phone pe "selected ho" offer nahi hota. Role, salary, joining date, sab letter mein.
+- Bond padhke sign karo :: Kitne mahine, kitna amount, kis condition pe. Samajh na aaye toh sign se pehle *pucho.*
+- Sochne ka time maango :: "Aaj hi confirm karo" pressure hai. Ek din maangna bilkul normal hai.
+end: Izzat se *na bolna* bhi tumhara haq hai.
+cap: Republic Day pe ek reminder: job seeker ke bhi haq hote hain.
+ask: Kabhi kisi ne job ke liye paise maange?
+=== chat | Dost vs job
+cover: Dost: "*bhai job|lag gayi*"
+name: Aman (hostel)
+tease: hr> Bhai
+- hr> Bhai / hr> Lag gayi 🎉 / me> KYA BAAT HAI!!! PARTY!!!
+- n> Phone rakha. *2 minute chup.* / n> Khushi bhi thi. Kuch aur bhi tha.
+- hr> Tu theek hai? / me> Haan bhai obviously 😂 / hr> Tu theek nahi hai
+- me> Khush hoon tere liye. Bas thoda apne liye *dukhi* hoon. / hr> Dono allowed hai bhai
+- hr> Kal se roz 9 baje call. Tere mock interview main lunga. / me> Tu naukri kar / hr> *Tu bhi karega*
+end: Jalan aur khushi *ek saath* ho sakti hai. Tum bure nahi ho.
+cap: Ye feeling sabko aati hai, bolta koi nahi.
+ask: Apne "Aman" ko bhejo.
+=== story | Hindi medium
+cover: "Sir, *Hindi mein*|bol sakta hoon?"
+- GD room. 12 log.|Sab angrezi mein|bina ruke bol rahe the.
+- Mujhe jawab aata tha.|Par sentence dimaag mein|*translate* ho raha tha.
+- GD khatam.|Main ek shabd nahi bola.
+- Uske baad ek rule banaya.|Roz sheeshe ke saamne|*5 minute English.* Galat hi sahi.
+- 60 din baad next GD.|Grammar galat thi.|Point *sahi* tha.
+- Naam list mein tha.|Panel ne bola,|"you were *clear.*"
+end: English perfect nahi chahiye. *Clear* chahiye.
+cap: Hindi medium se ho? Ye tumhare liye.
+ask: English bolte waqt sabse zyada darr kab lagta hai?
+=== say | Phone pe HR
+cover: HR ka call|aaya. *Ab?*
+sub: Pehle 10 second mein impression ban jata hai.
+- Haan kaun? => Hello, this is Sneha. *Good morning.*
+- Kaunsi company? Maine bahut jagah apply kiya hai. => Could you please repeat the *company and role*?
+- Abhi bus mein hoon, baad mein karna. => I'm travelling. Can we speak at *4 PM*?
+- Haan haan, kabhi bhi aa jaunga. => *Thursday 11 AM* works for me.
+- Ok bye. => Thank you. Could you please *email the details*?
+end: Unknown number aaye toh: *shaant jagah, pen, muskurahat.*
+cap: Swiggy ya HR, unknown number pe voice same rakho.
+ask: HR ka call kis sabse galat jagah pe aaya tha?
+=== tweet | Introvert ke liye
+cover: Introvert ho aur interview hai? *Badalna nahi* hai. Bas ye karo:
+- Pehle 60 second ratt lo :: Shuru theek gaya toh darr aadha. Intro likho, *20 baar bolo.*
+- 3 kahaniyan tayyar rakho :: Ek mushkil, ek galti, ek jeet. Aadhe HR questions inhi se ban jaate hain.
+- Chup rehna allowed hai :: "Let me think for a moment." Ye kamzori nahi, soch lagti hai.
+- Jaldi pahuncho :: 20 minute jagah ki aadat ho jaye. Bhaagte hue gaye toh awaaz kaanpegi.
+- Ek sawaal pehle se likho :: Aakhir mein "any questions?" pe dimaag khaali nahi hoga.
+end: Zor se bolne wala nahi, *saaf bolne wala* select hota hai.
+cap: Introverts, ye post chup chaap save kar lo.
+ask: Introvert ho ya extrovert? Ek emoji mein.
+=== guide | Excel for job
+cover: Excel ki *6 cheezein*|jo job mein sach mein|kaam aati hain
+sub: "MS Office: Good" likhne se pehle ye aana chahiye.
+- XLOOKUP / VLOOKUP :: Ek sheet ka data dusri mein laana. Analyst interviews ka *favourite* question.
+- Pivot table :: 10,000 rows ka summary 5 click mein. Formula nahi chahiye.
+- IF aur COUNTIF :: "Pass ya fail", "kitne Pune se hain". Roz ka kaam.
+- Remove duplicates + Trim :: Asli data ganda hota hai. *Saaf karna* aadha kaam hai.
+- Filter, sort, freeze :: Chhota lagta hai. Jo nahi jaanta, wo *turant dikhta hai.*
+- Ek achha chart :: Ek chart, ek baat. *3D pie chart* kabhi nahi.
+end: Apne ghar ke *kharche ki sheet* pe practice karo.
+cap: Excel aata hai? Pivot table bana ke dikhao.
+ask: 6 mein se kitne aate hain?
+=== chat | Offer comparison
+cover: *Do offers.*|Ek dimaag.
+name: Didi
+tease: me> Didi, do offers hain 😭
+- me> Didi do offers hain. A: zyada paisa. B: achha kaam. / hr> Pehle dono ka *in-hand* bata
+- me> A mein 4 LPA variable hai... / hr> Matlab pakka nahi hai. Fixed compare kar.
+- hr> City? / me> A Bangalore, B ghar ke paas / hr> Rent aur khana minus kar. *Ab bol.*
+- me> Oh. Lagbhag barabar 😶 / hr> Bond? Notice? / me> A mein 2 saal ka bond
+- hr> Ek saal baad kahan zyada seekha hoga? / me> B. / hr> Toh mujhse kyun puch raha hai 😄
+end: *Fixed, city, bond, seekhna.* Isi order mein compare karo.
+cap: Do offers wali problem sabko mile. Ameen.
+ask: Paisa ya seekhna? Pehli job mein kya chuna?
+=== story | Seen
+cover: 47 logon ko|message. *46 seen.*
+- "Hi sir, please refer me."|Copy. Paste. *47 baar.*
+- Blue ticks aate rahe.|Reply nahi.
+- Ek ne likha:|"Kis role ke liye? Tumne|*likha hi nahi.*"
+- Gussa aaya.|Phir apna message dobara padha.|Wo sahi tha.
+- Naya message: role ka naam,|job link, 2 line mein kyun fit,|resume. *Aur ek exit.*
+- Is baar 10 logon ko bheja.|*3 ne* jawab diya.
+end: Log rude nahi hote. Bas tumhara message *unka kaam badha* deta hai.
+cap: 46 seen. 1 reply. Usi ek ne sab sikhaya.
+ask: Tumhara referral message kaisa hota hai?
+=== say | Naukri chhodne ka reason
+cover: "Job *kyun*|chhodi?"
+sub: Sach bolo. Par poora gussa nahi.
+- Manager bahut toxic tha. => I'm looking for a team where I can *learn more*.
+- Salary bahut kam thi. => I'm ready for a role with *more responsibility*.
+- Kaam bahut boring tha. => My work was support. I want to move to *development*.
+- Company hi bekaar thi. => I learnt a lot there. The *next step* wasn't available.
+- Bas aise hi. => It was a planned break to *build my skills*.
+end: Purani company ki burai sunke nayi company *apna number* sochti hai.
+cap: Toxic manager ki kahani dosto ke liye bachao.
+ask: Asli reason kya tha? Yahan bol sakte ho.
+=== tweet | Free project ideas
+cover: "Project kya banau?" Ye *6 ideas* copy karo, apne naam se banao:
+- Kharcha tracker :: Hostel ke mahine ka hisaab. Excel mein bhi chalega, app mein bhi.
+- Attendance calculator :: "75% ke liye kitni class?" Poora college *use karega.*
+- Job tracker :: Kahan apply kiya, kab, kya hua. Khud ke kaam ka project sabse achha explain hota hai.
+- Mess menu poll :: Aaj ka khana kaisa tha? Do hafte ka data, ek chart, ek kahani.
+- Resume keyword checker :: Job post aur resume ke words milao. *Python ke 50 line.*
+- Shop ka stock sheet :: Mohalle ki dukaan ke liye. Asli user, asli feedback.
+end: Chhota banao, par *poora* banao.
+cap: Netflix clone 4 lakh log bana chuke. Mess menu poll koi nahi.
+ask: Kaunsa number banaoge? 1 se 6.
+=== guide | SQL 7 din
+cover: *7 din* mein|SQL interview|ke layak
+sub: Roz 45 minute. Laptop, chai, bas.
+- Din 1-2 :: SELECT, WHERE, ORDER BY, LIMIT. *Ek table, 20 queries.*
+- Din 3 :: GROUP BY, COUNT, SUM, HAVING. WHERE aur HAVING ka fark zaroor puchte hain.
+- Din 4-5 :: JOINs. INNER aur LEFT pehle. *Kaagaz pe* do table bana ke match karo.
+- Din 6 :: Subquery aur duplicate dhoondhna. "Second highest salary" wala *classic* bhi.
+- Din 7 :: Kisi dost ko samjhao. Jahan atke, wahi phir padho.
+- Kahan karein? :: SQLBolt aur Kaggle Learn, dono free. Phir *apna* chhota database banao.
+end: Aaj *Din 1.* Kal wala excuse nahi.
+cap: "Second highest salary" bina SQL interview adhoora hai.
+ask: Kaunse din se darr lag raha hai?
+=== chat | Manager on Sunday
+cover: *Sunday.* 9:12 PM.|Manager is typing
+name: Manager
+tease: hr> Hi, quick thing
+- hr> Hi, quick thing / n> *Quick thing* kabhi quick nahi hota
+- hr> Can you send the report tonight? / n> Option 1 / me> Yes sir 😢 / n> Sunday gaya
+- n> Option 2 / me> Hi! Kya ye kal ki meeting ke liye hai? Subah *10 baje se pehle* bhej doon? / hr> Yes, 10 is fine
+- n> 10 mein se kai baar wo bas *bhool na jaye* isliye likhte hain
+- n> Sach mein urgent ho / hr> Client call at 8 AM / me> Samajh gaya. Main numbers bhej deta hoon, *formatting* kal.
+end: Na bolna zaroori nahi. *Kab* bolna zaroori hai.
+cap: "Quick thing" do shabd ka horror movie hai.
+ask: Tum Sunday ko reply karte ho?
+=== story | Purani company ID
+cover: Mummy ne mera|*ID card* dhoya nahi
+- Pehli job. Startup.|Paanch log, ek kamra.
+- Mummy ne lanyard dekha|aur bola, "isko *alag dhona.*"
+- 7 mahine baad company band.|Main ghar pe kisi ko|*bata nahi paya.*
+- Roz tayyar hota.|Library jata. Laptop kholta.|Shaam 6 baje lautta.
+- Ek din tiffin ke saath|chitthi thi: "library mein AC hai na?|*Aaram se dhoondhna.*"
+- Wo ID card aaj bhi|almaari mein hai.|*Dhula hua.* Press kiya hua.
+end: Tum jinse chhupa rahe ho, wo tumhare liye *tiffin* bana rahe hain.
+cap: Layoff bhi hota hai. Startup mein bhi. Sharam ki baat nahi hai.
+ask: Kya tumne kabhi ghar pe job ki baat chhupayi hai?
+=== say | Office ka pehla hafta
+cover: Office ka pehla|hafta. Ye *mat bolna*
+sub: Dar sabko lagta hai. Bolne ka tareeka hai.
+- Mujhe kuch samajh nahi aaya. => I got the first part. Can you explain *step two* again?
+- Ho jayega sir. => I'll finish it by *Thursday evening*.
+- Mera kaam ho gaya, ab kya? => This is done. Should I *test it* or pick the next one?
+- Ye mera kaam nahi hai. => I can help. Which one should I *do first*?
+- Sorry sorry sorry. => My mistake. I've *fixed it*. Here's what changed.
+end: Naye ho, sab jaante hain. *Chup mat raho.*
+cap: "Ho jayega" sabse khatarnak do shabd hain.
+ask: Pehle din sabse awkward kya hua tha?
+=== tweet | Ghar pe job search
+cover: Ghar baithke job dhoondhna *kyun itna mushkil* lagta hai:
+- Koi office time nahi :: Isliye guilt 24 ghante ka hota hai. Fix: *11 se 1 job kaam*, uske baad band.
+- Sab dekh rahe hain :: "Phone pe laga rehta hai." Fix: Sunday ko 5 minute batao kya kiya. Sawaal kam honge.
+- Progress dikhta nahi :: Fix: sheet banao. Applied, reply, interview. Number *hausla* dete hain.
+- Dost busy ho gaye :: Fix: ek job-search partner. Roz raat ek message: aaj kya kiya?
+- Khud se comparison :: Fix: LinkedIn kholo toh kaam ke liye. *10 minute. Band.*
+end: Tum khaali nahi baithe ho. *Kaam dhoondhna bhi kaam hai.*
+cap: Jo ghar pe hai aur dhoondh raha hai, ye uske liye.
+ask: Tumhara sabse mushkil time kaunsa hota hai, subah ya raat?
+=== guide | Aptitude plan
+cover: Aptitude se|*bhaagna band*
+sub: Zyada tests ka pehla round yahi hota hai.
+- 4 topic pehle :: Percentages, ratio, time and work, speed-distance. *Baaki* baad mein.
+- Reasoning mein 3 :: Number series, coding-decoding, blood relations. Roz 5-5.
+- Timer ke saath :: Ek question, ek minute. Nahi hua toh *chhodo, aage badho.*
+- Galti ki copy :: Jo galat hua, wo ek copy mein. Exam se pehle *bas wahi* padhni hai.
+- English mat bhoolo :: Roz ek article padho. Reading aur grammar dono theek hote hain.
+- Pattern check karo :: Negative marking hai ya nahi, sections kitne. *Official* page se dekho.
+end: Roz *20 question.* Mahine mein 600.
+cap: Coding mein topper, aptitude mein out. Dukh samajhte hain.
+ask: Sabse zyada kaunsa topic satata hai?
+=== chat | Interview nervous
+cover: "Bhai kal|*interview hai* 😰"
+name: Rohit bhai
+tease: me> Bhai darr lag raha hai
+- me> Bhai kal interview hai. Kuch yaad nahi aa raha. / hr> Apna project bata, *2 line* mein
+- me> Hostel ke kharche track karta hai. 30 log use karte hain. / hr> Dekha? *Yaad hai.*
+- me> Agar kuch nahi aaya toh? / hr> Bol dena "I'd start by..." aur soch zor se
+- hr> Kapde nikaal liye? Link check kiya? / me> Haan / hr> Phone charge pe laga aur *so ja*
+- n> Agle din 4 PM / me> Bhai. Ek question nahi aaya. / hr> Aur? / me> *Baaki sab aa gaya* 😭
+end: Har nervous insaan ko ek *Rohit bhai* chahiye. Tum ban jao.
+cap: Kal kisi ka interview hai. Usko ye bhejo.
+ask: Tumhara Rohit bhai kaun hai?
+=== story | Waiting room
+cover: Interview se|pehle ke *9 minute*
+- Waiting room.|Aath log. Aath folders.|*Zero awaaz.*
+- Saamne wale ke shoes naye the.|Mere bhai ke.|Ek number *bade.*
+- Maine socha, yahan sab|mujhse better hain.
+- Tabhi usne dheere se pucha,|"bhai, *pen hai?*"
+- Uske haath kaanp rahe the.|Mere bhi.|Hum dono *hans diye.*
+- Interview yaad nahi.|Wo hansi yaad hai.
+end: Us room mein koi confident nahi hota. *Sab acting kar rahe hote hain.*
+cap: Agli baar waiting room mein bagal wale se baat kar lena.
+ask: Interview se pehle tumhare haath kaanpte hain?
+=== say | Salary negotiation
+cover: Salary ki baat|*darr ke* mat karo
+sub: Puchna rude nahi hai. Chup rehna mehenga hai.
+- Jo aap theek samjho. => What is the *budget* for this role?
+- Mujhe zyada chahiye. => Based on this role and city, I was expecting *X*.
+- Dost ko zyada mil raha hai. => I can handle *A and B* from day one.
+- Final hai kya? Kuch ho sakta hai? => Is there flexibility on the *fixed part*?
+- Ok, accept hai. (turant) => Thank you. May I confirm *by tomorrow*?
+end: Zyada se zyada kya hoga? *"No."* Offer phir bhi tumhara hai.
+cap: Freshers ke paas room kam hota hai, par puchne ka haq poora.
+ask: Tumne kabhi negotiate kiya hai? Kya hua?
+=== tweet | ChatGPT aur resume
+cover: ChatGPT se resume banwaya? Ye *5 galtiyan* pakdi jaati hain:
+- "Spearheaded" :: Second year ke project mein kisi ne kuch spearhead nahi kiya. *"Built"* likho.
+- Jhoothe numbers :: "Improved efficiency by 40%." Kiska? Kaise? Pehla hi follow-up question.
+- Skills jo aati nahi :: Usne Kubernetes jod diya. Interviewer *wahi se* shuru karega.
+- Sabka same summary :: "Results-driven professional..." Isse achha apni simple English.
+- [Company Name] :: Bracket bhejne se pehle bharo. Haan, log bhej dete hain.
+end: AI se *check* karao. Likho khud.
+cap: "Results-driven professional with a passion for..." bas karo yaar.
+ask: AI ne tumhare resume mein sabse ajeeb kya likha?
+=== guide | Interview ke liye sawaal
+cover: "Any questions|*for us?*"
+sub: "No sir" ki jagah ye pucho.
+- Pehla mahina :: "What would my *first month* look like?"|Kaam ka asli andaaza lagta hai.
+- Seekhna :: "How does the team *train* new joiners?"
+- Achha kaam kya hai :: "What makes someone *do well* in this role?"
+- Team :: "Who would I be working with *every day?*"
+- Next step :: "When can I expect to *hear back?*"|Ye toh hamesha pucho.
+- Ye abhi mat pucho :: "Chhutti kitni?" "WFH?" Offer ke baad *poora haq* hai puchne ka.
+end: Do chuno. *Zor se* practice karo.
+cap: Interview ka aakhri 1 minute sab waste karte hain.
+ask: Tum aakhir mein kya puchte ho?
+=== chat | Resume roast
+cover: Senior ne mera|*resume roast* kiya
+name: Neha didi
+tease: hr> Ye kya hai 😭
+- me> Didi resume dekh lo please / hr> 3 page?? Tu fresher hai ya *CEO?*
+- hr> "Hobbies: listening music" / me> Hata doon? / hr> Kal hi hata dena tha
+- hr> "Hardworking, honest, punctual". Ye resume hai ya *shaadi ka biodata?* / me> 💀
+- hr> Project kahan hai? / me> Page 3 pe / hr> WAHI TOH DEKHNA THA. Upar la.
+- me> Final bhej raha hoon. 1 page. / hr> Ab ye *resume* hai. Ja, apply kar.
+end: Roast se pehle: 3 page. Roast ke baad: *1 page, project upar.*
+cap: Pyaar se di hui gaali, sabse achha feedback.
+ask: Tumhare resume mein bhi "listening music" hai?
+=== story | 11:59 PM
+cover: Form ki last date|*aaj* thi
+- 11:41 PM.|"Kal kar lunga" wala form.|*Aaj last date.*
+- 11:46. Photo 50 KB se kam.|Meri 52 KB.
+- 11:52. OTP nahi aaya.|Phir ek saath *teen* aaye.
+- 11:58. Submit.|Site ghoomti rahi.|Ghoomti rahi.
+- 12:01.|*"Applications are closed."*
+- Agle form ka reminder|maine us raat lagaya.|Last date se *3 din pehle* ka.
+end: Phone uthao. Agli last date ka reminder *abhi* lagao.
+cap: Mehnat ki kami nahi thi. 3 minute ki thi.
+ask: Tumne kaunsa form aakhri minute pe bhara tha?
+=== say | LinkedIn message
+cover: LinkedIn pe|*"Hi"* mat bhejo
+sub: "Hi" ke baad tumhara wait koi nahi karta.
+- Hi => Hi Kavya, your post on *testing interviews* helped me.
+- Can we connect? => I'm a fresher in QA. I'd like to *follow your work*.
+- Give me job. => What *one skill* should a QA fresher learn first?
+- You didn't reply. => Sharing a quick update: I tried your tip, *it worked*.
+- Thanks. => Thank you. I'll tell you *how the interview goes*.
+end: Connection request nahi, *conversation* bhejo.
+cap: Inbox mein pada akela "Hi" sabse udaas message hota hai.
+ask: Tumhare LinkedIn inbox mein kitne "Hi" pade hain?
+=== tweet | Notice period aur bond
+cover: Offer letter sign karne se pehle ye *5 lines* dhoondho:
+- Notice period :: 30, 60 ya 90 din. Ye tumhari *agli* job pe asar daalta hai.
+- Bond ya service agreement :: Kitne mahine rukna hai? Chhoda toh kitna? Likhit mein lo.
+- Probation :: Pehle kuch mahine ke rules alag ho sakte hain: leave, notice, confirmation.
+- Location aur shift :: "Anywhere in India" likha hai toh *anywhere* ka matlab anywhere hai.
+- Joining date :: Tareekh likhi hai ya "will be informed"? Dusra wala ho toh *dhoondhna mat roko.*
+end: Samajh na aaye toh HR se mail pe pucho. *Mail proof hai.*
+cap: Terms and conditions wahi hain jahan sab scroll karte hain.
+ask: Tumhare offer ka notice period kitna tha?
+=== guide | Job tracker sheet
+cover: Ek *sheet* jo|job search bacha legi
+sub: "Kahan apply kiya tha?" ka jawab.
+- Columns banao :: Company, role, link, date, kisse baat hui, status. *6 column.* Bas.
+- Link save karo :: Job post hat jaati hai. Description ka *screenshot* bhi rakho, interview mein kaam aayega.
+- Resume version likho :: "Java_v2" ya "Data_v1". Pata chalega *kaunsa resume* chal raha hai.
+- Follow up date :: Apply ke 5 working days baad. Sheet mein likho, dimaag mein nahi.
+- Har Sunday dekho :: 20 apply, 0 reply? *Resume badlo.* Interview aa rahe, offer nahi? *Practice badlo.*
+end: Google Sheets kholo. *5 minute* lagenge.
+cap: HR ka call aaya aur yaad nahi kis job ka hai? Been there.
+ask: Tum track karte ho ya bhagwan bharose?
+=== chat | Background check
+cover: HR: "Your *documents*|don't match"
+name: HR
+tease: hr> We found a mismatch
+- hr> We found a mismatch in your documents / me> 😨 Kya hua?
+- hr> Resume says 72%. Marksheet says 68.4%. / me> Wo round off kiya tha... / n> Round off *itna nahi* hota
+- hr> Employment dates bhi alag hain / me> Do mahine ka gap tha, socha koi nahi dekhega / n> *Dekhte hain.*
+- n> Agar galti ho gayi hai / me> Sorry, resume mein galti hai. Sahi details aur documents abhi bhej raha hoon.
+- n> Background check mein dekha ja sakta hai: *degree, marks, dates, purani company*
+end: 68.4 likhna 72 *samjhane* se aasaan hai.
+cap: Chhota jhooth, bada mail.
+ask: Resume mein sabse common jhooth kya hota hai?
+=== story | Bhai ki shaadi
+cover: Bhai ki shaadi,|aur main *form bhar*|raha tha
+- Haldi chal rahi thi.|Main terrace pe|network dhoondh raha tha.
+- "Aptitude test link|*24 hours* valid."|Baraat 5 ghante baad thi.
+- Generator ke paas baithke|time and work solve kiya.|DJ pe wahi gaana *teesri baar.*
+- Bhai upar aaya. Sehra pehne.|Bola, "kitne bache?"|"Aath questions."
+- Wo wahi khada raha.|Sabko bola,|"dulha *phone pe* hai."
+- Test clear hua.|Album mein main kam hoon.|*Par usme bhai hai.*
+end: Kisi ne tumhare liye *baraat rok* rakhi hai. Test de do.
+cap: Dulha phone pe nahi tha. Bhai ke paas tha.
+ask: Us bhai/behen ko bhej do jo tumhare liye khada raha.
+=== say | 5 saal baad
+cover: "Where do you|see yourself in|*5 years?*"
+sub: Astrologer nahi puch raha. HR hai.
+- In your chair, sir. => Handling projects *on my own*.
+- I don't know. => Strong in *one skill*, helping new joiners.
+- Settled abroad. => Working on *bigger systems* than today.
+- Doing MBA. => First 2 years, I want to be *really good* at this role.
+- Married. => Known in the team as the person for *data*.
+end: Unhe plan nahi, *direction* dekhni hai.
+cap: "In your chair" sunke koi nahi hansta.
+ask: Mazaak mein: 5 saal baad kahan hoge?
+=== tweet | Non-IT walon ke liye
+cover: Coding nahi aati? Ye *6 roles* freshers bina code ke bhi kar sakte hain:
+- Business / Data support :: Excel achha hai toh shuruaat ho sakti hai. SQL baad mein seekh lena.
+- Manual testing :: App todna aur saaf likhna ki *kaise toota.*
+- Technical support :: Problem samajhna, shaanti se samjhana. Communication yahan *skill* hai.
+- HR / Recruitment :: Resumes, calls, scheduling. Log pasand hain toh dekho.
+- Digital marketing :: Ek page khud grow karke dikhao. Wahi *resume* hai.
+- Operations :: Process, sheets, follow up. Har company mein hota hai, charcha kam hoti hai.
+end: "IT mein job" ka matlab *sirf coding* nahi hai.
+cap: Coding nahi aati, isliye career khatam? Bilkul nahi.
+ask: Tumhara background kya hai? Role hum suggest karenge.
+=== guide | GitHub fresher
+cover: GitHub *khaali* hai?|Aise theek karo
+sub: Green squares nahi, saaf kaam dikhna chahiye.
+- 2 repo pin karo :: Best wale. Baaki 14 "test123" ko *private* kar do.
+- README likho :: Kya hai, kaise chalana hai, ek screenshot. Bina README ka project *band dukaan* hai.
+- Naam theek karo :: "project-final-new" nahi. "hostel-expense-tracker".
+- Password mat daalo :: API key ya password code mein mat chhodo. *Public* hai sab.
+- Profile line :: Naam, role, email. Aur ek line: kya seekh rahe ho.
+- Copy kiya toh batao :: Tutorial se banaya hai? Likh do, aur bolo *tumne kya joda.*
+end: Aaj ek repo ka *README* likho.
+cap: Interviewer link kholta hai. Kabhi kabhi sach mein.
+ask: Apna best repo comment mein daalo.
+=== chat | Mummy ka tech support
+cover: Mummy: "tu *karta|kya hai?*"
+name: Mummy
+tease: hr> Beta tu karta kya hai
+- hr> Beta padosan puch rahi thi tu karta kya hai / me> Software testing mummy / hr> Matlab?
+- me> App mein galti dhoondhta hoon / hr> Achha. *Papa wala kaam*
+- hr> Paise milte hain galti dhoondhne ke? / me> Haan 😄 / hr> Mujhe toh 25 saal se free mein karwa rahe ho
+- hr> Mera WhatsApp theek kar de phir / me> Mummy wo alag hota hai / hr> *Computer wala hai ya nahi?*
+- hr> Maine padosan ko bol diya / me> Kya? / hr> *Mera beta computer theek karta hai* / me> Haan mummy ❤️
+end: Job title unke liye nahi hota. *Garv* hota hai.
+cap: Har IT wala ghar ka printer engineer bhi hai.
+ask: Mummy tumhare kaam ko kya bolti hain?
+=== story | Rejection mail
+cover: "We regret|to *inform* you"
+- Ab main poora mail|nahi padhta.|"Unfortunately" *dhoondhta* hoon.
+- Pehla rejection: roya.|Paanchva: gussa.|Bisva: *chai banayi.*
+- Ek din ek mail ka jawab de diya.|"Thank you. Kya improve karun?"
+- Umeed nahi thi.|Do din baad reply aaya.|*Teen line.*
+- "Projects achhe hain.|Explain karte waqt|*result pehle* bataiye."
+- Agle interview mein|maine wahi kiya.
+end: Rejection ka jawab bhi *diya ja sakta hai.*
+cap: Har mail ka reply nahi aata. Ek kaafi hota hai.
+ask: Tumhara rejection number kitna hai? Garv se likho.
+=== say | Group discussion
+cover: GD mein|*chillana* nahi hai
+sub: Machhli bazaar mein bhi sunne wala jeetta hai.
+- I will start! I will start! => Let me start with *what the topic means*.
+- No, you are wrong. => I see it a bit *differently*.
+- (sirf chup) => I'd like to add *one point* to that.
+- Same point jo unhone bola. => Building on Riya's point, *here's an example*.
+- Time over, bas. => So we agreed on *two things*...
+end: GD mein 3 baar bolo. *Kaam ka* bolo.
+cap: Sabse zyada bolne wala aur select hone wala, aksar alag log.
+ask: GD mein tum kaun ho: starter, chup, ya fighter?
+=== tweet | Interview se ek raat pehle
+cover: Kal interview hai? Aaj raat *sirf ye 6 kaam*, phir so jao:
+- Job post dobara padho :: 3 skills pe circle. Har ek ke liye *apna ek example.*
+- Company 10 minute :: Kya bechte hain, kise bechte hain. Itna kaafi hai.
+- Apna resume padho :: Haan, apna hi. Har line pe "ye kya hai?" pucha ja sakta hai.
+- Intro 5 baar bolo :: Mann mein nahi, *awaaz* mein.
+- Kapde, charger, documents :: Abhi. Subah kuch nahi milta, ye rule hai.
+- Location ya link check :: Kitna time lagega? Link khul raha hai?
+end: Raat 2 baje ka ratta, subah *yaad nahi* rehta. So jao.
+cap: Kal jiska interview hai usko abhi bhejo.
+ask: Interview se pehle neend aati hai?
+=== guide | Spoken English
+cover: English bolne ka|*darr* aise jayega
+sub: Course nahi. Roz 15 minute.
+- Akele shuru karo :: Phone ka recorder on. *2 minute* apna din batao. Galat hi sahi.
+- Sunke dohrao :: Ek chhota video, ek line, *pause*, wahi line bolo. 10 baar.
+- 5 lines ratt lo :: Intro, project, "could you repeat that", "let me think", "thank you".
+- Translate mat karo :: Chhote sentence. "I built this. It helps students." *Perfect* se behtar.
+- Ek partner :: Roz 5 minute call, sirf English. *Hansna allowed*, rokna nahi.
+- Recording 1 rakho :: 30 din baad suno. Yahi asli *certificate* hai.
+end: Aaj *Recording 1.* Kisi ko dikhani nahi hai.
+cap: Grammar se pehle awaaz nikalni zaroori hai.
+ask: Darr kahan zyada lagta hai: phone, interview ya group?
+=== chat | Internship unpaid
+cover: "Stipend? You'll|get *exposure* 🙂"
+name: Startup Founder
+tease: hr> Great opportunity for you!
+- hr> 6 months, full time, great exposure! / me> Stipend kitna hai? / hr> Learning is the real salary 🙂
+- n> Reply se pehle pucho / me> Mentor kaun hoga? / me> Main kya *banaunga?*
+- hr> Everything! Sales, tech, design / n> 🚩 Everything = *kuch bhi*
+- me> Kya 2 mahine, din ke 4 ghante, aur likhit certificate possible hai? / hr> Let me check with the team
+- n> Theek hai agar: chhota time, asli mentor, *asli project.* / n> Na bolo agar: full time, 6 mahine, zero plan
+end: Exposure se *rent* nahi bharta.
+cap: Makaan malik exposure accept nahi karte. Humne pucha tha.
+ask: Unpaid internship: karni chahiye ya nahi?
+=== story | Kota se corporate
+cover: "Engineer bana do"|kiska *sapna* tha?
+- Class 10 ke baad|kisi ne pucha nahi.|*Bataya* gaya.
+- Chaar saal circuits padhe|jo mujhe kabhi|samajh nahi aaye.
+- Raat ko poster banata tha.|Dosto ke fest ke liye.|*Free mein.*
+- Placement cell ne pucha,|"core ya IT?"|Mere muh se nikla, *"design."*
+- Papa ek hafta chup rahe.|Phir bole, "kitna milta hai?|*Khush rahega?*"
+- Pehla poster jiske paise mile,|ghar ki deewar pe laga hai.
+end: Degree tumhara *ek* page hai. Poori kitaab nahi.
+cap: Branch change nahi hui, raasta change hua.
+ask: Tumhara plan B asal mein plan A toh nahi tha?
+=== say | Jab jawab na aata ho
+cover: Jawab nahi aata.|*Ab kya bolu?*
+sub: Panel ko pata hai ki sab nahi aata.
+- (30 second ka sannata) => Can I take a *few seconds* to think?
+- Ye syllabus mein nahi tha. => I haven't studied this. I'd *start with*...
+- Kuch bhi bana ke bol dena. => I'm not sure. My *guess* is X because...
+- I forgot, sir. => I know the idea. The *exact syntax* I'd look up.
+- Next question please. => Could you give me *a hint*?
+end: "I don't know" chalta hai. *"I don't know, but"* daudta hai.
+cap: Bluff pakda jata hai. Soch dikhti hai.
+ask: Interview ka sabse mushkil question kya tha?
+=== tweet | Internship se job
+cover: Internship mil gayi? Isko *full time* mein aise badlo:
+- Pehle din pucho :: "3 mahine baad aap kya dekh ke bologe ki ye achha intern tha?"
+- Friday update :: Har hafte 4 line: kya kiya, kya seekha, kya atka, agla kya. *Bina maange.*
+- Ek boring kaam pakdo :: Jo koi nahi karna chahta. Documentation, testing, sheet. *Log yaad rakhte hain.*
+- Numbers likhte jao :: "40 bugs report kiye." Aakhri hafte yaad nahi aayega.
+- Aakhri mahine se pehle bolo :: "Mujhe yahan full time kaam karna hai. Kya process hai?" Seedha. *Mail pe.*
+end: Mauka hota hai. Par *puchne wale* ko pehle milta hai.
+cap: Chai laane wala intern jokes mein achha lagta hai.
+ask: Internship chal rahi hai? Paid ya unpaid?
+=== guide | Walk in drive
+cover: Walk-in drive mein|*jaane se pehle*
+sub: Line lambi hogi. Tayyari chhoti rakho.
+- Asli hai ya nahi :: Company ke official page pe drive dhoondho. *Entry fee* maange toh ghar jao.
+- 5 resume print :: Do kam padte hain. Ek plastic folder, ek pen, *ek extra pen.*
+- Documents copy :: Marksheet, ID, photo. *Photocopy* do, original sirf dikhao.
+- Jaldi pahuncho :: Time se 45 minute pehle. Paani aur kuch khaane ka rakho.
+- 30 second intro :: Table pe itna hi time milta hai. Naam, degree, skill, *ek project.*
+- Contact likho :: Kisse mile, kya naam, *kab batayenge.* Bahar aate hi note karo.
+end: Usko bhejo jiske saath *line mein khade* hoge.
+cap: Extra pen wala banda line mein sabka dost ban jata hai.
+ask: Sabse lambi line kitne ghante ki thi?
+=== chat | 1st day IT
+cover: Pehla din.|*Slack pe* kya likhu?
+name: Team Lead
+tease: hr> Welcome! 👋
+- hr> Welcome to the team! 👋 / me> (15 minute se type kar raha hoon) / n> Drafts: *11*
+- me> Thank you! Happy to join. Main pehle kya padhoon? / hr> Setup doc. Atko toh batana.
+- n> 3 ghante baad. Atka hua. *Bola nahi.* / hr> Kaisa chal raha hai? / me> Sab theek! / n> Kuch theek nahi tha
+- n> Better / me> Setup step 4 pe error hai. Maine *ye do cheezein* try ki. Screenshot ye raha.
+- hr> Oh ye sabko aata hai 😅 2 minute. / n> *3 ghante vs 2 minute*
+end: 30 minute try karo. Phir *pucho.*
+cap: "Sab theek" pehle hafte ka sabse bada jhooth.
+ask: Pehle din kitni der atke rahe bina bataye?
+=== story | Chhota shehar
+cover: Bade shehar ki|*pehli raat*
+- Room 8 by 10.|Khidki se doosri khidki dikhti thi.
+- Mummy: "khana khaya?"|Main: "haan."|Haath mein *biscuit* tha.
+- Office mein sab|weekend plans bana rahe the.|Main *rent* jod raha tha.
+- Teesre hafte roommate ne|bina puche do roti|*zyada* bana di.
+- Chhatte mahine pehli baar|"ghar ja raha hoon" bolke|*room* aaya.
+- Naye ladke ne poocha,|"yahan mann lag jata hai?"|Maine do roti *zyada* bana di.
+end: Jo naya aaya hai uske liye *ek roti zyada.*
+cap: "Khana khaya?" ka jawab hamesha haan hota hai.
+ask: Ghar se sabse zyada kya miss karte ho?
+=== say | Video interview
+cover: Video interview.|Ye *mat karna*
+sub: Camera on. Fan off. Mummy ko bata do.
+- Hello? Hello? Awaaz aa rahi hai? => Good morning. Is my *audio clear*?
+- (screen se jawab padhna) => Let me *share an example* from my project.
+- Network ka issue hai sir. => If I drop, I'll *rejoin in one minute*.
+- Mummy abhi nahi! => Sorry for the noise. *Please continue.*
+- (seedha call kaat dena) => Thank you for your time. *Have a good day.*
+end: Ek din pehle dost ke saath *5 minute* ka test call karo.
+cap: Upar shirt, neeche pajama. Sab jaante hain, koi bolta nahi.
+ask: Video interview mein sabse embarrassing kya hua?
+=== tweet | Skills ka sach
+cover: Resume mein 18 skills likhi hain. Ye *test* karo:
+- "Banaya kya?" test :: Har skill ke aage ek cheez likho jo usse banayi. Khaali rahi toh *hatao.*
+- "Samjhao" test :: Chhote bhai ko 1 minute mein samjha sakte ho? Nahi toh dobara padho.
+- "Job post" test :: Target role ki 5 posts kholo. Jo skill kisi mein nahi, *neeche bhejo.*
+- "Rating" test :: 5 star ya 80% bar mat lagao. Python ka 80% kya hota hai?
+- "Darr" test :: Jis skill ka question aane se darr lagta hai, wo *padhni hai ya hatani hai.*
+end: 18 aadhi skills se *6 poori* behtar hain.
+cap: MS Paint bhi likha tha kisi ne. Hum nahi batayenge kisne.
+ask: Test ke baad kitni skills bachi?
+=== guide | Certificates
+cover: Certificate *kaam ka*|hai ya nahi?
+sub: Kharidne se pehle 5 sawaal.
+- Job posts mein likha hai? :: Target role ki 10 posts kholo. Ek mein bhi naam nahi, toh *ruko.*
+- Exam hota hai? :: Bas video dekh ke certificate? Interviewer ko bhi pata hai.
+- Kuch banega? :: Course ke end mein *project* milta hai toh behtar.
+- Free version hai? :: Kai jagah *padhna* free hota hai, certificate ka paisa lagta hai. Pehle padho.
+- 2 minute bol sakte ho? :: Certificate dikhaya toh sawaal wahi se aayega.
+- Kitne lagane hain? :: Resume mein *2 ya 3*. Deewar pe 20 laga lo.
+end: Pehle *kaam*, phir kaagaz.
+cap: Certificate ka PDF 1 MB ka hai. Skill kitne ki?
+ask: Kaunsa certificate sach mein kaam aaya?
+=== chat | Career switch
+cover: "*Mechanical* se|IT ja sakta hoon?"
+name: Senior
+tease: me> Bhaiya, mechanical se hoon
+- me> Bhaiya mechanical se hoon. IT mein ho payega? / hr> Pehle bata, *kyun* jaana hai?
+- me> Sab ja rahe hain / hr> Galat jawab. Ek hafta Python kar, phir baat kar.
+- n> Ek hafte baad / me> Mazaa aa raha hai. Raat 1 baje tak kar raha tha. / hr> *Ab baat karte hain*
+- hr> Job post mein "any graduate" ya "BE/BTech any branch" dhoondh / hr> Wahan branch *nahi rokti*
+- hr> Resume mein ek project aisa daal jo mechanical + code ho / me> Machine ka data wala? / hr> Bas. *Yahi tera edge hai.*
+end: Purani branch ko chhupao mat. *Jodo.*
+cap: Branch badli nahi jaati, istemal ki jaati hai.
+ask: Tumhari branch kya hai aur jaana kahan hai?
+=== story | Behen ka resume
+cover: Meri behen ne|resume *mujhse chhupaya*
+- "Tu kya karegi job karke?"|Ghar mein kisi ne mazaak mein bola tha.|Sab *hanse.* Main bhi.
+- Teen mahine baad|printer mein ek page atka mila.|*Uska resume.*
+- Usme likha tha: school topper.|Do internships.|Mujhe *ek ka bhi* nahi pata tha.
+- Maine page wapas nahi rakha.|Raat ko uske saath|baithke *theek kiya.*
+- Interview wale din|station main chhodne gaya.|Raaste bhar dono chup.
+- Jab offer aaya|sabse zor se|*wahi* hanse the jo pehle hanse the.
+end: Ghar mein kisi ka resume *chhupa* toh nahi hai? Puch lo.
+cap: Mazaak chhota tha. Asar teen mahine ka.
+ask: Apni behen ya dost ko bhejo jise ye chahiye.
+=== say | Follow up
+cover: Interview ke baad|*"any update?"*
+sub: Follow up karna theek hai. Bhikhaari banna nahi.
+- Any update sir? => Hi Neeraj, checking on the *QA role* interview from Monday.
+- Mera selection hua ya nahi? => Is there a *timeline* for the next step?
+- Roz ek call. => One mail after *5 to 7 working days*.
+- Please reply sir please. => Happy to share anything else you need.
+- (gussa wala mail) => Thank you. Please keep me in mind for *future roles*.
+end: Ek achha follow up. Phir *aage badho.*
+cap: "Any update?" ka update ye hai: aise mat likho.
+ask: Sabse lamba kitne din wait kiya hai reply ka?
+=== tweet | Paise bachane wala
+cover: Job dhoondhte waqt paise *yahan mat udao:*
+- "Guaranteed placement" course :: Guarantee ki shartein padho. Chhote akshar mein *sab likha* hota hai.
+- Paid job alerts :: Career pages aur job channels free hain. Hum bhi free hain.
+- Resume writer :: Pehle free template aur ek senior se check karao. Phir socho.
+- 5 certificates ek saath :: Ek certificate + *ek project* zyada bolta hai.
+- Naya phone "interview ke liye" :: Camera chalta hai toh interview bhi chalega.
+end: Paise bachao: *travel aur internet* ke liye. Wahi asli kharcha hai.
+cap: Desperate insaan sabse achha customer hota hai. Mat bano.
+ask: Kis cheez pe paise waste hue the?
+=== guide | Tier 3 college
+cover: *Tier 3* college?|Ye raha raasta
+sub: Campus mein company nahi aati. Theek hai.
+- Off-campus calendar :: Badi companies ke fresher test saal mein aate hain. Official page *har hafte* check karo.
+- Ek skill gehri :: Sab thoda thoda nahi. *Ek* cheez itni aaye ki 20 minute bol sako.
+- Proof public karo :: College ka naam chhota hai toh *GitHub bada* karo.
+- Seniors dhoondho :: LinkedIn pe college ka naam search karo. Jo nikal gaya, wo *raasta* jaanta hai.
+- Hackathon, open contests :: Yahan koi college nahi puchta. *Kaam* dikhta hai.
+- Pehli job chhoti ho sakti hai :: Do saal baad resume mein *experience* upar hota hai, college neeche.
+end: College *ek line* hai. Baaki page khaali hai, bharo.
+cap: Tier 3 resume ki ek line hai, tumhari kahani nahi.
+ask: Tumhara college aur tumhara goal, dono likho.
+=== chat | Offer revoked
+cover: "Your joining is|*postponed*"
+name: HR
+tease: hr> Small update on your joining
+- hr> Your joining is postponed. We will inform you. / me> Kab tak? / hr> We will inform you.
+- n> Kya karein? *Step 1* / me> Kya aap ye mail pe confirm kar sakte hain, tentative date ke saath?
+- n> *Step 2* / n> Baaki interviews *band mat karo.* Offer haath mein hai, job nahi.
+- n> *Step 3* / n> Purani job hai? Joining pakki hone tak resign karne se pehle do baar socho
+- n> *Step 4* / me> Hi, following up on my joining date. / n> Har 2 hafte. Mail pe. *Shaanti se.*
+end: Offer letter manzil nahi. *Pehla working day* hai.
+cap: Mithai baant di thi aur mail aa gaya. Ye tumhare liye.
+ask: Tumhari joining kitne mahine latki?
+=== story | Night shift
+cover: Din mein padhai.|Raat mein *delivery.*
+- 11 PM. Helmet utaara.|Order: 2 coffee.|IT park, *7th floor.*
+- Lift ke sheeshe mein|apni orange T-shirt dekhi.|Andar sab *ID card* mein.
+- Security ne pucha,|"kahan jaana hai?"|Maine bola, "yahin. *Ek din.*"
+- Wo hansa nahi.|Bola, "fir seedhiyan yaad kar le."
+- Do saal lage.|Raat ke orders,|din ke assignments.
+- Pehle din wahi guard tha.|ID dekhi.|Bola, *"7th floor na?"*
+end: Koi bhi kaam *chhota* nahi hota. Wo bas ek floor hota hai.
+cap: Agli baar delivery wale ko lift hold karke dena.
+ask: Padhai ke saath tumne kya kaam kiya hai?
+=== say | Project explain karna
+cover: "Explain your|*project*"
+sub: Yahin pe asli aur copy wale alag hote hain.
+- It is a website made in HTML, CSS, JavaScript. => It helps students *find PG rooms* near college.
+- We were 4 members in the team. => I built the *search and login*.
+- Everything was easy. => The hardest part was *slow search*. I added an index.
+- I don't remember that part. => A teammate did that. I can explain *how it connects*.
+- It is on my friend's laptop. => Here is the *GitHub link*.
+end: Order: problem, tumhara hissa, mushkil, *result.*
+cap: Project copy hai toh pehla "kyun" hi pakad leta hai.
+ask: Apna project ek line mein samjhao, bina tech words ke.
+=== tweet | Job lag gayi, ab
+cover: Pehli job lag gayi? *Congratulations!* Ab ye 5 kaam chup chaap kar lo:
+- Purani jagah ko mail :: Baaki interviews ko shukriya bolke mana karo. *Raasta khula* rakho.
+- Emergency fund :: Pehle kharch, phir bachat nahi. Pehle hi din thoda alag account mein.
+- Kaam ki diary :: Roz ek line: aaj kya kiya. Appraisal mein *yahi kaam* aayegi.
+- UAN note karo :: PF number ek hi rehta hai. Job badlo toh naya mat banwao, *yahi* do.
+- Ek junior ki madad :: Kisi ne tumhara resume dekha tha. Ab tumhari baari.
+end: Usko bhejo jiski *abhi abhi* lagi hai.
+cap: Offer letter ke baad ka chapter koi nahi batata.
+ask: Kiski nayi job lagi hai? Mubarakbaad do.
+=== guide | Rejection ke baad
+cover: Reject hua?|*24 ghante* ka plan
+sub: Pehle dukh. Phir data.
+- Pehle 2 ghante :: Kuch mat karo. Chai, walk, gaana. *LinkedIn band.*
+- Raat ko: 5 sawaal likho :: Kya pucha gaya? Kahan atke? *Yaad taaza* hai, abhi likho.
+- Agli subah: ek mail :: "Thank you for the interview. Any *one thing* I could improve?" Jawab aaye ya na aaye.
+- Dopahar: ek topic :: Jahan atke the, *bas wahi* padho. Poora syllabus nahi.
+- Shaam: ek application :: Sirf ek. Taaki dimaag ko pata ho ki *kahani chalu* hai.
+end: Har rejection se *ek sawaal kam* hota jata hai.
+cap: Rejection ka cooldown bhi hona chahiye. Ye raha.
+ask: Reject hone ke baad sabse pehle kya karte ho?
+=== chat | Dost ko ID card
+cover: "*Tu* kar sakta hai"|bolne wala
+name: Bestie
+tease: hr> Kitni jobs apply ki aaj?
+- hr> Kitni jobs apply ki aaj? / me> Mann nahi hai yaar / hr> Theek hai
+- hr> Resume bhej / me> Kyun? / hr> Bas bhej
+- n> 20 minute baad / hr> Maine 3 jagah *tere naam ka* form bhar diya / me> KYA 😭
+- hr> OTP bata / hr> Aur kal formal photo khichwa / me> Tu pagal hai / hr> *Tu bekaar nahi hai*
+- n> Teeno mein se ek ka call aaya. / me> Kya pehnu? / hr> Wahi neeli shirt. *Maine press karwa di hai.*
+end: Kisi ko *yakeen* hai tumpe. Tab bhi jab tumhe nahi hai.
+cap: Motivational speaker nahi chahiye. Aisa ek dost chahiye.
+ask: Tag nahi. Usko ye *bhejo.*
+=== story | Placement day
+cover: List mein|*mera naam*|nahi tha
+- Notice board.|64 naam.|Maine *teen baar* padha.
+- Peeche se kisi ne bola,|"next company aayegi na."|Aawaz *khushi* wali thi. Uski lag gayi thi.
+- Hostel tak ka raasta|us din lamba tha.
+- Mess wale bhaiya ne thali di.|"Aaj *gulab jamun* hai."|Kisi ki placement ka.
+- Maine khaya.|Phir room jaake|*off-campus* type kiya.
+- Campus ne 64 log dekhe.|Bahar *hazaron* darwaaze the.
+end: Campus list *ek* list hai. *Aakhri* nahi.
+cap: Off campus koi consolation prize nahi hai.
+ask: On campus ya off campus, tumhari kaise lagi?
+=== say | Offer reject karna
+cover: Offer ko|*ghost* mat karo
+sub: Industry chhoti hai. Bahut chhoti.
+- (reply hi nahi karna) => Thank you for the offer. I've decided *not to join*.
+- Dusri company zyada de rahi hai. => I've accepted a role *closer to my goals*.
+- Joining ke din phone off. => I'm telling you early so you can *plan ahead*.
+- Sorry, papa ne mana kar diya. => After some thought, this is *my decision*.
+- Kabhi call mat karna. => I'd love to *stay in touch*.
+end: Aaj ka HR, kal kisi aur company mein *tumhara interview* le sakta hai.
+cap: Candidates bhi ghost karte hain. Hum mein se kuch.
+ask: Sach batao: kabhi kisi HR ko ghost kiya hai?
+=== tweet | Dost ki madad
+cover: Dost job dhoondh raha hai? Ye *mat bolo*, ye karo:
+- "Tension mat le" :: Tension hai. Iski jagah: *"Bata, aaj kya hua?"* Aur sun lo.
+- "Itne din se kya kar raha hai?" :: Wo khud se roz yahi puchta hai. Tum mat pucho.
+- "Bol dena agar kuch chahiye" :: Nahi bolega. Seedha bolo: *"Resume bhej, main dekhta hoon."*
+- "Mere cousin ko 12 LPA mila" :: Kyun bhai? Kyun?
+- Party mein bulana :: Paise ki wajah se mana karega. Bolo: *"chai pe chalte hain."*
+end: Kabhi kabhi job se pehle insaan ko *ek dost* chahiye hota hai.
+cap: Ye post save mat karo. Us dost ko chai pe bulao.
+ask: Tumhare mushkil time mein kaun khada tha?
+=== guide | Fast apply
+cover: Roz ka|*1 ghanta* job plan
+sub: Poora din nahi. Ek ghanta, dhang se.
+- 0-10 min: Nayi jobs :: Pichhle 24 ghante wali. Purani list pe scroll *time pass* hai.
+- 10-20 min: 3 chuno :: Batch, degree, city match. Baaki *chhod do.*
+- 20-40 min: Apply :: Job post ke 3 shabd resume mein hain? Nahi toh jodo, *agar sach ho.*
+- 40-50 min: Ek message :: Us team ke ek insaan ko. 4 line.
+- 50-60 min: Sheet :: Naam, date, link. *Laptop band.*
+end: Roz 3 job. Mahine mein *90 sahi* applications.
+cap: 8 ghante scroll karna job search nahi hai.
+ask: Roz kitna time jata hai job dhoondhne mein?
+=== chat | Pehli salary message
+cover: *1 tareekh.*|10:02 AM.
+name: Bank 🏦
+tease: hr> Your a/c is credited...
+- hr> Your a/c is credited with salary / me> 😭😭😭 / n> Screenshot liya. *Teen baar.*
+- n> 10:15 / hr> Rent debited / n> 10:20 / hr> EMI debited / me> 🙂
+- n> 11:00 / me> (mummy ko 5000 bheje) / n> Mummy: *itne kyun beta* / n> Mummy ne status lagaya
+- n> 9 tareekh / hr> Low balance alert / me> Abhi toh aayi thi 💀
+- n> Agle mahine ka plan / me> Pehle bachat *alag.* Phir rent. Phir masti. / n> Chhota amount bhi chalega. *Pehle din.*
+end: Salary aate hi *khud ko* bhi thoda pay karo.
+cap: 1 tareekh ka raja, 9 tareekh ka fakir.
+ask: Salary kis tareekh tak tikti hai?
+=== story | Aakhri slide
+cover: Agar *thak* gaye ho|toh ye padh lo
+- Kisi ne tumse pucha nahi hoga|aaj din bhar mein.|*Tum kaise ho?*
+- Roz jobs dhoondhna|bhi ek job hai.|Bas uski *salary nahi* aati.
+- Aaj ek application bhi|nahi bheji toh bhi|tum *aalsi nahi* ho.
+- Aaj ka kaam sirf ye:|paani, khana, neend,|aur ek dost se *asli baat.*
+- Kal ek job.|Sirf ek.|*Dhang se.*
+- Ye phase tumhara|*pata* nahi hai.|Bas raasta hai.
+end: Mann zyada bhaari ho toh *kisi apne ko* aaj hi bata do. Akele mat dho.
+cap: Ye job tip nahi hai. Zaroori hai.
+ask: Ek dost ka naam socho. Ab usko message karo.
+=== say | Naye saal wala excuse
+cover: Khud se ye|bolna *band karo*
+sub: HR se pehle ye dimaag reject karta hai.
+- Market hi kharab hai. => Market tight hai. Mera resume *tight nahi* hona chahiye.
+- Mere paas referral nahi hai. => Aaj *ek* insaan ko dhang ka message.
+- Tier 3 college hai. => College nahi badal sakta. *GitHub* badal sakta hoon.
+- Pehle poora course khatam karu. => Itna aata hai ki *apply* kar sakun.
+- Kal se pakka. => Aaj *20 minute*. Bas.
+end: Sabse sakht interview *khud ke saath* hota hai.
+cap: Is wale mein interviewer tum ho.
+ask: Kaunsa excuse sabse zyada use karte ho?
+=== tweet | Pehli tech job ke myths
+cover: Freshers ke *5 jhooth* jo sab sach maante hain:
+- "CGPA hi sab kuch hai" :: Kahin cutoff hota hai, kahin bilkul nahi. Cutoff nahi hai wahan *apply karo.*
+- "DSA ke bina job nahi" :: Product companies mein haan, kaam aata hai. Testing, support, analyst mein sawaal *alag* hote hain.
+- "Sab eligibility match honi chahiye" :: Batch aur degree match karo. Skills mein *60-70%* bhi ho toh try karo.
+- "Referral matlab job pakki" :: Referral bas *resume dikhata* hai. Interview tumhe hi dena hai.
+- "Pehli job perfect honi chahiye" :: Pehli job *sikhane* ke liye hoti hai. Shaadi nahi hai.
+end: Kis myth ne tumhe *apply karne se roka?*
+cap: Number 3 ki wajah se tumne kitni jobs chhodi hain?
+ask: Kaunsa myth tum bhi maante the?
+=== guide | Sirf phone hai
+cover: *Laptop nahi hai?*|Phone se bhi hoga
+sub: Shuru karne ke liye itna kaafi hai.
+- Resume :: Google Docs app mein free template. *PDF* mein download karke bhejo, photo mein nahi.
+- Seekhna :: Aptitude, SQL ke basics, English: teeno phone pe ho jaate hain. *Coding* ke liye lab ya library dhoondho.
+- Apply :: Career page browser mein "desktop site" karke kholo. Form *aadha* mat chhodo.
+- Email :: Gmail app mein signature: naam, phone, LinkedIn. Reply *24 ghante* mein.
+- Interview :: Phone ko kitaabon pe tikao, aankh ke level pe. Earphone, charge, *do not disturb.*
+- Test :: Kai tests phone pe nahi chalte. Pehle *system check* link kholo aur ek laptop ek din ke liye arrange karo.
+end: Jo hai usse *shuru.* Baaki raaste mein.
+cap: Sabke paas setup nahi hota. Isliye ye post.
+ask: Tum phone se apply karte ho ya laptop se?
+=== chat | Khud ko message
+cover: Ek saal pehle ke|*mujhko* message
+name: Main (2025)
+tease: hr> Kya hamari job lagi?
+- hr> Kya hamari job lagi? / me> Pehle ye bata, tu *kaisa* hai?
+- hr> Thaka hua. 0 reply. Sab aage nikal gaye. / me> Yaad hai mujhe.
+- hr> Kya main galat kar raha hoon? / me> Resume galat tha. *Tu nahi.*
+- hr> Kab theek hoga? / me> Date nahi bataunga. Par ek din ye chat *padh ke hansega.*
+- hr> Aaj kya karun? / me> Ek application. Ek walk. Mummy ke saath *chai.*
+- hr> Thank you. / me> Tune ruka nahi. *Thank you* toh mujhe bolna hai.
+end: Aaj ka tum kisi din *yaad* aayega. Uske liye thoda pyaar.
+cap: Ek saal baad ka tum abhi tumhe dekh raha hai.
+ask: Ek saal pehle ke khud ko ek line mein kya bologe?

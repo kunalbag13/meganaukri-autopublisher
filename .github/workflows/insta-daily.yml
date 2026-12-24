@@ -1,0 +1,53 @@
+name: Instagram daily carousel + post
+
+# Content: content/insta/. Stop everything: delete config/insta_daily_on.
+on:
+  schedule:                 # GitHub starts these late or skips some, so each slot has backups (no double posts)
+    - cron: '0 8 * * *'     # 1:30 PM IST
+    - cron: '40 8 * * *'
+    - cron: '30 9 * * *'
+    - cron: '20 16 * * *'   # 9:50 PM IST, backup for the run after the 9 PM post
+  workflow_run:
+    workflows: ["MegaNaukri 9PM Night Post (Career / Quiz / Resource / Weekend / Poll)"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Which slot to post now (check = test without publishing)'
+        type: choice
+        options: [check, noon, night]
+        default: check
+  push:                     # safe check without publishing
+    paths: ['tests/insta_check.txt']
+
+concurrency:
+  group: insta-daily
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          pip install -r requirements.txt playwright
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji
+      - name: Post
+        env:
+          SLOT: ${{ github.event_name == 'push' && 'check' || github.event_name == 'workflow_dispatch' && inputs.slot || (github.event_name == 'workflow_run' || github.event.schedule == '20 16 * * *') && 'night' || 'noon' }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python insta_daily.py "$SLOT"

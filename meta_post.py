@@ -162,7 +162,7 @@ def ig_photo(image_url, caption):
     return _call("POST", f"{igid}/media_publish", token=IG_TOKEN, data={"creation_id": cid})
 
 
-def post_all(photo_path, text, public_image_url=None):
+def post_all(photo_path, text, public_image_url=None, instagram=True):
     """Card + caption to FB Page and (if linked) Instagram. Returns a short report line."""
     report = []
     if not enabled():
@@ -173,7 +173,7 @@ def post_all(photo_path, text, public_image_url=None):
         else:
             ok, info = fb_text(fb_caption(text))
         report.append(f"FB {'OK' if ok else 'FAILED: ' + str(info)}")
-    if photo_path and ig_enabled():
+    if instagram and photo_path and ig_enabled():
         ok, info = ig_photo(public_image_url, ig_caption(text))
         report.append(f"IG {'OK' if ok else ('skipped' if 'skipped' in str(info) else 'FAILED: ' + str(info))}")
     line = " | ".join(report)
@@ -214,7 +214,9 @@ def _ig_wait(cid):
     return False
 
 
-def ig_carousel(image_urls, caption):
+def ig_carousel(image_urls, caption, cover_video=None, publish=True):
+    """cover_video: public mp4 shown as slide 1 instead of image_urls[0] (the still is used if the video fails).
+    publish=False stops before publishing (safe check)."""
     igid = ig_user_id()
     if not igid:
         return False, "IG_TOKEN not set (skipped)"
@@ -224,8 +226,18 @@ def ig_carousel(image_urls, caption):
     if DRY:
         print(f"[DRY RUN][IG] carousel {len(urls)} slides\n{caption}\n")
         return True, "dry"
-    kids = []
-    for u in urls:
+    kids, why = [], "no video"
+    if cover_video:
+        ok, js = _call("POST", f"{igid}/media", token=IG_TOKEN,
+                       data={"media_type": "VIDEO", "video_url": cover_video, "is_carousel_item": "true"})
+        why = js
+        if ok:
+            ok, why = _ig_wait_video(js["id"])
+        if ok:
+            kids.append(js["id"])
+        else:
+            print(f"[WARN] cover video not usable ({why}), using the still cover")
+    for u in urls[len(kids):]:
         ok, js = _call("POST", f"{igid}/media", token=IG_TOKEN, data={"image_url": u, "is_carousel_item": "true"})
         if not ok:
             return False, f"slide container: {js}"
@@ -238,6 +250,8 @@ def ig_carousel(image_urls, caption):
         return False, f"carousel container: {js}"
     if not _ig_wait(js["id"]):
         return False, "carousel not ready"
+    if not publish:
+        return True, f"ready, not published (animated cover: {why == ''})"
     return _call("POST", f"{igid}/media_publish", token=IG_TOKEN, data={"creation_id": js["id"]})
 
 
