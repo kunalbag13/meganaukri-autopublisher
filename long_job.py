@@ -63,8 +63,12 @@ def tts(text, voice, path):
             except Exception as e:
                 msg = str(e)
                 errs.append(f"{model}: {msg[:200]}")
+                print(f"[TTS] {model} attempt {attempt + 1}: {msg[:160]}")
+                if msg[:3] == "429" and attempt == 0 and "PerDay" not in msg:
+                    time.sleep(40)  # per-minute limit (3 RPM on the free tier): wait, then retry the same model
+                    continue
                 if msg[:3] in ("429", "404", "400", "403"):
-                    break  # quota, unknown model or bad request: next model, don't burn a retry
+                    break  # daily quota, unknown model or bad request: next model
                 time.sleep(8)
     raise RuntimeError("TTS failed: " + " | ".join(errs))
 
@@ -72,8 +76,11 @@ def tts(text, voice, path):
 def voice_chapters(script, outdir):
     voice = script.get("voice", "Puck")
     paths, durs = [], []
+    redo = {int(x) for x in os.environ.get("LONG_REVOICE", "").replace(" ", "").split(",") if x.isdigit()}
     for i, ch in enumerate(script["chapters"]):
         p = os.path.join(outdir, f"ch{i:02d}.wav")
+        if i in redo and os.path.exists(p):
+            os.remove(p)  # re-voice this chapter (e.g. it fell back to another model and sounds different)
         if not os.path.exists(p):
             text = " ".join(b.get("say") or b["cap"] for b in ch["beats"])
             if DRY and not os.environ.get("GEMINI_API_KEY"):
@@ -82,6 +89,8 @@ def voice_chapters(script, outdir):
             else:
                 m = tts(text, voice, p)
                 print(f"[TTS] chapter {i} {m} {wav_dur(p):.1f}s")
+                if m != MODELS[0]:
+                    print(f"::warning::chapter {i} voiced with fallback model {m}; re-run with revoice={i} later")
         paths.append(p)
         durs.append(wav_dur(p))
     return paths, durs
