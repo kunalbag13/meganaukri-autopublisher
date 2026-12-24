@@ -1,0 +1,27 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[WARN] could not read posts: HTTPSConnectionPool(host='meganaukri.in', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=12&orderby=date&order=desc&_fields=link%2Ccontent (Caused by NewConnectionError("HTTPSConnection(host='meganaukri.in', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+[JOB] Cognizant | Developer | Chennai | UiPath, AWS, Python/C# Skills | Freshers & Experienced | None | Not disclosed
+[JOB] Amazon | SPS Associate | Bengaluru | Any graduate | Graduate Freshers | None | Not disclosed
+[JOB] Oracle | Application Software Engineer 1 | India | 0-2 Years Experience, Freshers | Freshers | None | Not disclosed
+[JOB] HPE | Networking Software Engineer – Data Plane | Bengaluru | Bachelor's / Master's (CS/IT) | Freshers | None | Not disclosed
+[JOB] PayPal | Data Scientist | Bangalore & Chennai | Data Scientist role, Bangalore | Freshers & Experienced | None | Not disclosed
+[REEL] countdown: Aaj five companies mein hiring chalu hai. Number one last mein hai. Number five, PayPal. Data Scientist, Bangalore aur Chennai. Number four, HPE. Networking Software Engineer, Bengaluru. Number three, Oracle. Application Software Engineer 1. Number two, Amazon. SPS Associate, Bengaluru. Number one, Cognizant. Developer, Chennai. Link bio mein hai. Aur ye reel us dost ko bhej, jisko sach mein job chahiye.
+[VOICE] matched 90% of the words | heard: आज five companies में hiring चालू है. Number one last में. Number five, PayPal. Data Scientist, Bangalore और Chennai. Number four, HPE. Networking Software Engineer, Bengaluru. Number three, Oracle. Application Software Engineer, one. Number two, Amazon. SPS Associate, Bengaluru. Number one, Cognizant. Developer, Chennai. Link, Biomare. और ये रिलूस दोसको भे जिसको सच में जॉब चाहिए.
+[VOICE] gemini-3.8-flash-lite-tts 22.9s for 61 words
+[REEL] voice_reel.mp4 23.4s, 10 shots, music 1140, cover at 1.2s
+[DRY RUN] rendered voice_reel.mp4
+5 companies hiring today. Which one are you applying to?
+
+1. Cognizant – Developer (Chennai)
+2. Amazon – SPS Associate (Bengaluru)
+3. Oracle – Application Software Engineer 1 (India)
+4. HPE – Networking Software Engineer – Data Plane (Bengaluru)
+5. PayPal – Data Scientist (Bangalore & Chennai)
+
+🔗 Apply link: link in bio 👆
+📤 Send this to the friend who needs a job
+🔔 Follow @offcampusjob for new jobs every day
+
+Checked on the official career page. We never ask for money.
+
+#offcampusjobs #fresherjobs #jobsforfreshers #itjobs #meganaukri
