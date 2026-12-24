@@ -16,6 +16,9 @@ on:
       public:
         description: 'Upload as public (1) or private (empty)'
         default: '1'
+      revoice:
+        description: 'Optional chapter numbers to voice again, e.g. 5 or 2,5'
+        default: ''
       tts_models:
         description: 'Optional TTS model order, e.g. gemini-2.5-flash-preview-tts (empty = default order)'
         default: ''
@@ -48,7 +51,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: long_out/*/ch*.wav
-          key: long-tts-${{ hashFiles(steps.pick.outputs.script) }}
+          key: long-tts-${{ hashFiles(steps.pick.outputs.script) }}-${{ github.run_id }}
+          restore-keys: long-tts-${{ hashFiles(steps.pick.outputs.script) }}
       - name: make video
         if: steps.pick.outputs.script != ''
         env:
@@ -60,6 +64,7 @@ jobs:
           DRY_RUN: ${{ github.event_name == 'schedule' && '' || github.event.inputs.dry }}
           LONG_PUBLIC: ${{ github.event_name == 'schedule' && '1' || github.event.inputs.public }}
           LONG_TTS_MODELS: ${{ github.event.inputs.tts_models }}
+          LONG_REVOICE: ${{ github.event.inputs.revoice }}
         run: python long_job.py "${{ steps.pick.outputs.script }}"
       - name: save long_state.json
         if: steps.pick.outputs.script != '' && (github.event_name == 'schedule' || github.event.inputs.dry != '1')
