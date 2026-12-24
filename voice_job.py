@@ -1,9 +1,11 @@
 """7 PM Reel: the evening job batch with voice-over and real footage (job_reel.py), posted to Instagram (Reel + Story),
 Facebook, Threads and YouTube Shorts. Runs after the daily workflow (workflow_run).
+No new job in the batch: a countdown of recent jobs that are still open (recent_jobs.py).
 Fallback: the old motion Reel. Never touches Telegram or the website posts.
 
 Env: WP_URL, WP_USER, WP_APP_PASSWORD, META_PAGE_TOKEN, FB_PAGE_ID, IG_TOKEN, GEMINI_API_KEY,
-     TELEGRAM_BOT_TOKEN + ADMIN_CHAT_ID (alerts), FORCE=1 (run outside the evening slot), DRY_RUN=1, REEL_MODE (dry runs).
+     TELEGRAM_BOT_TOKEN + ADMIN_CHAT_ID (alerts), FORCE=1 (run outside the evening slot), DRY_RUN=1, REEL_MODE (dry runs),
+     GH_TOKEN (earlier batches), REEL_RECENT=1 (ignore the new batch, for tests).
 """
 import json
 import os
@@ -14,6 +16,7 @@ import requests
 IST = timezone(timedelta(hours=5, minutes=30))
 NOW = datetime.now(IST)
 DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
+RECENT = os.environ.get("REEL_RECENT") == "1"  # test: behave as if there was no new job
 
 
 def admin(text):
@@ -28,8 +31,8 @@ def admin(text):
 
 def batch():
     src = "published_today.json"
-    if not os.path.exists(src) and DRY:
-        src = "tests/batch_sample.json"
+    if RECENT or not os.path.exists(src):  # the evening run failed before it published anything
+        return []
     with open(src, encoding="utf-8") as f:
         return json.load(f)
 
@@ -39,21 +42,30 @@ def main():
         print("[VOICE] not the evening batch, nothing to do")
         return
     import meta_post
+    import recent_jobs
     from carousel import pick, story_frame
     from job_facts import enrich
     from job_reel import make_job_reel, pick_mode
     from post_to_telegram import big_first, wp_public_url, final_message, threads_start, threads_finish
-    jobs = enrich(big_first(batch()))[:5]
-    if not jobs:
-        print("[VOICE] no new posts, nothing to do")
-        return
+    rows = batch()
+    recent = not rows
+    if recent:
+        print("[VOICE] no new job in this batch, looking for recent jobs that are still open")
+        rows = recent_jobs.still_open()
+    jobs = enrich(big_first(rows), posts=50 if recent else 12)[:5]
+    if recent:
+        jobs = [j for j in jobs if not recent_jobs.last_date_over(j["last_date"], NOW.date())]
+        if len(jobs) < recent_jobs.MINIMUM:
+            print(f"[VOICE] only {len(jobs)} recent job(s) still open, no Reel this evening")
+            return
     for j in jobs:
         print("[JOB]", " | ".join(str(j[k]) for k in ("company", "role", "location", "eligibility", "experience", "last_date", "salary")))
     theme, hook, seed = pick(NOW, len(jobs))
     stamp, day = NOW.strftime("%Y%m%d-%H%M"), NOW.strftime("%d %b")
     cap, cover = None, 1500
     try:
-        out, cover, cap = make_job_reel(jobs, (DRY and os.environ.get("REEL_MODE")) or pick_mode(jobs, NOW), "voice_reel.mp4", NOW)
+        out, cover, cap = make_job_reel(jobs, (DRY and os.environ.get("REEL_MODE")) or pick_mode(jobs, NOW), "voice_reel.mp4", NOW,
+                                        still=recent)
     except Exception as e:
         print(f"[WARN] voice reel failed: {e}")
         if DRY:
@@ -73,6 +85,8 @@ def main():
     tcid, tcap = threads_start(vurl, jobs)
     line, link, _ = meta_post.post_jobs_reel(vurl, surl, jobs, hook, final_message(jobs), out, cap, cover)
     threads_finish(tcid, tcap)
+    if recent:
+        recent_jobs.remember(jobs)
     print(f"[VOICE] posted: {line} {link or ''}")
     if "FAILED" in line:
         admin(f"⚠️ 7 PM voice reel: {line}")

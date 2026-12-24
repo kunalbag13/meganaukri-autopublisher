@@ -106,7 +106,7 @@ def pick_hook(j, seed):
     return ok[seed % len(ok)]
 
 
-def write_script(jobs, mode, seed):
+def write_script(jobs, mode, seed, still=False):
     """[(beat name, spoken text, data)]. The screen elements are timed to the first word of their beat."""
     top = jobs[0]
     if mode == "spotlight":
@@ -126,7 +126,9 @@ def write_script(jobs, mode, seed):
     else:
         n = len(jobs)
         hook = pick_hook(top, seed + 3)
-        beats = [("hook", f"Aaj {NUMBER.get(n, n)} companies mein hiring chalu hai. Number one last mein hai.", hook)]
+        first = (f"Abhi bhi hiring chalu hai, {NUMBER.get(n, n)} companies mein." if still else
+                 f"Aaj {NUMBER.get(n, n)} companies mein hiring chalu hai.")
+        beats = [("hook", f"{first} Number one last mein hai.", hook)]
         for rank in range(n, 0, -1):
             j = jobs[rank - 1]
             beats.append(("rank", f"Number {NUMBER.get(rank, rank)}, {j['company']}. {', '.join(x for x in (role_short(j['role']), city_of(j)) if x)}.", (rank, j)))
@@ -134,7 +136,7 @@ def write_script(jobs, mode, seed):
     return beats
 
 
-def caption(jobs, mode, seed):
+def caption(jobs, mode, seed, still=False):
     """Instagram caption: hook, the job(s) in searchable words, one action each. Links do not work there."""
     from meta_post import JOB_TAGS, comment_dm_on
     top = jobs[0]
@@ -147,7 +149,7 @@ def caption(jobs, mode, seed):
         if len(jobs) > 1:
             lines += ["", "Also hiring today:"] + [f"{i}. {j['company']} – {j['role']}" for i, j in enumerate(jobs[1:], 2)]
     else:
-        lines = [f"{len(jobs)} companies hiring today. Which one are you applying to?", ""]
+        lines = [f"{len(jobs)} companies {'still hiring' if still else 'hiring today'}. Which one are you applying to?", ""]
         lines += [f"{i}. {j['company']} – {j['role']} ({j['location']})" for i, j in enumerate(jobs, 1)]
     lines += ["", "💬 Comment JOB and we'll DM you the apply links" if comment_dm_on() else "🔗 Apply link: link in bio 👆",
               "📤 Send this to the friend who needs a job", "🔔 Follow @offcampusjob for new jobs every day", "",
@@ -462,15 +464,16 @@ def fx_track(events, total, path):
 
 
 # ------------------------------------------------------------------ the Reel
-def make_job_reel(jobs, mode, out="job_reel.mp4", now=None, voice_path="reel_voice.wav"):
-    """jobs: enriched (job_facts.enrich), best-known company first. Returns (path, cover time in ms, Instagram caption)."""
+def make_job_reel(jobs, mode, out="job_reel.mp4", now=None, voice_path="reel_voice.wav", still=False):
+    """jobs: enriched (job_facts.enrich), best-known company first. Returns (path, cover time in ms, Instagram caption).
+    still=True: not new today, but checked again and still open (recent_jobs.py)."""
     now = now or datetime.now(timezone(timedelta(hours=5, minutes=30)))
     jobs = jobs[:5]
     if len(jobs) == 1:
         mode = "spotlight"
     seed = daily_seed(now)
     accent = ACCENTS[seed % len(ACCENTS)]
-    beats = write_script(jobs, mode, seed)
+    beats = write_script(jobs, mode, seed, still)
     text = " ".join(b[1] for b in beats)
     print(f"[REEL] {mode}: {text}")
     words = speak(text, voice_path)
@@ -498,7 +501,7 @@ def make_job_reel(jobs, mode, out="job_reel.mp4", now=None, voice_path="reel_voi
 
     # things on screen
     hook = beats[0][2]
-    big = hook_sprite(hook[1]) if mode == "spotlight" else hook_sprite(f"{len(jobs)} companies hiring today", "#1 last mein hai 👀")
+    big = hook_sprite(hook[1]) if mode == "spotlight" else hook_sprite(f"{len(jobs)} companies {'still hiring' if still else 'hiring today'}", "#1 last mein hai 👀")
     msg = message_sprite(hook[2], hook[3])
     brand = boxed([rich("✅ MegaNaukri", F("Inter-Bold.otf", 32), WHITE)], 20, 8, bg=(0, 0, 0, 130), radius=20, shadow=False)
     note = sprite("Checked on the official career page  •  Representative visuals", F("Inter-Medium.otf", 25), (225, 230, 240))
@@ -598,7 +601,7 @@ def make_job_reel(jobs, mode, out="job_reel.mp4", now=None, voice_path="reel_voi
     if enc.wait():
         raise RuntimeError("ffmpeg could not write the Reel")
     print(f"[REEL] {out} {total:.1f}s, {len(cuts)} shots, music {mid if track else 'none'}, cover at {cover:.1f}s")
-    return out, int(cover * 1000), caption(jobs, mode, seed)
+    return out, int(cover * 1000), caption(jobs, mode, seed, still)
 
 
 if __name__ == "__main__":
