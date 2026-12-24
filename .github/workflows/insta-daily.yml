@@ -2,15 +2,15 @@ name: Instagram daily carousel + post
 
 # Content: content/insta/. Stop everything: delete config/insta_daily_on.
 on:
-  schedule:                 # GitHub starts these late or skips some, so each slot has backups (no double posts)
-    - cron: '0 8 * * *'     # 1:30 PM IST
-    - cron: '40 8 * * *'
-    - cron: '30 9 * * *'
-    - cron: '20 16 * * *'   # 9:50 PM IST, backup for the run after the 9 PM post
-  workflow_run:
-    workflows: ["MegaNaukri 9PM Night Post (Career / Quiz / Resource / Weekend / Poll)"]
+  workflow_run:             # cron-job.org starts these two on time: 11 AM jobs (then wait for 1:30 PM) and the 9 PM post
+    workflows:
+      - "MegaNaukri Daily 5 IT Job Auto-Publisher"
+      - "MegaNaukri 9PM Night Post (Career / Quiz / Resource / Weekend / Poll)"
     types: [completed]
     branches: [main]
+  schedule:                 # backups only: GitHub starts these hours late (no double posts)
+    - cron: '30 8 * * *'
+    - cron: '20 16 * * *'
   workflow_dispatch:
     inputs:
       slot:
@@ -31,8 +31,13 @@ permissions:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 200   # up to 2.5 h of it is the wait
     steps:
+      - name: Wait for 1:30 PM IST
+        if: github.event.workflow_run.name == 'MegaNaukri Daily 5 IT Job Auto-Publisher'
+        run: |
+          left=$(( $(date -u -d '08:00' +%s) - $(date -u +%s) ))
+          if [ $left -gt 0 ]; then echo "waiting $((left / 60)) min"; sleep $left; fi
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
@@ -41,7 +46,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji
       - name: Post
         env:
-          SLOT: ${{ github.event_name == 'push' && 'check' || github.event_name == 'workflow_dispatch' && inputs.slot || (github.event_name == 'workflow_run' || github.event.schedule == '20 16 * * *') && 'night' || 'noon' }}
+          SLOT: ${{ github.event_name == 'push' && 'check' || github.event_name == 'workflow_dispatch' && inputs.slot || (startsWith(github.event.workflow_run.name, 'MegaNaukri 9PM') || github.event.schedule == '20 16 * * *') && 'night' || 'noon' }}
           WP_URL: ${{ secrets.WP_URL }}
           WP_USER: ${{ secrets.WP_USER }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
