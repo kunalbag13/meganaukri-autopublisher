@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[JOB] Cognizant | SPE-Sales & Support | Hyderabad | Early Career, Strong MS Excel | Early Career | None | Not disclosed
+[JOB] Siemens | Data Business Analyst – Quality Management | Bangalore | 3+ Years Exp, Degree in Busine | 3+ Years Exp | None | Not disclosed
+[REEL] spotlight: Degree haath mein hai, par job nahi? Cognizant mein hiring chalu hai. Role hai, SPE-Sales & Support. Location, Hyderabad. Last date nahi batayi, toh aaj hi apply kar. Link bio mein hai. Aur ye reel us dost ko bhej, jisko sach mein job chahiye.
+[VOICE] matched 89% of the words | heard: पर job नहीं. Cognizant में hiring चालू है. Role है, SPE -Sales Support. Location, Hyderabad. Last date नहीं बतायी, तो आज ही apply कर. Link bio में है. और ये reel उस दोस्त को भेज, जिसको सच में job चाहिए.
+[VOICE] gemini-3.8-flash-lite-tts 11.2s for 44 words
+[REEL] voice_reel.mp4 11.7s, 7 shots, music 1140, cover at 6.7s
+[DRY RUN] rendered voice_reel.mp4
+Degree hai. Job nahi hai.
+
+🏢 Cognizant is hiring
+💼 Role: SPE-Sales & Support
+📍 Hyderabad
+
+Also hiring today:
+2. Siemens – Data Business Analyst – Quality Management
+
+🔗 Apply link: link in bio 👆
+📤 Send this to the friend who needs a job
+🔔 Follow @offcampusjob for new jobs every day
+
+Checked on the official career page. We never ask for money.
+
+#offcampusjobs #fresherjobs #jobsforfreshers #itjobs #meganaukri
