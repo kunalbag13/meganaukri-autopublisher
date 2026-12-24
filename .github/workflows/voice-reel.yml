@@ -35,6 +35,13 @@ jobs:
         run: |
           H=$(TZ=Asia/Kolkata date +%H)
           if [ "$H" -ge 15 ] || [ "${{ github.event.inputs.force }}" = "1" ]; then echo "go=1" >> $GITHUB_OUTPUT; else echo "11 AM batch: nothing to do"; fi
+      - name: Can this runner reach meganaukri.in
+        if: steps.slot.outputs.go == '1'
+        env: {WP_URL: "${{ secrets.WP_URL }}"}
+        run: |
+          for i in 1 2 3 4; do curl -s -o /dev/null --connect-timeout 10 -m 25 "$WP_URL/robots.txt" && exit 0; sleep 5; done
+          echo "::error::No connection from this runner to the website. retry-unreachable.yml starts again on another runner."
+          exit 1
       - uses: actions/checkout@v4
         if: steps.slot.outputs.go == '1'
       - uses: actions/setup-python@v5
