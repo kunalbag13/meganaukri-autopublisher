@@ -206,7 +206,7 @@ def story_slides(c, seed):
               if i else f'<div style="position:absolute;inset:0;width:{W}px;overflow:hidden">{skyline(n, seed)}</div>')
         me = f'<div class="walk" style="position:absolute;left:{120 + i * 90}px;bottom:92px">{WALKER}</div>' if i < n - 1 else ""
         if i == 0:
-            body = (f'<div class="kick">NAUKRI DIARIES</div><div class="fit" style="top:220px;height:640px">'
+            body = (f'<div class="kick">NAUKRI DIARIES</div><div class="fit" style="top:275px;height:600px">'
                     f'<div class="big" data-max="172">{words(c["cover"])}</div></div>' + go("Swipe", "#ffcf6b"))
         elif i < n - 1:
             body = f'<div class="fit" style="top:120px;height:740px"><div class="mid" data-max="78">{rich(texts[i - 1])}</div></div>'

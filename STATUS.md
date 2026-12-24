@@ -1,6 +1,6 @@
 # MegaNaukri – STATUS (read this first in every new chat)
 
-Last updated: 20 Dec 2026
+Last updated: 24 Dec 2026
 
 ## Rules for working with Kunal
 - Reply in Hinglish (Roman script). Kunal = co-founder (content + tech). Jitendra Dhage = founder/partner (HR outreach, grievance officer).
@@ -19,6 +19,7 @@ Last updated: 20 Dec 2026
 |---|---|---|
 | 11 AM + 7 PM | 5 verified jobs (best-known company first) → meganaukri.in → IG Reel + IG Story + FB Reel (reel.py, beat-synced motion graphics, music assets/music/) → /jobs-today/ link-in-bio page updated → 25 Telegram channels (company + apply link; line linking the fresh IG Reel). Fallbacks: IG carousel, then single card. | post_to_telegram.py, reel.py, carousel.py, meta_post.py |
 | 9 PM | Tue/Fri quiz also goes out as a Reel on IG + FB (answer at the end, dark Midnight theme). Mon/Thu Career Intelligence (orange), Tue/Fri quiz, Wed free resource (green), Sat weekend list (blue), Sun poll | night_post.py |
+- Instagram daily carousel + image post (from 24 Dec 2026, switch config/insta_daily_on): 1:30 PM image post and 9 PM carousel; Tue/Fri carousel at 1:30 PM. 100 carousels + 73 posts ready in content/insta/ (see its README.md). Code: insta_daily.py, insta_render.py, insta-daily.yml. While the switch is on, the 9 PM night card goes to Facebook + Telegram only, not Instagram.
 - Content banks: content/career.md (career posts), content/resources.md (res-001 Resume Kit 9 Dec, res-002 16 Dec, res-003 23 Dec, res-004 30 Dec). Overrides: content/override/YYYY-MM-DD.md.
 - 8 Dec first live run: 7 PM IG Reel OK, IG Story OK, FB Reel FAILED (meganaukri.in returned 429 to Facebook's URL fetch) -> fixed: fb_reel uploads file bytes directly, text-post fallback. 9 PM quiz reel IG OK + FB OK. Plain-language summary doc for Jitendra/friends: https://claude.ai/artifact/Kx84RXJ57wRQ4tWWGYGBT9
 - 7 PM voice-over Reel (since 9 Dec): voice-reel.yml runs after the daily workflow (workflow_run), only for the evening batch. Gets the batch via the 'batch' artifact (published_today.json), script is deterministic (voice_job.py, no Gemini), Kunal's cloned voice with Chatterbox (MIT, CPU, ~2 min per sentence, ~20 min per run) using assets/voice/kunal_ref_en.wav (Kunal's English recording, his consent); city names are his own recorded clips (assets/voice/cities/, 39 cities, inserted after the first sentence of each job) and the closing CTA is his real recording (assets/voice/kunal_cta.wav, no 11 AM/7 PM line, per Kunal); script is conversational and rotates daily; pronunciation fixes in voice_job.speakable(), captions via faster-whisper timing, renderer voice_reel.py (every key detail per job). The 7 PM jobs run skips IG/FB (VOICE_REEL_PM=1); if the voice reel fails, voice_job posts the normal motion reel. Dry test: dispatch voice-reel.yml with force=1 dry=1 (uses tests/batch_sample.json, pushes video to lab-out branch). Watch GitHub Actions minutes (~1,700-1,800 of 2,000 free per month for this private repo).
