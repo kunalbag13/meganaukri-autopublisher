@@ -18,6 +18,9 @@ on:
       mode:
         description: 'Dry run only: spotlight or countdown (empty = automatic)'
         default: ''
+      recent:
+        description: 'Ignore the batch and use recent jobs that are still open (1 = yes)'
+        default: ''
 permissions:
   contents: write
   actions: read
@@ -26,14 +29,21 @@ concurrency:
   cancel-in-progress: false
 jobs:
   voice:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: evening slot?
         id: slot
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           H=$(TZ=Asia/Kolkata date +%H)
+          if [ "${{ github.event.workflow_run.conclusion }}" = "failure" ]; then
+            # 0 jobs published = recent jobs Reel. Any other failure (no connection: it runs again) = nothing here.
+            F=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}/jobs" -q '.jobs[].steps[] | select(.conclusion == "failure") | .name')
+            if [ "$F" != "Research, Verify & Publish Jobs to WordPress" ]; then echo "failed step: $F, nothing to do"; exit 0; fi
+          fi
           if [ "$H" -ge 15 ] || [ "${{ github.event.inputs.force }}" = "1" ]; then echo "go=1" >> $GITHUB_OUTPUT; else echo "11 AM batch: nothing to do"; fi
       - name: Can this runner reach meganaukri.in
         if: steps.slot.outputs.go == '1'
@@ -50,7 +60,7 @@ jobs:
       - name: get the batch that was just published
         if: steps.slot.outputs.go == '1'
         uses: actions/download-artifact@v4
-        continue-on-error: ${{ github.event.inputs.dry == '1' }}
+        continue-on-error: ${{ github.event.inputs.dry == '1' || github.event.workflow_run.conclusion == 'failure' }}
         with:
           name: batch
           run-id: ${{ github.event.workflow_run.id || github.event.inputs.run_id }}
@@ -75,6 +85,8 @@ jobs:
           FORCE: ${{ github.event.inputs.force }}
           DRY_RUN: ${{ github.event.inputs.dry }}
           REEL_MODE: ${{ github.event.inputs.mode }}
+          REEL_RECENT: ${{ github.event.inputs.recent }}
+          GH_TOKEN: ${{ github.token }}
           WP_URL: ${{ secrets.WP_URL }}
           WP_USER: ${{ secrets.WP_USER }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
@@ -92,6 +104,10 @@ jobs:
           ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
           POST_STATUS: publish
         run: python voice_job.py
+      - name: remember the recent jobs that were shown
+        if: steps.slot.outputs.go == '1' && hashFiles('recent_reel.json') != ''
+        uses: actions/upload-artifact@v4
+        with: {name: recent-reel, path: recent_reel.json, retention-days: 6}
       - name: dry-run output to lab-out branch
         if: steps.slot.outputs.go == '1' && github.event.inputs.dry == '1'
         run: |

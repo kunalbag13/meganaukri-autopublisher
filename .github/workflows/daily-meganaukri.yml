@@ -115,4 +115,4 @@ jobs:
         with:
           name: batch
           path: published_today.json
-          retention-days: 2
+          retention-days: 6  # recent_jobs.py reads the last 4 days

@@ -15,12 +15,12 @@ def section(content, hid):
     return clean(m.group(1))[:600] if m else ""
 
 
-def enrich(batch):
+def enrich(batch, posts=12):
     """published_today.json rows -> job dicts with city, experience, eligibility, last date and salary."""
     content = {}
     try:
         r = requests.get(f"{os.environ['WP_URL'].rstrip('/')}/wp-json/wp/v2/posts",
-                         params={"per_page": 12, "orderby": "date", "order": "desc", "_fields": "link,content"},
+                         params={"per_page": posts, "orderby": "date", "order": "desc", "_fields": "link,content"},
                          auth=(os.environ["WP_USER"], os.environ["WP_APP_PASSWORD"]), timeout=60)
         content = {p["link"].rstrip("/"): p["content"]["rendered"] for p in r.json()}
     except Exception as e:
