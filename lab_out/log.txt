@@ -1,0 +1,31 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[JOB] Cognizant | Developer | Chennai | UiPath, AWS, Python/C# Skills | Freshers & Experienced | None | Not disclosed
+[JOB] Amazon | SPS Associate | Bengaluru | Any graduate | Graduate Freshers | None | Not disclosed
+[JOB] Oracle | Application Software Engineer 1 | India | 0-2 Years Experience, Freshers | Freshers | None | Not disclosed
+[JOB] HPE | Networking Software Engineer – Data Plane | Bengaluru | Bachelor's / Master's (CS/IT) | Freshers | None | Not disclosed
+[JOB] PayPal | Data Scientist | Bangalore & Chennai | Data Scientist role, Bangalore | Freshers & Experienced | None | Not disclosed
+[REEL] spotlight: Ghar pe sab pooch rahe hain, job lagi kya? Cognizant mein hiring chalu hai. Role hai, Developer. Location, Chennai. Freshers bhi apply kar sakte hain. Last date nahi batayi, toh aaj hi apply kar. Link bio mein hai. Aur ye reel us dost ko bhej, jisko sach mein job chahiye.
+[VOICE] matched 100% of the words | heard: घर पे सब पूछ रहे हैं, job लगी क्या? Cognizant में hiring चालू है. Role है, Developer. Location, Chennai. Freshers भी apply कर सकते हैं. Last date नहीं बताई, तो आज ही apply कर. Link bio में है. और ये real उस दोस्त को भे, जिसको सच में job चाहिए.
+[VOICE] gemini-3.8-flash-lite-tts 13.6s for 50 words
+[REEL] voice_reel.mp4 14.2s, 7 shots, music 1140, cover at 8.3s
+[DRY RUN] rendered voice_reel.mp4
+Ghar pe sab pooch rahe hain...
+
+🏢 Cognizant is hiring
+💼 Role: Developer
+📍 Chennai
+🎓 Freshers can apply
+
+Also hiring today:
+2. Amazon – SPS Associate
+3. Oracle – Application Software Engineer 1
+4. HPE – Networking Software Engineer – Data Plane
+5. PayPal – Data Scientist
+
+🔗 Apply link: link in bio 👆
+📤 Send this to the friend who needs a job
+🔔 Follow @offcampusjob for new jobs every day
+
+Checked on the official career page. We never ask for money.
+
+#offcampusjobs #fresherjobs #jobsforfreshers #itjobs #meganaukri
