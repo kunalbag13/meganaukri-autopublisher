@@ -1,0 +1,26 @@
+[0;93m2026-12-24 01:23:47.040205503 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[JOB] Deloitte | Returnship | India | Open for eligible professional | Freshers & Experienced | None | Not disclosed
+[REEL] spotlight: Degree haath mein hai, par job nahi? Deloitte mein hiring chalu hai. Role hai, Returnship. Last date nahi batayi, toh aaj hi apply kar. Link bio mein hai. Aur ye reel us dost ko bhej, jisko sach mein job chahiye.
+[VOICE] none: 404 {
+  "error": {
+    "code": 404,
+    "message": "models/none is not found for API version v1beta, or is not supported for generateContent. Call ModelService.List
+Fetching 26 files:   0%|          | 0/26 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 26 files:  19%|█▉        | 5/26 [00:00<00:00, 38.32it/s]Fetching 26 files:  35%|███▍      | 9/26 [00:00<00:00, 28.55it/s]Fetching 26 files:  81%|████████  | 21/26 [00:00<00:00, 58.81it/s]Fetching 26 files: 100%|██████████| 26/26 [00:01<00:00, 20.25it/s]
+[VOICE] matched 100% of the words | heard: Degree हाथ में है, पर job नहीं. Deloitte में hiring चालू है. Role है, Returnship. Last date नहीं बतायी, तो आज ही apply कर. Link bio में है. और ये reel उस दोस्त को भेज, जिसको सच में job चाहिए.
+[VOICE] supertonic-3 11.5s for 40 words
+[REEL] voice_reel.mp4 12.0s, 6 shots, music 1140, cover at 5.6s
+[DRY RUN] rendered voice_reel.mp4
+Degree hai. Job nahi hai.
+
+🏢 Deloitte is hiring
+💼 Role: Returnship
+📍 India
+
+🔗 Apply link: link in bio 👆
+📤 Send this to the friend who needs a job
+🔔 Follow @offcampusjob for new jobs every day
+
+Checked on the official career page. We never ask for money.
+
+#offcampusjobs #fresherjobs #jobsforfreshers #itjobs #meganaukri
