@@ -299,8 +299,8 @@ def ig_permalink(media_id):
     return js.get("permalink") if ok else None
 
 
-def ig_reel(video_url, caption):
-    """Returns (ok, media_id or error)."""
+def ig_reel(video_url, caption, thumb_ms=1500):
+    """Returns (ok, media_id or error). thumb_ms: which moment of the video is the cover."""
     igid = ig_user_id()
     if not igid:
         return False, "IG_TOKEN not set (skipped)"
@@ -311,7 +311,7 @@ def ig_reel(video_url, caption):
         return True, "dry"
     ok, js = _call("POST", f"{igid}/media", token=IG_TOKEN,
                    data={"media_type": "REELS", "video_url": video_url, "caption": cap_tags(caption),
-                         "share_to_feed": "true", "thumb_offset": "1500"})
+                         "share_to_feed": "true", "thumb_offset": str(thumb_ms)})
     if not ok:
         return False, f"reel container: {js}"
     ok, why = _ig_wait_video(js["id"])
@@ -364,11 +364,11 @@ def fb_reel(video_url, description, path=None):
                        "description": description})
 
 
-def post_jobs_reel(video_url, story_url, posts, hook, fb_text_caption, video_path=None):
-    """Reel to IG + FB, then an IG story. Returns (report line, ig_permalink or None, ig_ok)."""
+def post_jobs_reel(video_url, story_url, posts, hook, fb_text_caption, video_path=None, caption=None, thumb_ms=1500):
+    """Reel to IG + FB, then an IG story. caption: ready Instagram caption (else the standard list). Returns (report line, ig_permalink or None, ig_ok)."""
     report, link, ig_ok = [], None, False
     if ig_enabled():
-        ok, info = ig_reel(video_url, jobs_ig_caption(posts, hook, reel=True))
+        ok, info = ig_reel(video_url, caption or jobs_ig_caption(posts, hook, reel=True), thumb_ms)
         ig_ok = ok
         report.append(f"IG REEL {'OK' if ok else ('skipped' if 'skipped' in str(info) else 'FAILED: ' + str(info))}")
         if ok and info != "dry":

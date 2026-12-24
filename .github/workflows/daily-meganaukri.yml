@@ -55,6 +55,29 @@ jobs:
           WP_AUTHOR_ID: ${{ vars.WP_AUTHOR_ID }}
         run: python publish_daily_jobs.py
 
+      - name: Voice-over Reel tools (11 AM Reel; the 7 PM Reel has its own workflow)
+        id: reeltools
+        if: success()
+        continue-on-error: true
+        run: |
+          echo "go=$([ $(TZ=Asia/Kolkata date +%-H) -lt 15 ] && echo 1)" >> $GITHUB_OUTPUT
+          pip install -q -r requirements-reel.txt
+
+      - uses: actions/cache@v4
+        if: success() && steps.reeltools.outputs.go == '1'
+        continue-on-error: true
+        with:
+          path: ~/.cache/huggingface
+          key: reel-asr-v1
+
+      - uses: actions/cache@v4
+        if: success() && steps.reeltools.outputs.go == '1'
+        continue-on-error: true
+        with:
+          path: media_cache
+          key: reel-media-v1-${{ github.run_id }}
+          restore-keys: reel-media-v1-
+
       - name: Auto-Post Combined Update to Telegram Channel (Optional)
         if: success()
         env:
@@ -69,6 +92,7 @@ jobs:
           WP_USER: ${{ secrets.WP_USER }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
           VOICE_REEL_PM: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_INDEXING_SA: ${{ secrets.GOOGLE_INDEXING_SA }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
