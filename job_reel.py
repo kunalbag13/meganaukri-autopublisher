@@ -43,7 +43,7 @@ CARD_COLOURS = [(21, 82, 240), (190, 24, 60), (5, 122, 85), (109, 40, 217), (194
 CLIPS = {
     "struggle": ["7581268", "32244980", "32244983", "7581228", "9346266"],
     "city": ["36092620", "37222622", "37222615"],
-    "building": ["36302349", "13885687", "37349569", "7065832", "36064039"],
+    "building": ["13885687", "37349569", "7065832", "36064039"],
     "office": ["5483082", "19063512", "7652205", "7581331", "7581233", "7581173", "7581267"],
     "win": ["7581329", "7581327", "7581340"],
 }
@@ -65,7 +65,10 @@ NUMBER = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "se
 
 # ------------------------------------------------------------------ script
 def city_of(j):
-    parts = [p.strip() for p in re.split(r"\s*(?:&|,|/|\band\b|\bor\b)\s*", j.get("location") or "") if p.strip()]
+    """'Bangalore aur Chennai', or '' when the post only says India."""
+    parts = [p.strip() for p in re.split(r"\s*(?:&|,|/|\band\b|\bor\b)\s*", j.get("location") or "") if p.strip() and p.strip().lower() != "india"]
+    if not parts:
+        return ""
     return " aur ".join(parts[:2]) if len(parts) <= 2 else f"{parts[0]} aur {len(parts) - 1} cities"
 
 
@@ -110,7 +113,7 @@ def write_script(jobs, mode, seed):
         spoken = pick_hook(top, seed)
         beats = [("hook", spoken[0], spoken), ("who", f"{top['company']} mein hiring chalu hai.", top),
                  ("chip", f"Role hai, {role_short(top['role'])}.", ("💼", role_short(top["role"])))]
-        if top["location"]:
+        if city_of(top):
             beats.append(("chip", f"Location, {city_of(top)}.", ("📍", city_of(top).replace(" aur ", " & "))))
         say, chip = who_line(top)
         if say:
@@ -126,7 +129,7 @@ def write_script(jobs, mode, seed):
         beats = [("hook", f"Aaj {NUMBER.get(n, n)} companies mein hiring chalu hai. Number one last mein hai.", hook)]
         for rank in range(n, 0, -1):
             j = jobs[rank - 1]
-            beats.append(("rank", f"Number {NUMBER.get(rank, rank)}, {j['company']}. {role_short(j['role'])}, {city_of(j)}.", (rank, j)))
+            beats.append(("rank", f"Number {NUMBER.get(rank, rank)}, {j['company']}. {', '.join(x for x in (role_short(j['role']), city_of(j)) if x)}.", (rank, j)))
     beats.append(("cta", "Link bio mein hai. Aur ye reel us dost ko bhej, jisko sach mein job chahiye.", None))
     return beats
 
@@ -521,7 +524,9 @@ def make_job_reel(jobs, mode, out="job_reel.mp4", now=None, voice_path="reel_voi
             if name == "rank":
                 rank, j = data
                 c = company_sprite(j["company"], seed)
-                info = [chip_sprite("💼", role_short(j["role"])), chip_sprite("📍", city_of(j).replace(" aur ", " & "))]
+                info = [chip_sprite("💼", role_short(j["role"]))]
+                if city_of(j):
+                    info.append(chip_sprite("📍", city_of(j).replace(" aur ", " & ")))
                 chip = who_line(j)[1]
                 if chip:
                     info.append(chip_sprite("🎓", chip))
@@ -578,10 +583,10 @@ def make_job_reel(jobs, mode, out="job_reel.mp4", now=None, voice_path="reel_voi
                             y += s.height - 36
             else:
                 lt = t - t_cta
-                put(c, follow, W / 2, 330, scale=out_back(lt / 0.3), alpha=min(1, lt * 8))
+                put(c, follow, W / 2, 640, scale=out_back(lt / 0.3), alpha=min(1, lt * 8))
                 k = (lt - 0.55) / 0.35
-                put(c, send, W / 2, 560, scale=0.6 + 0.4 * out_back(k), alpha=min(1, max(0, k * 3)), angle=-2)
-                put(c, plane, W / 2 + 14 * math.sin(lt * 7), 900 + 10 * math.sin(lt * 9), scale=out_back(k), alpha=min(1, max(0, k * 3)),
+                put(c, send, W / 2, 830, scale=0.6 + 0.4 * out_back(k), alpha=min(1, max(0, k * 3)), angle=-2)
+                put(c, plane, W / 2 + 14 * math.sin(lt * 7), 1130 + 10 * math.sin(lt * 9), scale=out_back(k), alpha=min(1, max(0, k * 3)),
                     angle=8 * math.sin(lt * 7))
             caps.draw(c, t)
             put(c, brand, W / 2, 168)

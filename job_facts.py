@@ -80,10 +80,12 @@ def short_salary(raw):
 
 
 def fresher(j):
+    if re.search(r"return(ship|er|ing)|return[- ]to[- ]work|career (break|comeback)", j["role"], re.I):
+        return False  # for people coming back to work, not for freshers
     return bool(re.search(r"fresher|\b0\s*[-–to]+\s*\d|up to \d+ months|new grad|20(2[5-9])", j["experience"] + " " + j["role"]
                           + " " + j.get("eligibility", ""), re.I))
 
 
 def role_short(r):
-    r = re.sub(r"\s*[–\-|(].*$", "", r).strip() or r
+    r = re.sub(r"\s*(\s[–—\-]\s|[|(]).*$", "", r).strip() or r
     return " ".join(r.split()[:5])

@@ -17,7 +17,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: spot, args: spotlight 2026-12-23T05 online}
           - {name: count, args: countdown 2026-12-23T05 online}
           - {name: single, args: spotlight 2026-12-23T13 offline}
           - {name: spot2, args: spotlight 2026-12-22T14 online}

@@ -131,7 +131,7 @@ def speak(text, path, tempo=1.06):
                     raise RuntimeError(f"odd length {d:.1f}s for {n} words")
                 # trim silence at both ends, a touch faster, even loudness
                 subprocess.run([ffmpeg_bin(), "-y", "-v", "error", "-i", raw, "-af",
-                                "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                                "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse,"
                                 "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
                                 f"atempo={tempo},highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,"
                                 "loudnorm=I=-15:TP=-1.5:LRA=7", "-ar", "48000", "-ac", "1", path], check=True)
