@@ -1,5 +1,5 @@
 {
-  "career_no": 8,
+  "career_no": 9,
   "quiz_no": 6,
   "used_career": [
     "ci-015",
@@ -8,7 +8,8 @@
     "ci-017",
     "ci-018",
     "ci-019",
-    "ci-021"
+    "ci-021",
+    "ci-022"
   ],
   "used_resources": [
     "res-001",
@@ -51,7 +52,9 @@
     "ci-021-n7.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-17.png",
     "MegaNaukri_Referral_Email_Templates.docx": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Referral_Email_Templates.docx",
     "MegaNaukri_Referral_Email_Templates.pdf": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_Referral_Email_Templates.pdf",
-    "res-003.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-18.png"
+    "res-003.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-18.png",
+    "ci-022-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-19.png",
+    "ci-022-n8.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-20.png"
   },
   "poll": {
     "closed": "2026-12-21",
@@ -106,7 +109,9 @@
     "2026-12-22 Quiz #6 (Wipro Style | Aptitude) -> 25/25",
     "2026-12-22 IG QUIZ REEL OK | FB QUIZ REEL OK",
     "2026-12-23 Free Resource (res-003) -> 25/25",
-    "2026-12-23 FB OK | IG OK"
+    "2026-12-23 FB OK | IG OK",
+    "2026-12-24 Career Intelligence #8 (ci-022, strategy) -> 25/25",
+    "2026-12-24 FB OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
@@ -139,6 +144,8 @@
     "ci-021-n7.png": 2099,
     "MegaNaukri_Referral_Email_Templates.docx": 2123,
     "MegaNaukri_Referral_Email_Templates.pdf": 2124,
-    "res-003.png": 2126
+    "res-003.png": 2126,
+    "ci-022-web.png": 2162,
+    "ci-022-n8.png": 2164
   }
 }
