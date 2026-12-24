@@ -1,0 +1,98 @@
+{
+ "id": "v05-job-nahi-mil-rahi",
+ "pillar": "jobsearch",
+ "voice": "Puck",
+ "title": "Job Nahi Mil Rahi? 7 Mistakes Jo Zyada Tar Freshers Karte Hain",
+ "summary": "200 applications, zero calls? Is video me 7 job search mistakes aur har ek ka fix: targeted apply, ATS resume, project proof, careers page + referral, aptitude aur communication practice, interview answers, aur paid job scam se bachna.",
+ "tags": ["job nahi mil raha kya karu", "fresher job kaise dhunde", "job kaise milega", "how to get job as fresher", "fresher job search tips", "off campus jobs", "fresher jobs 2026", "referral for freshers", "meganaukri"],
+ "checked": "24 Dec 2026",
+ "sources": [
+  "MegaNaukri Referral and Cold Email Templates: https://meganaukri.in/referral-cold-email-templates-freshers/",
+  "MegaNaukri Free Fresher Resume Kit: https://meganaukri.in/free-fresher-resume-kit-templates/"
+ ],
+ "description_extra": [
+  "Referral templates (copy-paste): https://meganaukri.in/referral-cold-email-templates-freshers/?utm_source=youtube&utm_medium=video&utm_campaign=jobsearch&utm_content=v05-job-nahi-mil-rahi",
+  "Free resume kit: https://meganaukri.in/free-fresher-resume-kit-templates/?utm_source=youtube&utm_medium=video&utm_campaign=jobsearch&utm_content=v05-job-nahi-mil-rahi"
+ ],
+ "thumbnails": [
+  {"small": "200 applied, 0 calls?", "big": "Job Nahi Mil Rahi?", "color": "red", "badge": "7 MISTAKES"},
+  {"small": "Freshers, fix this", "big": "Problem Tum Nahi, Process Hai", "color": "acc", "badge": "7 FIXES"}
+ ],
+ "chapters": [
+  {"title": "Intro", "beats": [
+   {"cap": "200 applications. Zero calls. Aur LinkedIn kholo to sab \"Happy to share I've joined\" post kar rahe hain. Relatable?",
+    "say": "Two hundred applications. Zero calls. और LinkedIn खोलो तो सब Happy to share I've joined post कर रहे हैं. Relatable?",
+    "show": {"type": "stat", "value": "200 → 0", "label": "applications bheje, ek bhi call nahi", "color": "red"}},
+   {"cap": "Bro, problem tum nahi ho. Problem tumhara process hai. Aur process theek ho sakta hai.",
+    "say": "Bro, problem तुम नहीं हो. Problem तुम्हारा process है. और process ठीक हो सकता है.",
+    "show": {"type": "title", "kicker": "Real talk", "text": "Problem tum nahi, process hai", "color": "acc"}},
+   {"cap": "Aaj 7 mistakes jo almost har fresher karta hai, aur har ek ka exact fix. End tak dekhna, last wali sabse dangerous hai.",
+    "say": "आज seven mistakes जो almost हर fresher करता है, और हर एक का exact fix. End तक देखना, last वाली सबसे dangerous है.",
+    "show": {"type": "title", "kicker": "Is video me", "text": "7 Mistakes + 7 Fixes", "color": "acc"}}
+  ]},
+  {"title": "Mistake 1-2: Apply + resume", "beats": [
+   {"cap": "Mistake 1: spray and pray. Ek din me 50 jobs pe Easy Apply, same resume ke saath. Feels productive, right?",
+    "say": "Mistake one: spray and pray. एक दिन में fifty jobs पे Easy Apply, same resume के साथ. Feels productive, right?",
+    "show": {"type": "title", "kicker": "Mistake #1", "text": "50 Easy Apply, same resume", "color": "red"}},
+   {"cap": "But ek opening pe hazaron applications aati hain, aur generic resume neeche chala jaata hai. Fix: roz 5 se 10 applications, but har ek ke liye resume ke top 3 skills job description se match karo.",
+    "say": "But एक opening पे हज़ारों applications आती हैं, और generic resume नीचे चला जाता है. Fix: रोज़ five से ten applications, but हर एक के लिए resume के top three skills job description से match करो.",
+    "show": {"type": "compare", "left": "Spray and pray", "right": "Targeted", "rows": [["50 applies / day", "5-10 applies / day"], ["Same resume", "Top 3 skills matched to JD"], ["0 calls", "Better shortlist chance"]]}},
+   {"cap": "Mistake 2: resume jo ATS padh hi nahi paata. Fancy two-column Canva design, photo, skill bars.",
+    "say": "Mistake two: resume जो ATS पढ़ ही नहीं पाता. Fancy two column Canva design, photo, skill bars.",
+    "show": {"type": "title", "kicker": "Mistake #2", "text": "Fancy resume, ATS confused", "color": "red"}},
+   {"cap": "Fix: simple one column, ek font, clear headings. Humari pichli video me poora resume fix dikhaya hai, aur free template ka link description me hai.",
+    "say": "Fix: simple one column, एक font, clear headings. हमारी पिछली video में पूरा resume fix दिखाया है, और free template का link description में है.",
+    "show": {"type": "list", "title": "Fix", "mark": "ok", "items": ["1 column, 1 page", "1 font, clear headings", "Free template: link description me"]}}
+  ]},
+  {"title": "Mistake 3-4: Proof + channels", "beats": [
+   {"cap": "Mistake 3: projects ka zero proof. Built an e-commerce website. Okay, link kahan hai?",
+    "say": "Mistake three: projects का zero proof. Built an e-commerce website. Okay, link कहाँ है?",
+    "show": {"type": "title", "kicker": "Mistake #3", "text": "Project hai, proof nahi", "color": "red"}},
+   {"cap": "Fresher ke paas experience nahi hota, to projects hi experience hain. Har project ke saath GitHub ya live link, aur ek line: kya problem solve kiya, kaunsa tech, kya result.",
+    "say": "Fresher के पास experience नहीं होता, तो projects ही experience हैं. हर project के साथ GitHub या live link, और एक line: क्या problem solve किया, कौन सा tech, क्या result.",
+    "show": {"type": "steps", "title": "Har project ki 1 line", "items": ["Problem: kya solve kiya", "Tech: kya use kiya", "Result: kya hua (sach wala)", "Link: GitHub / live"]}},
+   {"cap": "Mistake 4: sirf job portals pe depend rehna. Wahan sabse zyada bheed hai.",
+    "say": "Mistake four: सिर्फ़ job portals पे depend रहना. वहाँ सबसे ज़्यादा भीड़ है.",
+    "show": {"type": "title", "kicker": "Mistake #4", "text": "Sirf job portals", "color": "red"}},
+   {"cap": "Fix: apni top 20 target companies ki list banao. Unke careers page har hafte check karo. Aur LinkedIn pe un companies ke employees se politely referral maango: short message, specific role, resume attached.",
+    "say": "Fix: अपनी top twenty target companies की list बनाओ. उनके careers page हर हफ़्ते check करो. और LinkedIn पे उन companies के employees से politely referral माँगो: short message, specific role, resume attached.",
+    "show": {"type": "list", "title": "3 channels use karo", "mark": "ok", "items": ["Job portals (thoda)", "Company careers page (weekly)", "Referral: LinkedIn pe short, specific message"]}},
+   {"cap": "\"Sir please refer me\" mat likho. Role ka naam, job ID, aur do line me kyun fit ho. Copy-paste templates MegaNaukri pe hain, link description me.",
+    "say": "Sir please refer me मत लिखो. Role का नाम, job ID, और दो line में क्यों fit हो. Copy paste templates MegaNaukri पे हैं, link description में.",
+    "show": {"type": "compare", "left": "Ignored", "right": "Gets replies", "rows": [["\"Sir please refer me\"", "Role + job ID + 2-line fit"], ["No resume", "Resume attached"]]}}
+  ]},
+  {"title": "Mistake 5-6: Tests + interview", "beats": [
+   {"cap": "Mistake 5: aptitude aur communication ko ignore karna. Mass hiring wali companies pehle online test leti hain, aur bahut log interview tak pahunchte hi nahi.",
+    "say": "Mistake five: aptitude और communication को ignore करना. Mass hiring वाली companies पहले online test लेती हैं, और बहुत लोग interview तक पहुँचते ही नहीं.",
+    "show": {"type": "steps", "title": "Mass hiring ka funnel", "items": ["Apply", "Online test (aptitude, coding)", "Communication round", "Interview", "Offer"]}},
+   {"cap": "Fix: roz 30 minute aptitude, aur hafte me do baar English bolne ki practice. Apna answer record karke suno. Awkward lagega, but kaam karta hai.",
+    "say": "Fix: रोज़ thirty minute aptitude, और हफ़्ते में दो बार English बोलने की practice. अपना answer record करके सुनो. Awkward लगेगा, but काम करता है.",
+    "show": {"type": "list", "title": "Daily routine", "mark": "ok", "items": ["30 min aptitude", "2x / week speaking practice", "Record + suno"]}},
+   {"cap": "Mistake 6: interview me ratta answers. Tell me about yourself pe poora resume suna dena.",
+    "say": "Mistake six: interview में रट्टा answers. Tell me about yourself पे पूरा resume सुना देना.",
+    "show": {"type": "title", "kicker": "Mistake #6", "text": "Ratta answers", "color": "red"}},
+   {"cap": "Fix: 60 second ka answer: tum abhi kya ho, ek proof, aur ye role kyun. Aur har project pe 3 sawaal ke liye ready raho: kya banaya, kya problem aayi, kya seekha.",
+    "say": "Fix: sixty second का answer: तुम अभी क्या हो, एक proof, और ये role क्यों. और हर project पे three सवाल के लिए ready रहो: क्या बनाया, क्या problem आई, क्या सीखा.",
+    "show": {"type": "list", "title": "Har project pe ready raho", "mark": "ok", "items": ["Kya banaya?", "Kya problem aayi?", "Kya seekha?"]}}
+  ]},
+  {"title": "Mistake 7: Paying for a job", "beats": [
+   {"cap": "Aur mistake 7, sabse dangerous: paise dekar job lene ki koshish. Rs 10,000 do, guaranteed job.",
+    "say": "और mistake seven, सबसे dangerous: पैसे देकर job लेने की कोशिश. Ten thousand rupees दो, guaranteed job.",
+    "show": {"type": "title", "kicker": "Mistake #7", "text": "\"Pay Rs 10,000, job guaranteed\"", "color": "red"}},
+   {"cap": "Genuine companies job dene ke liye paise nahi maangti. TCS, Infosys aur Accenture ne apne official pages pe clearly likha hai ki wo recruitment ke liye koi fee nahi lete.",
+    "say": "Genuine companies job देने के लिए पैसे नहीं माँगतीं. TCS, Infosys और Accenture ने अपने official pages पे clearly लिखा है कि वो recruitment के लिए कोई fee नहीं लेते.",
+    "show": {"type": "list", "title": "Official: no fee", "mark": "ok", "items": ["TCS: no payment at any stage", "Infosys: no fees for recruitment", "Accenture: no agency authorized to collect money"]}},
+   {"cap": "Koi bhi paise maange, deposit, training fee, registration, wahi red flag hai. Paise chale gaye ho to turant 1930 pe call karo.",
+    "say": "कोई भी पैसे माँगे, deposit, training fee, registration, वही red flag है. पैसे चले गए हों तो तुरंत nineteen thirty पे call करो.",
+    "show": {"type": "cta", "text": "Pay for job = SCAM", "lines": ["Fraud? Call 1930", "cybercrime.gov.in"]}}
+  ]},
+  {"title": "Recap", "beats": [
+   {"cap": "Recap: targeted apply, simple ATS resume, projects ka proof, careers page aur referral, aptitude aur communication practice, real answers, aur kabhi paise mat do.",
+    "say": "Recap: targeted apply, simple ATS resume, projects का proof, careers page और referral, aptitude और communication practice, real answers, और कभी पैसे मत दो.",
+    "show": {"type": "list", "title": "7 Fixes", "mark": "ok", "reveal": false, "items": ["Roz 5-10 targeted applies", "Simple ATS resume", "Projects with links", "Careers page + referral", "Aptitude + speaking practice", "60-sec answers, project prep", "Never pay for a job"]}},
+   {"cap": "Roz ki verified fresher jobs MegaNaukri pe milti hain, link description me. Comment me batao tumhara biggest struggle kya hai, agli video usi pe.",
+    "say": "रोज़ की verified fresher jobs MegaNaukri पे मिलती हैं, link description में. Comment में बताओ तुम्हारा biggest struggle क्या है, अगली video उसी पे.",
+    "show": {"type": "cta", "text": "Verified fresher jobs. Daily.", "lines": ["meganaukri.in/jobs-today", "Telegram: t.me/meganaukri"]}}
+  ]}
+ ]
+}

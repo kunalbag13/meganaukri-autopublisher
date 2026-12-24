@@ -1,0 +1,92 @@
+{
+ "id": "v04-tell-me-about-yourself",
+ "pillar": "interview",
+ "voice": "Puck",
+ "title": "Tell Me About Yourself for Freshers: 60-Second Answer + 3 Examples",
+ "summary": "Interview ka pehla sawaal: Tell me about yourself. Is video me 60 second ka Present, Past, Future formula, 3 fresher examples (IT, non-IT, career gap), aur wo galtiyan jo pehle 10 second me impression kharab karti hain.",
+ "tags": ["tell me about yourself", "tell me about yourself for freshers", "tell me about yourself interview", "tell me about yourself in hindi", "self introduction for freshers", "hr interview questions for freshers", "interview tips for freshers", "fresher jobs", "meganaukri"],
+ "checked": "24 Dec 2026",
+ "sources": ["MegaNaukri: \"Tell me about yourself\" is not your biography: https://meganaukri.in/tell-me-about-yourself-is-not-your-biography/"],
+ "description_extra": ["Full guide + template: https://meganaukri.in/tell-me-about-yourself-is-not-your-biography/?utm_source=youtube&utm_medium=video&utm_campaign=interview&utm_content=v04-tell-me-about-yourself", "Examples ke naam aur projects sirf example hain. Apni real details use karo."],
+ "thumbnails": [
+  {"small": "Interview ka 1st sawaal", "big": "Tell Me About Yourself", "color": "acc", "badge": "60 SEC FORMULA"},
+  {"small": "Freshers, ye mat bolna", "big": "Self Intro Galat Hai?", "color": "red", "badge": "3 EXAMPLES"}
+ ],
+ "chapters": [
+  {"title": "Intro", "beats": [
+   {"cap": "Interview start hota hai, aur pehla sawaal: So, tell me about yourself. Aur zyada tar freshers yahin pe apni poori biography suna dete hain.",
+    "say": "Interview start होता है, और पहला सवाल: So, tell me about yourself. और ज़्यादा तर freshers यहीं पे अपनी पूरी biography सुना देते हैं.",
+    "show": {"type": "quote", "text": "So, tell me about yourself.", "by": "Har interviewer, pehla sawaal", "source": ""}},
+   {"cap": "My name is Rahul, my father is a businessman, I did my schooling from... Interviewer ka dimaag yahin off ho jaata hai.",
+    "say": "My name is Rahul, my father is a businessman, I did my schooling from... Interviewer का दिमाग यहीं off हो जाता है.",
+    "show": {"type": "list", "title": "Ye mat bolo", "mark": "x", "items": ["Father / family ki details", "School ke marks", "Hobbies se start", "3 minute ki life story"]}},
+   {"cap": "Kyunki tumhara resume unke saamne already hai. Unhe sirf ye jaanna hai: tum is job ke liye fit kyun ho. Aaj ek 60 second ka formula aur 3 ready examples.",
+    "say": "क्योंकि तुम्हारा resume उनके सामने already है. उन्हें सिर्फ़ ये जानना है: तुम इस job के लिए fit क्यों हो. आज एक sixty second का formula और three ready examples.",
+    "show": {"type": "title", "kicker": "Is video me", "text": "60-second formula + 3 examples", "sub": "IT fresher, non-IT fresher, career gap", "color": "acc"}}
+  ]},
+  {"title": "The 60-second formula", "beats": [
+   {"cap": "Formula ka naam hai Present, Past, Future. Teen parts, 60 se 75 second.",
+    "say": "Formula का नाम है Present, Past, Future. तीन parts, sixty से seventy five second.",
+    "show": {"type": "steps", "title": "Present → Past → Future", "items": ["Present: tum abhi kya ho", "Past: 1-2 proof (project, internship, skill)", "Future: ye role, is company me, kyun"]}},
+   {"cap": "Present: tum abhi kya ho. Naam, degree, branch, college, passing year. Bas ek line.",
+    "say": "Present: तुम अभी क्या हो. नाम, degree, branch, college, passing year. बस एक line.",
+    "show": {"type": "title", "kicker": "Part 1: Present", "text": "Tum abhi kya ho", "sub": "Naam, degree, branch, college, year. Ek line.", "color": "acc"}},
+   {"cap": "Past: ek ya do proof. Final year project, kaunsi skills use ki, aur usne kya kiya. Internship ya certification ho to wo bhi, but sirf agar sach hai.",
+    "say": "Past: एक या दो proof. Final year project, कौन सी skills use कीं, और उसने क्या किया. Internship या certification हो तो वो भी, but सिर्फ़ अगर सच है.",
+    "show": {"type": "title", "kicker": "Part 2: Past", "text": "1-2 proof, sirf sach", "sub": "Project, internship, certification", "color": "acc"}},
+   {"cap": "Future: ye role kyun, aur ye company kyun. Company ki website ya job post se ek real reason lo. Generic \"good company\" mat bolo.",
+    "say": "Future: ये role क्यों, और ये company क्यों. Company की website या job post से एक real reason लो. Generic good company मत बोलो.",
+    "show": {"type": "compare", "left": "Generic", "right": "Specific", "rows": [["\"It's a reputed company\"", "\"Your team builds payment APIs, I built one in my project\""], ["\"I want to learn\"", "\"Job post asks Java + SQL, which I used daily\""]]}}
+  ]},
+  {"title": "Example 1: IT fresher", "beats": [
+   {"cap": "Example 1, IT fresher. Suno pura answer.",
+    "say": "Example one, IT fresher. सुनो पूरा answer.",
+    "show": {"type": "title", "kicker": "Example 1", "text": "IT fresher (B.Tech CSE)", "sub": "Example only. Apni real details lagao.", "color": "acc"}},
+   {"cap": "I'm Priya, a 2026 B.Tech Computer Science graduate. In my final year, I built a hostel complaint app using Java, Spring Boot and MySQL, which our hostel used for two months.",
+    "say": "I'm Priya, a twenty twenty six B.Tech Computer Science graduate. In my final year, I built a hostel complaint app using Java, Spring Boot and MySQL, which our hostel used for two months.",
+    "show": {"type": "quote", "text": "I'm Priya, a 2026 B.Tech CSE graduate. In my final year, I built a hostel complaint app using Java, Spring Boot and MySQL...", "by": "Present + Past", "source": ""}},
+   {"cap": "I'm applying for this Java developer role because your job post focuses on backend APIs, and that's exactly what I enjoyed most in my project.",
+    "say": "I'm applying for this Java developer role because your job post focuses on backend APIs, and that's exactly what I enjoyed most in my project.",
+    "show": {"type": "quote", "text": "I'm applying for this Java developer role because your job post focuses on backend APIs, and that's what I enjoyed most in my project.", "by": "Future", "source": ""}},
+   {"cap": "Dekho, 30 second bhi nahi laga. Aur interviewer ke paas ab agla sawaal ready hai: project ke baare me batao. Tumne khud conversation apne strong area pe le aaya.",
+    "say": "देखो, thirty second भी नहीं लगा. और interviewer के पास अब अगला सवाल ready है: project के बारे में बताओ. तुम खुद conversation अपने strong area पे ले आए.",
+    "show": {"type": "title", "kicker": "Why it works", "text": "Agla sawaal tumhare strong area pe", "color": "green"}}
+  ]},
+  {"title": "Example 2: Non-IT fresher", "beats": [
+   {"cap": "Example 2, non-IT fresher, jaise B.Com, customer support ya operations role ke liye.",
+    "say": "Example two, non IT fresher, जैसे B.Com, customer support या operations role के लिए.",
+    "show": {"type": "title", "kicker": "Example 2", "text": "Non-IT fresher (B.Com)", "sub": "Support / operations role", "color": "acc"}},
+   {"cap": "I'm Aman, a 2026 B.Com graduate. During college, I worked part-time at a local store, handling billing and customer queries for about a year.",
+    "say": "I'm Aman, a twenty twenty six B.Com graduate. During college, I worked part time at a local store, handling billing and customer queries for about a year.",
+    "show": {"type": "quote", "text": "I'm Aman, a 2026 B.Com graduate. During college, I worked part-time at a local store, handling billing and customer queries...", "by": "Present + Past", "source": ""}},
+   {"cap": "That's where I learned to stay calm with customers. This support role needs that, plus Excel, which I used for the store's daily sales sheet.",
+    "say": "That's where I learned to stay calm with customers. This support role needs that, plus Excel, which I used for the store's daily sales sheet.",
+    "show": {"type": "quote", "text": "That's where I learned to stay calm with customers. This role needs that, plus Excel, which I used daily.", "by": "Future", "source": ""}},
+   {"cap": "Part-time job, family business, college fest ka event manage kiya, ye sab real experience hai. Bas usse role se jodna aana chahiye.",
+    "say": "Part time job, family business, college fest का event manage किया, ये सब real experience है. बस उसे role से जोड़ना आना चाहिए.",
+    "show": {"type": "list", "title": "Ye bhi experience hai", "mark": "ok", "items": ["Part-time job", "Family business me help", "College fest / event management", "Volunteering"]}}
+  ]},
+  {"title": "Example 3: Career gap", "beats": [
+   {"cap": "Example 3, career gap. Bahut log gap chhupane ki koshish karte hain. Mat chhupao. Seedha, short, aur positive bolo.",
+    "say": "Example three, career gap. बहुत लोग gap छुपाने की कोशिश करते हैं. मत छुपाओ. सीधा, short, और positive बोलो.",
+    "show": {"type": "title", "kicker": "Example 3", "text": "Career gap? Chhupao mat.", "sub": "Seedha, short, positive", "color": "acc"}},
+   {"cap": "I graduated in 2024. I took a year to prepare for government exams, and then decided tech suits me better. Since then, I've completed a SQL and Power BI course and built two dashboards.",
+    "say": "I graduated in twenty twenty four. I took a year to prepare for government exams, and then decided tech suits me better. Since then, I've completed a SQL and Power BI course and built two dashboards.",
+    "show": {"type": "quote", "text": "I took a year to prepare for government exams, then decided tech suits me better. Since then, I've completed a SQL and Power BI course and built two dashboards.", "by": "Gap + what you did after", "source": ""}},
+   {"cap": "Gap ek line me, phir turant batao us time me kya seekha ya banaya. Interviewer ko excuse nahi, direction chahiye.",
+    "say": "Gap एक line में, फिर तुरंत बताओ उस time में क्या सीखा या बनाया. Interviewer को excuse नहीं, direction चाहिए.",
+    "show": {"type": "compare", "left": "Avoid", "right": "Do", "rows": [["Lambi kahani, excuses", "Gap ek line me"], ["Gap chhupana", "Uske baad kya seekha / banaya"]]}}
+  ]},
+  {"title": "Practice + recap", "beats": [
+   {"cap": "Practice kaise karo: answer likho, phone pe timer lagao, aur zor se bolo. 75 second se upar gaya to kaato. Teen baar record karke suno.",
+    "say": "Practice कैसे करो: answer लिखो, phone पे timer लगाओ, और ज़ोर से बोलो. Seventy five second से ऊपर गया तो काटो. तीन बार record करके सुनो.",
+    "show": {"type": "steps", "title": "Practice in 10 minutes", "items": ["Answer likho (Present, Past, Future)", "Timer: 60-75 sec", "Zor se bolo, record karo", "Lamba hai to kaato"]}},
+   {"cap": "Ratta mat maaro. Points yaad rakho, words nahi. Warna nervous hote hi sab bhool jaoge.",
+    "say": "रट्टा मत मारो. Points याद रखो, words नहीं. वरना nervous होते ही सब भूल जाओगे.",
+    "show": {"type": "title", "kicker": "Tip", "text": "Points yaad rakho, words nahi", "color": "acc"}},
+   {"cap": "Recap: biography nahi, Present, Past, Future. 60 second. Ek sach wala proof. Aur company ka ek real reason. Full template MegaNaukri pe hai, link description me.",
+    "say": "Recap: biography नहीं, Present, Past, Future. Sixty second. एक सच वाला proof. और company का एक real reason. Full template MegaNaukri पे है, link description में.",
+    "show": {"type": "cta", "text": "Free template: Tell me about yourself", "lines": ["meganaukri.in", "Link description me"]}}
+  ]}
+ ]
+}

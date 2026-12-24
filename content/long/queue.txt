@@ -1,0 +1,5 @@
+# Daily long-video queue (top first). The daily run takes the first one not in long_state.json.
+content/long/v02-fresher-resume-mistakes.json
+content/long/v03-tcs-nqt-2027.json
+content/long/v04-tell-me-about-yourself.json
+content/long/v05-job-nahi-mil-rahi.json

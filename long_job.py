@@ -119,6 +119,26 @@ def description(script, chapters):
     return "\n".join(lines)[:4900]
 
 
+STATE = os.path.join(HERE, "long_state.json")
+
+
+def load_state():
+    try:
+        return json.load(open(STATE, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"published": {}}
+
+
+def next_script():
+    """First script in content/long/queue.txt that is not in long_state.json yet (None when the queue is used up)."""
+    done = load_state()["published"]
+    for line in open(os.path.join(HERE, "content", "long", "queue.txt"), encoding="utf-8"):
+        line = line.split("#")[0].strip()
+        if line and os.path.splitext(os.path.basename(line))[0] not in done:
+            return line
+    return None
+
+
 def main(path):
     from long_video import render, thumbnail
     script = json.load(open(path, encoding="utf-8"))
@@ -140,9 +160,15 @@ def main(path):
         print("[DRY] not uploaded")
         return
     import yt_post
-    ok, info = yt_post.upload(video, script["title"], desc, script.get("tags", []), publish=False, shorts=False,
+    public = os.environ.get("LONG_PUBLIC") == "1"
+    ok, info = yt_post.upload(video, script["title"], desc, script.get("tags", []), publish=public, shorts=False,
                               synthetic=False)
     print(f"[YOUTUBE] {'OK' if ok else 'FAILED'} {info}")
+    if ok:
+        st = load_state()
+        st["published"][script["id"]] = {"url": info, "date": time.strftime("%Y-%m-%d"), "title": script["title"]}
+        with open(STATE, "w", encoding="utf-8") as f:
+            json.dump(st, f, ensure_ascii=False, indent=1)
     if ok and thumbs:
         vid = info.split("youtu.be/")[1].split()[0]
         print("[YOUTUBE]", yt_post.set_thumbnail(vid, thumbs[0]))
@@ -151,4 +177,7 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1] == "--next":  # prints the next queued script path (empty when the queue is used up)
+        print(next_script() or "")
+    else:
+        main(sys.argv[1])
