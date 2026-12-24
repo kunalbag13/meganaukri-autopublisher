@@ -11,7 +11,7 @@ on:
         description: 'Script path, e.g. content/long/v02-fresher-resume-mistakes.json (empty = next in queue)'
         default: ''
       dry:
-        description: 'Dry run: render only, no YouTube upload (1 = yes)'
+        description: 'Dry run: render only, no YouTube upload (1 = yes, 0 = upload)'
         default: '1'
       public:
         description: 'Upload as public (1) or private (empty)'
@@ -52,7 +52,7 @@ jobs:
         with:
           path: long_out/*/ch*.wav
           key: long-tts-${{ hashFiles(steps.pick.outputs.script) }}-${{ github.run_id }}
-          restore-keys: long-tts-${{ hashFiles(steps.pick.outputs.script) }}
+          restore-keys: long-tts-${{ hashFiles(steps.pick.outputs.script) }}-
       - name: make video
         if: steps.pick.outputs.script != ''
         env:
