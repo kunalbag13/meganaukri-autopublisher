@@ -1,0 +1,387 @@
+{
+ "id": "v03-tcs-nqt-2027",
+ "pillar": "prep",
+ "voice": "Puck",
+ "title": "TCS NQT 2027: Ninja vs Digital vs Prime | Pattern, Salary, Full Plan",
+ "summary": "TCS NQT 2027 ki full guide: eligibility, exam pattern (Foundation + Advanced), Ninja vs Digital vs Prime ka difference, CTC, NextStep registration steps aur 60-day preparation plan. 2027 batch ka official notice abhi nahi aaya hai, isliye details 2026 drive ke official pattern se hain.",
+ "tags": [
+  "tcs nqt 2027",
+  "tcs nqt 2027 preparation",
+  "tcs nqt 2027 syllabus",
+  "tcs nqt registration process",
+  "tcs ninja digital prime",
+  "tcs nqt exam pattern",
+  "tcs ninja in hand salary",
+  "tcs hiring 2027 batch",
+  "fresher jobs",
+  "meganaukri"
+ ],
+ "checked": "24 Dec 2026",
+ "sources": [
+  "Ninja, Digital, Prime 2027 summary (Masai School, cites TCS NQT page): https://www.masaischool.com/resources/tcs-ninja-digital-prime-2027"
+ ],
+ "description_extra": [
+  "2027 batch ka TCS NQT notice abhi official nahi hai. Dates aur rules ke liye hamesha TCS NextStep portal check karo. TCS recruitment ke liye koi fee nahi leta."
+ ],
+ "thumbnails": [
+  {
+   "small": "2027 batch",
+   "big": "TCS NQT: Ninja, Digital ya Prime?",
+   "color": "acc",
+   "badge": "FULL ROADMAP"
+  },
+  {
+   "small": "Same exam, 3 results",
+   "big": "TCS Prime Kaise Milega?",
+   "color": "green",
+   "badge": "9+ LPA ROLE"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Intro",
+   "beats": [
+    {
+     "cap": "TCS NQT ek hi exam hai. But result teen alag careers ho sakte hain: Ninja, Digital ya Prime.",
+     "say": "TCS NQT एक ही exam है. But result तीन अलग careers हो सकते हैं: Ninja, Digital या Prime.",
+     "show": {
+      "type": "title",
+      "kicker": "TCS NQT 2027",
+      "text": "1 exam. 3 roles.",
+      "sub": "Ninja, Digital, Prime",
+      "color": "acc"
+     }
+    },
+    {
+     "cap": "Aur in teeno ke package me bada difference hai. Same exam, alag result, kyunki kaunsa section kitna strong hai, wahi decide karta hai.",
+     "say": "और इन तीनों के package में बड़ा difference है. Same exam, अलग result, क्योंकि कौन सा section कितना strong है, वही decide करता है.",
+     "show": {
+      "type": "steps",
+      "title": "Ek exam, teen raaste",
+      "items": [
+       "Foundation strong: Ninja",
+       "Foundation + Advanced: Digital",
+       "Advanced coding top: Prime"
+      ]
+     }
+    },
+    {
+     "cap": "Ek zaroori baat pehle: 2027 batch ka official NQT notice abhi aaya nahi hai. Is video me sab kuch 2026 drive ke official pattern pe hai. Notice aate hi MegaNaukri pe update aayega.",
+     "say": "एक ज़रूरी बात पहले: twenty twenty seven batch का official NQT notice अभी आया नहीं है. इस video में सब कुछ twenty twenty six drive के official pattern पे है. Notice आते ही MegaNaukri पे update आएगा.",
+     "show": {
+      "type": "title",
+      "kicker": "Note",
+      "text": "2027 notice abhi official nahi",
+      "sub": "Ye video 2026 drive ke official pattern pe hai",
+      "color": "red"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Eligibility",
+   "beats": [
+    {
+     "cap": "Eligibility. 2026 drive me rule tha: 10th, 12th, diploma, graduation, sab me 60 percent ya equivalent CGPA.",
+     "say": "Eligibility. Twenty twenty six drive में rule था: tenth, twelfth, diploma, graduation, सब में sixty percent या equivalent CGPA.",
+     "show": {
+      "type": "stat",
+      "value": "60%",
+      "label": "10th, 12th, diploma, graduation: har jagah",
+      "source": "TCS NQT eligibility, 2026 drive",
+      "color": "acc"
+     }
+    },
+    {
+     "cap": "Saath me: koi pending backlog nahi, education gap 24 months se zyada nahi, aur full-time course hona chahiye.",
+     "say": "साथ में: कोई pending backlog नहीं, education gap twenty four months से ज़्यादा नहीं, और full time course होना चाहिए.",
+     "show": {
+      "type": "list",
+      "title": "Eligibility checklist",
+      "mark": "ok",
+      "items": [
+       "60% ya equivalent CGPA, har level pe",
+       "Koi pending backlog nahi",
+       "Gap 24 months se zyada nahi",
+       "Full-time course"
+      ]
+     }
+    },
+    {
+     "cap": "Agar tum borderline pe ho, to abhi se backlog clear karo. Ye sab document verification me check hota hai, aur wahan jhooth nahi chalta.",
+     "say": "अगर तुम borderline पे हो, तो अभी से backlog clear करो. ये सब document verification में check होता है, और वहाँ झूठ नहीं चलता.",
+     "show": {
+      "type": "title",
+      "kicker": "Tip",
+      "text": "Backlog abhi clear karo",
+      "sub": "Document verification me sab check hota hai",
+      "color": "acc"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Exam pattern",
+   "beats": [
+    {
+     "cap": "Exam pattern. Total 190 minutes, TCS iON centre pe. Do parts hain: Foundation aur Advanced.",
+     "say": "Exam pattern. Total one ninety minutes, TCS iON centre पे. दो parts हैं: Foundation और Advanced.",
+     "show": {
+      "type": "stat",
+      "value": "190 min",
+      "label": "Foundation 75 min + Advanced 115 min",
+      "source": "TCS NQT pattern, 2026 drive",
+      "color": "acc"
+     }
+    },
+    {
+     "cap": "Foundation 75 minute ka hai: Numerical Ability, Verbal Ability aur Reasoning Ability. Ye Ninja ke liye base hai.",
+     "say": "Foundation seventy five minute का है: Numerical Ability, Verbal Ability और Reasoning Ability. ये Ninja के लिए base है.",
+     "show": {
+      "type": "list",
+      "title": "Part 1: Foundation (75 min)",
+      "mark": "ok",
+      "items": [
+       "Numerical Ability",
+       "Verbal Ability",
+       "Reasoning Ability"
+      ]
+     }
+    },
+    {
+     "cap": "Advanced 115 minute ka hai: Advanced Quant aur Reasoning, aur Advanced Coding, jo akela 90 minute ka hai. Digital aur Prime ka chance yahin se banta hai.",
+     "say": "Advanced one fifteen minute का है: Advanced Quant और Reasoning, और Advanced Coding, जो अकेला ninety minute का है. Digital और Prime का chance यहीं से बनता है.",
+     "show": {
+      "type": "list",
+      "title": "Part 2: Advanced (115 min)",
+      "mark": "ok",
+      "items": [
+       "Advanced Quant + Reasoning (25 min)",
+       "Advanced Coding (90 min)",
+       "Digital / Prime ka gate"
+      ]
+     }
+    },
+    {
+     "cap": "Simple rule yaad rakho. Sirf aptitude strong hai, to Ninja target karo. Coding bhi strong hai, to Digital ya Prime.",
+     "say": "Simple rule याद रखो. सिर्फ़ aptitude strong है, तो Ninja target करो. Coding भी strong है, तो Digital या Prime.",
+     "show": {
+      "type": "compare",
+      "left": "Aptitude only",
+      "right": "Aptitude + Coding",
+      "rows": [
+       [
+        "Ninja target",
+        "Digital / Prime target"
+       ],
+       [
+        "Foundation pe focus",
+        "Advanced coding roz practice"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Package: Ninja vs Digital vs Prime",
+   "beats": [
+    {
+     "cap": "Ab package. TCS ke NQT page ke hisaab se, 2026 drive me UG freshers ke liye Digital ka CTC lagbhag 7.1 se 7.3 LPA tha.",
+     "say": "अब package. TCS के NQT page के हिसाब से, twenty twenty six drive में UG freshers के लिए Digital का CTC लगभग seven point one से seven point three LPA था.",
+     "show": {
+      "type": "stat",
+      "value": "7.1 - 7.3 LPA",
+      "label": "TCS Digital, UG fresher CTC",
+      "source": "TCS NQT page (2026 drive), via Masai School",
+      "color": "acc"
+     }
+    },
+    {
+     "cap": "Aur Prime ka 9.1 se 9.3 LPA. PG walon ke liye ye aur upar jaata hai.",
+     "say": "और Prime का nine point one से nine point three LPA. PG वालों के लिए ये और ऊपर जाता है.",
+     "show": {
+      "type": "stat",
+      "value": "9.1 - 9.3 LPA",
+      "label": "TCS Prime, UG fresher CTC",
+      "source": "TCS NQT page (2026 drive), via Masai School",
+      "color": "green"
+     }
+    },
+    {
+     "cap": "Ninja ka official number us page pe nahi diya hai, to main koi random number nahi bolunga. Exact figure tumhare offer letter me hoga.",
+     "say": "Ninja का official number उस page पे नहीं दिया है, तो मैं कोई random number नहीं बोलूँगा. Exact figure तुम्हारे offer letter में होगा.",
+     "show": {
+      "type": "list",
+      "title": "CTC (UG fresher, 2026 drive)",
+      "mark": "ok",
+      "reveal": false,
+      "items": [
+       "Ninja: official figure offer letter me",
+       "Digital: ~7.1 - 7.3 LPA",
+       "Prime: ~9.1 - 9.3 LPA"
+      ]
+     }
+    },
+    {
+     "cap": "Aur yaad rakho, CTC aur in-hand alag hote hain. PF, gratuity, tax aur variable pay ke baad mahine ka in-hand, CTC divided by 12 se kam hi aata hai.",
+     "say": "और याद रखो, CTC और in hand अलग होते हैं. PF, gratuity, tax और variable pay के बाद महीने का in hand, CTC divided by twelve से कम ही आता है.",
+     "show": {
+      "type": "list",
+      "title": "CTC se in-hand tak",
+      "mark": "x",
+      "items": [
+       "Employer PF",
+       "Gratuity",
+       "Income tax",
+       "Variable pay (baad me milta hai)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Registration on NextStep",
+   "beats": [
+    {
+     "cap": "Registration. 2026 drive me process ye tha. Step 1: TCS NextStep portal pe login karo. Step 2: IT category me register karo, aur Apply for Drive pe click.",
+     "say": "Registration. Twenty twenty six drive में process ये था. Step one: TCS NextStep portal पे login करो. Step two: IT category में register करो, और Apply for Drive पे click.",
+     "show": {
+      "type": "steps",
+      "title": "NextStep registration",
+      "items": [
+       "NextStep portal pe login",
+       "IT category me register, Apply for Drive",
+       "Skill select karo",
+       "In-centre mode + 3 test centres",
+       "3 preferred job cities",
+       "Track Your Application check"
+      ]
+     }
+    },
+    {
+     "cap": "Phir apni skill select karo, in-centre test mode choose karo, teen test centres aur teen job cities choose karo. Last me Track Your Application me status Applied for Drive dikhna chahiye. Screenshot le lo.",
+     "say": "फिर अपनी skill select करो, in centre test mode choose करो, तीन test centres और तीन job cities choose करो. Last में Track Your Application में status Applied for Drive दिखना चाहिए. Screenshot ले लो.",
+     "show": {
+      "type": "title",
+      "kicker": "Check",
+      "text": "Status: \"Applied for Drive\"",
+      "sub": "Screenshot save karo",
+      "color": "green"
+     }
+    },
+    {
+     "cap": "Ek confusion clear karo: TCS iON ka ek alag paid NQT bhi hota hai. Wo TCS ki apni hiring drive nahi hai. TCS ki hiring ke liye koi fee nahi lagti.",
+     "say": "एक confusion clear करो: TCS iON का एक अलग paid NQT भी होता है. वो TCS की अपनी hiring drive नहीं है. TCS की hiring के लिए कोई fee नहीं लगती.",
+     "show": {
+      "type": "compare",
+      "left": "TCS iON NQT (paid)",
+      "right": "TCS hiring drive",
+      "rows": [
+       [
+        "Employer-facing test, fee",
+        "NextStep portal, free"
+       ],
+       [
+        "TCS job ki guarantee nahi",
+        "TCS ka apna recruitment"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "60-day preparation plan",
+   "beats": [
+    {
+     "cap": "Ab plan. Week 1 se 3: aptitude basics. Roz 25 questions: percentages, ratios, time and work, series.",
+     "say": "अब plan. Week one से three: aptitude basics. रोज़ twenty five questions: percentages, ratios, time and work, series.",
+     "show": {
+      "type": "steps",
+      "title": "60-day plan",
+      "items": [
+       "Week 1-3: aptitude basics, roz 25 Qs",
+       "Week 4-6: verbal + reasoning + coding basics",
+       "Week 7-8: full mocks, 190 min sitting"
+      ]
+     }
+    },
+    {
+     "cap": "Week 4 se 6: verbal aur reasoning, plus ek language me coding basics. Arrays aur strings pe pakad banao, kyunki Advanced coding wahin se start hoti hai.",
+     "say": "Week four से six: verbal और reasoning, plus एक language में coding basics. Arrays और strings पे पकड़ बनाओ, क्योंकि Advanced coding वहीं से start होती है.",
+     "show": {
+      "type": "list",
+      "title": "Coding: kahan se start",
+      "mark": "ok",
+      "items": [
+       "Ek language: C++, Java ya Python",
+       "Arrays, strings",
+       "Loops + basic math problems",
+       "Roz 2 problems, time ke saath"
+      ]
+     }
+    },
+    {
+     "cap": "Week 7 aur 8: full mock tests, poore 190 minute ek saath baith ke. Har mock ke baad sirf ek sawaal pucho: time kahan waste hua?",
+     "say": "Week seven और eight: full mock tests, पूरे one ninety minute एक साथ बैठ के. हर mock के बाद सिर्फ़ एक सवाल पूछो: time कहाँ waste हुआ?",
+     "show": {
+      "type": "title",
+      "kicker": "Mock rule",
+      "text": "Time kahan waste hua?",
+      "sub": "Har mock ke baad sirf ye dekho",
+      "color": "acc"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Interview + recap",
+   "beats": [
+    {
+     "cap": "Test clear hone ke baad interview: technical, managerial aur HR, teeno ho sakte hain. Apne resume ke har project pe 3 sawaal ke liye ready raho.",
+     "say": "Test clear होने के बाद interview: technical, managerial और HR, तीनों हो सकते हैं. अपने resume के हर project पे three सवाल के लिए ready रहो.",
+     "show": {
+      "type": "list",
+      "title": "Interview rounds",
+      "mark": "ok",
+      "items": [
+       "Technical: projects + basics",
+       "Managerial: situation questions",
+       "HR: relocation, shifts, documents"
+      ]
+     }
+    },
+    {
+     "cap": "Quick recap: eligibility check, pattern samjho, Advanced section Digital aur Prime ka gate hai, NextStep pe registration, aur 60-day plan.",
+     "say": "Quick recap: eligibility check, pattern समझो, Advanced section Digital और Prime का gate है, NextStep पे registration, और sixty day plan.",
+     "show": {
+      "type": "list",
+      "title": "Recap",
+      "mark": "ok",
+      "reveal": false,
+      "items": [
+       "Eligibility: 60%, no backlog",
+       "190 min: Foundation + Advanced",
+       "Advanced = Digital / Prime",
+       "NextStep pe free registration",
+       "60-day plan + mocks"
+      ]
+     }
+    },
+    {
+     "cap": "TCS NQT 2027 ka notice aate hi MegaNaukri pe update aayega. Telegram join kar lo taaki registration date miss na ho.",
+     "say": "TCS NQT twenty twenty seven का notice आते ही MegaNaukri पे update आएगा. Telegram join कर लो ताकि registration date miss ना हो.",
+     "show": {
+      "type": "cta",
+      "text": "TCS NQT 2027 alert",
+      "lines": [
+       "meganaukri.in/jobs-today",
+       "Telegram: t.me/meganaukri"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

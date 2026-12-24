@@ -1,14 +1,20 @@
 name: MegaNaukri long-form video
-# Manual: pick a script from content/long/. Voices it with Gemini TTS (Puck), renders 1920x1080, makes thumbnails.
-# dry=1: render only (video is in the run's artifacts and on the lab-long branch). dry empty: also uploads to YouTube as PRIVATE.
+# Daily (schedule): takes the next script from content/long/queue.txt that is not in long_state.json,
+# voices it with Gemini TTS (Puck), renders 1920x1080, uploads to YouTube as PUBLIC, records it in long_state.json.
+# Manual: pick a script. dry=1: render only (output on the lab-long branch). dry empty: upload (public=1 for public).
 on:
+  schedule:
+    - cron: '0 11 * * *'   # 16:30 IST (Gemini TTS free quota resets 13:30 IST)
   workflow_dispatch:
     inputs:
       script:
-        description: 'Script path, e.g. content/long/v01-fake-offer-letter.json'
-        required: true
+        description: 'Script path, e.g. content/long/v02-fresher-resume-mistakes.json (empty = next in queue)'
+        default: ''
       dry:
         description: 'Dry run: render only, no YouTube upload (1 = yes)'
+        default: '1'
+      public:
+        description: 'Upload as public (1) or private (empty)'
         default: '1'
       tts_models:
         description: 'Optional TTS model order, e.g. gemini-2.5-flash-preview-tts (empty = default order)'
@@ -26,25 +32,45 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: 'pip'}
+      - name: pick script
+        id: pick
+        run: |
+          S="${{ github.event.inputs.script }}"
+          [ -z "$S" ] && S=$(python long_job.py --next)
+          echo "script=$S" >> "$GITHUB_OUTPUT"
+          if [ -z "$S" ]; then echo "::warning::Long-video queue is empty: add scripts to content/long/queue.txt"; fi
+          echo "Script: $S"
       - name: install
+        if: steps.pick.outputs.script != ''
         run: pip install -r requirements.txt
       - name: reuse voice from an earlier run of the same script (saves TTS quota)
+        if: steps.pick.outputs.script != ''
         uses: actions/cache@v4
         with:
           path: long_out/*/ch*.wav
-          key: long-tts-${{ hashFiles(github.event.inputs.script) }}
+          key: long-tts-${{ hashFiles(steps.pick.outputs.script) }}
       - name: make video
+        if: steps.pick.outputs.script != ''
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LONG_TTS_KEY: ${{ secrets.LONG_TTS_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          DRY_RUN: ${{ github.event.inputs.dry }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && '' || github.event.inputs.dry }}
+          LONG_PUBLIC: ${{ github.event_name == 'schedule' && '1' || github.event.inputs.public }}
           LONG_TTS_MODELS: ${{ github.event.inputs.tts_models }}
-        run: python long_job.py "${{ github.event.inputs.script }}"
+        run: python long_job.py "${{ steps.pick.outputs.script }}"
+      - name: save long_state.json
+        if: steps.pick.outputs.script != '' && (github.event_name == 'schedule' || github.event.inputs.dry != '1')
+        run: |
+          if [ -n "$(git status --porcelain long_state.json)" ]; then
+            git config user.name "meganaukri-bot"; git config user.email "actions@users.noreply.github.com"
+            git add long_state.json && git commit -qm "long video: update state [skip ci]"
+            for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
+          fi
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.pick.outputs.script != ''
         with:
           name: long-video
           path: |
@@ -53,7 +79,7 @@ jobs:
             long_out/*/description.txt
           retention-days: 14
       - name: dry-run output to lab-long branch (for review)
-        if: github.event.inputs.dry == '1'
+        if: github.event_name != 'schedule' && github.event.inputs.dry == '1' && steps.pick.outputs.script != ''
         run: |
           git config user.name "long-lab"; git config user.email "noreply@github.com"
           git checkout -q --orphan lab-long && git reset -q
