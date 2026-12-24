@@ -801,7 +801,8 @@ def post_social(plan, photo, text, preview_url, st):
         if plan.get("quiz") and quiz_reel(plan, stext, st):
             return
         url = preview_url or (upload_media(photo, plan.get("media_key"), st) if photo and not DRY_RUN else None)
-        line = meta_post.post_all(photo, stext, url)
+        from insta_daily import on as insta_daily_on  # then insta_daily.py fills the Instagram 9 PM slot
+        line = meta_post.post_all(photo, stext, url, instagram=not insta_daily_on())
         st["log"].append(f"{TODAY} {line}")
         if "FAILED" in line:
             admin_note(f"⚠️ MegaNaukri 9 PM: {line}")
