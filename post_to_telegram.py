@@ -328,14 +328,20 @@ def post_social(posts):
             from carousel import pick, story_frame
             from reel import make_reel
             theme, hook, seed = pick(now, len(ordered))
-            out, track, beat = make_reel(ordered, hook, theme, "jobs_reel.mp4", seed=seed, date=now.strftime("%d %b"))
-            print(f"[REEL] {out} music={track} beat={beat} theme={theme[5]} hook={hook}")
+            cap, cover = None, 1500
+            try:  # voice-over Reel with real footage (job_reel.py)
+                from job_facts import enrich
+                from job_reel import make_job_reel
+                out, cover, cap = make_job_reel(enrich(ordered), "spotlight", "job_reel.mp4", now)
+            except Exception as e:
+                print(f"[WARN] new reel failed, using the old motion Reel: {e}")
+                out, track, beat = make_reel(ordered, hook, theme, "jobs_reel.mp4", seed=seed, date=now.strftime("%d %b"))
             story = story_frame(ordered, "jobs_story.jpg", now)
             vurl = wp_public_url(out, f"jobs-reel-{stamp}.mp4") if live else ("https://example/reel.mp4" if dry else None)
             surl = wp_public_url(story, f"jobs-story-{stamp}.jpg") if live else ("https://example/story.jpg" if dry else None)
             if vurl:
                 tcid, tcap = threads_start(vurl, ordered)  # Threads processes the video while IG posts
-                line, link, ig_ok = meta_post.post_jobs_reel(vurl, surl, ordered, hook, text, out)
+                line, link, ig_ok = meta_post.post_jobs_reel(vurl, surl, ordered, hook, text, out, cap, cover)
                 threads_finish(tcid, tcap)
                 if live:  # 11 AM motion Reel -> YouTube Shorts (7 PM voice Reel goes from voice_job.py)
                     try:
