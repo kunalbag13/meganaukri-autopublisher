@@ -1,0 +1,243 @@
+# Single image posts (1:30 PM slot, every day except Tuesday and Friday).
+#   looks: tweet = white card, dark = black card, note = notebook page, notif = phone lock screen
+#   text: *word* = accent colour, | = new line      notif: "title :: message" + punch + icon
+#   cap: caption line
+=== notif
+icon: 🎅
+text: Santa :: Tumhari wishlist mili: "ek offer letter". Kripya resume dobara bhejein, attachment missing hai.
+punch: Santa ke paas bhi *ATS* hai.
+cap: Merry Christmas un sabko jinki wishlist mein sirf ek cheez hai.
+=== tweet
+text: Relatives: "beta job lagi?"||Main: "haan, *dhoondhne* ki full time job lagi hai."
+cap: Salary nahi hai, bas overtime hai.
+=== dark
+text: Entry level job.|*3 saal ka experience* chahiye.||Toh kya school se kaam karte?
+cap: Class 9 se resume banana chahiye tha.
+=== note
+text: Aaj ka plan:|1. 10 jobs apply|2. Resume update|3. LinkedIn||Aaj kiya:|1. *Plan banaya*
+cap: Plan bahut achha tha par.
+=== tweet
+text: "We'll get back to you."||2026 ka sabse bada *love story* yahi tha. One sided.
+cap: Un sab HR ke naam jo aaj bhi soch rahe hain.
+=== dark
+text: New Year resolution:||"Is saal *job*."||Last year ka copy paste kiya hai, date change karke.
+cap: Is baar version 2 hai. Bugs fix karke.
+=== tweet
+text: Happy New Year un sabko jinke ghar mein aaj bhi *"is saal toh lag hi jayegi"* bola gaya.
+cap: Lagegi. Aur wahi log sabse zor se nachenge.
+=== note
+text: Mummy ki list:|- Doodh|- Dhaniya|- Rahul ki *job*||(dhaniya mil gaya)
+cap: Ek cheez pending hai. Aa rahi hai.
+=== tweet
+text: Resume mein likha hai "good communication skills".||Phone pe unknown number aate hi *silent*.
+cap: Sach batao, kiski call thi wo?
+=== dark
+text: Dost ki job lagi.||Main: "congrats bhai! 🎉"||Phir ceiling fan ko *40 minute* dekha.
+cap: Khushi asli thi. Fan bhi asli tha.
+=== notif
+icon: 📩
+text: Application Update :: Thank you for your interest. We have decided to move forward with other candidates.
+punch: Itna sundar *"nahi"* kisi ne nahi bola.
+cap: Politeness 10/10. Dard 10/10.
+=== tweet
+text: Papa: "form bhar diya?"||Main: "haan"||*(form ka tab 6 din se khula hai)*
+cap: Laptop bhi restart nahi kiya, kahin tab band na ho jaye.
+=== note
+text: Interview ke liye|kya kya chahiye:||resume ✓|kapde ✓|confidence *(loading)*
+cap: 47% pe atka hua hai.
+=== dark
+text: "Freshers can apply"||*Preferred: 2-4 years*||Bhai decide kar lo.
+cap: Fresher with 4 years of being a fresher.
+=== tweet
+text: Fake HR: "Dear, only *2,500* registration."||Main: "Dear, pehli salary se kaat lena."||*Blocked.*
+cap: Asli job ke liye paise nahi lagte. Dost ko bata do.
+=== dark
+text: Jab campus mein list lagi,|*mera naam nahi tha.*||Us din samajh aaya darwaaza ek nahi hota.
+cap: Off campus walon ke liye.
+=== tweet
+text: LinkedIn pe sab *"thrilled to announce"* hain.||Koi "thaka hua announce" kyun nahi karta?
+cap: Thaka hua par still applying. Announce kar diya.
+=== note
+text: 5 saal baad khud ko|kahan dekhte ho?||*Sote hue.*|Weekend pe.|Bina guilt ke.
+cap: Honest answer. HR ko mat batana.
+=== notif
+icon: 🏦
+text: Bank Alert :: Your a/c balance is Rs 212. Interview travel, print out aur chai ke liye best of luck.
+punch: Is balance mein bhi *interview* dene gaye the.
+cap: Baad mein yahi kahani sabse achhi lagti hai.
+=== tweet
+text: Koi pooche "kya kar rahe ho aaj kal?"||*3 second ka wo sannata*||bas wahi job hunt hai.
+cap: Us sannate ka bhi experience hona chahiye resume mein.
+=== dark
+text: Mummy ne bina puche|chai rakh di *laptop ke paas.*||Bas. Aaj 5 job aur.
+cap: Referral se zyada kaam karti hai ye chai.
+=== tweet
+text: Skills: Java, Python, SQL||Interviewer: "ok, Java se shuru karein?"||Main: *"...Python?"*
+cap: Interviewer: "ok Python." Main: "...SQL?"
+=== dark
+text: Rejection se zyada dard||*"kisi ne jawab hi nahi diya"*|mein hota hai.
+cap: Ek line ka mail bhi kaafi hota hai. HR log, please.
+=== tweet
+text: Kal Republic Day ki chhutti hai.||Jinki job nahi hai unki bhi. *Kal guilt free raho.*
+cap: Kal ladoo khao. Parso apply.
+=== tweet
+text: Job lagne ke baad log puchte hain "kaise ki?"||Job dhoondhte waqt koi nahi puchta *"kaisa hai?"*
+cap: Aaj ek dost se dusra wala sawaal pucho.
+=== notif
+icon: 📞
+text: Unknown Number :: Missed call (3)
+punch: Ya toh *HR* tha, ya *loan.* Dono case mein dil rukta hai.
+cap: Call back kiya toh: "dear sir personal loan..."
+=== note
+text: Resume file names:|resume.pdf|resume_new.pdf|resume_final.pdf|resume_final2.pdf|*resume_ye_wala.pdf*
+cap: HR ko "ye_wala" hi gaya hai. Pakka.
+=== dark
+text: "Culture fit nahi hai."||Bhai main toh *har jagah fit* ho jata tha. General dabbe mein bhi.
+cap: Culture fit test: Mumbai local, 8:40 AM.
+=== tweet
+text: Class ka topper bhi job dhoondh raha hai.|Backbencher bhi.||Bas ab dono ek doosre ko *notes* bhejte hain.
+cap: Job hunt ne sabko barabar kar diya.
+=== note
+text: Dear Main,||Aaj 0 reply aaye.|Phir bhi tune 3 apply kiye.||*Proud of you.*|- Main
+cap: Ye note khud ke liye likh lo. Sach mein.
+=== dark
+text: Interview mein jo jawab bhool gaye the,||wo *ghar aate waqt auto mein* yaad aata hai.
+cap: Auto wale bhaiya ko pura answer pata hai ab.
+=== tweet
+text: "Mass hiring" padh ke gaya.||*Mass* tha.||Hiring dhoondh raha hoon abhi tak.
+cap: Line mein 3 dost ban gaye, wo alag baat hai.
+=== notif
+icon: 🔔
+text: LinkedIn :: 1 person viewed your profile
+punch: Wo *main hi tha.* Doosre phone se.
+cap: Growth hacking.
+=== tweet
+text: Ghar pe sabse khatarnaak waqt:||*shaam 7 baje*, jab papa ghar aate hain aur tum "free" baithe ho.
+cap: Laptop kholo. Kuch bhi kholo.
+=== dark
+text: Pehli salary ka plan: 14 cheezein.||Pehli salary: *"hum teen cheezon ke liye kaafi hain."*
+cap: Phir bhi duniya ka sabse achha message wahi hota hai.
+=== note
+text: Aaj kisi ne pucha:|"sab theek?"||Maine bola "haan".||*Usne dobara pucha.*
+cap: Dobara puchne wale log sambhaal ke rakhna.
+=== dark
+text: 2 saal ka gap nahi hai.||*2 saal ki tayyari, ghar ki zimmedari aur sabr* hai.||Resume mein jagah kam hai.
+cap: Gap wale log, sar upar.
+=== dark
+text: Valentine's plan:||Date nahi, *joining date.*
+cap: Wo aayegi. Mail pe.
+=== tweet
+text: "Immediate joiner chahiye."||Main itna immediate hoon ki *abhi neeche khada hoon.*
+cap: Building ke gate pe. Laptop saath hai.
+=== notif
+icon: 💬
+text: Papa :: Beta form ki fees bhej di hai. Aur 200 extra hain, kuch kha lena.
+punch: Koi motivational video *isse aage* nahi ja sakta.
+cap: 200 extra wale papa sabke paas hon.
+=== note
+text: Interview Q & A||Q: Hobbies?|A: Reading||Q: Last book?|A: *...terms and conditions*
+cap: Aur wo bhi scroll karke "I agree".
+=== dark
+text: "Itni degree leke *ghar baitha hai.*"||Ghar baitha nahi hai.||Laptop ke saamne *ladd raha hai.*
+cap: Jo dikh nahi raha, wo bhi kaam hai.
+=== tweet
+text: Dost: "bas confidence rakh."||Bhai confidence hai.||*Interview call* nahi hai.
+cap: Confidence ko LinkedIn pe endorse kar do koi.
+=== tweet
+text: Koi bada nahi hota jab job lagti hai.||Bada tab hota hai jab papa ka recharge *chup chaap* kar deta hai.
+cap: Bataya bhi nahi. Bas ho gaya.
+=== tweet
+text: Company: "hum ek *family* hain."||Main: "achha toh khana khaya ya nahi, ye bhi puchoge?"
+cap: Aur Diwali pe naye kapde?
+=== note
+text: Red flags 🚩||"Dear candidate"|"Refundable fee"|"Only today"|*"Trust me sir"*
+cap: Char mein se ek bhi dikhe toh block. Dost ko bhej do.
+=== tweet
+text: Woh dost jo sirf *"resume bhej"* bolta hai aur kuch nahi puchta.||Wahi asli hai.
+cap: Usko ye bhej do. Bina kuch likhe.
+=== notif
+icon: 📄
+text: Google Docs :: You last edited "Resume" 5 months ago
+punch: Aur hum bol rahe the *market kharab hai.*
+cap: Thoda market, thoda hum.
+=== dark
+text: "Koi bhi job chalegi" se||*"mujhe ye wali chahiye"* tak ka safar.||Wahi growth hai.
+cap: Direction milte hi aadha darr chala jata hai.
+=== tweet
+text: Hostel mein ek formal shirt thi.||*Usne 6 logon ki job lagwayi.*
+cap: Us shirt ko lifetime achievement award.
+=== note
+text: Aaj ki jeet:||- Time pe utha|- 1 apply kiya|- *Roya nahi*||Kaafi hai.
+cap: Chhoti jeet bhi jeet hoti hai.
+=== tweet
+text: Interviewer: "koi question?"||Main: "nahi sir"||Andar se: *"sir ho gaya kya? sir bata do na. sir."*
+cap: Bas aankhon se pucha.
+=== dark
+text: Kisi ki *"overnight success"* ke peeche||200 raatein hoti hain jinki story nahi lagayi.
+cap: Raat number 143 chal rahi hai yahan.
+=== tweet
+text: Job portal: *"You are a top applicant!"*||Aur kitne log top applicant hain?||*"4,000+"*
+cap: Hum sab special hain. Ek saath.
+=== notif
+icon: ⏰
+text: Alarm :: 6:00 AM: Naya main. 6:10: Naya main. 6:20: Naya main.
+punch: Naya main *9:40* pe utha.
+cap: Snooze bhi ek skill hai. Resume mein mat likhna.
+=== tweet
+text: Padosi ko meri *salary* jaanni hai.||Meri *umar, gotra aur shaadi ka plan* pehle se pata hai.
+cap: Bas UAN number bacha hai.
+=== dark
+text: Ek din koi puchega *"itna patient kaise ho?"*||Aur tum bologe:||"Main fresher tha."
+cap: Is phase ne bahut kuch sikhaya hai.
+=== note
+text: To do:|- LinkedIn update|- Project README|- Aptitude 20 Q|- *Khud pe gussa karna band*
+cap: Aakhri wala sabse mushkil hai.
+=== tweet
+text: "Work from home hai?"||Mummy ke liye iska matlab: *"achha toh gas dekh lena."*
+cap: Meeting mein cooker ki seeti, 3 baje.
+=== tweet
+text: Pehle job nahi thi toh neend nahi aati thi.||Ab job hai toh *neend ka time nahi.*
+cap: Insaan khush kab hoga? Weekend pe, 2 ghante.
+=== dark
+text: Bade bhai ne kabhi nahi bola|ki usne *apna course chhoda*||taaki mera chal sake.
+cap: Kuch EMI bank mein nahi hoti.
+=== notif
+icon: 🎓
+text: College Group :: Sir: "Congratulations to all placed students 🎉" · 64 replies
+punch: Jinhone *"congrats"* likha aur phone rakh diya, unke liye.
+cap: Tumhari list bhi lagegi. Alag board pe.
+=== tweet
+text: HR: "Are you comfortable with *night shift*?"||Main: "Sir main 4 saal se raat 3 baje hi jaag raha hoon."
+cap: Hostel ne training di hai.
+=== note
+text: Resignation letter||Dear Fresher Life,|Notice period khatam.|*Offer aa gaya.*||Regards,|Jaldi hi main
+cap: Ye likh ke rakh lo. Kaam aayega.
+=== tweet
+text: Degree frame hui.|Medal frame hua.||Pehla *offer letter* papa ne laminate karwa diya. Khud se.
+cap: Laminate wale bhaiya ko bhi dikhaya hoga.
+=== dark
+text: Tum late nahi ho.||Tumhari *train alag hai.*||Station wahi hai.
+cap: Bas platform pe khade raho. Phone charge rakho.
+=== tweet
+text: "Beta CSE liya hai toh *printer* theek kar do."||4 saal ki degree ka final exam.
+cap: Paper jam hai uncle. Dono jagah.
+=== notif
+icon: 📧
+text: HR Team :: We are pleased to inform you...
+punch: Is ek line ke liye *kitni raatein* guzri hain.
+cap: Agla ye mail tumhara ho.
+=== note
+text: Interview mein|sabse pehle kya dekha?||Sab: "sir, company values"||*Main: AC*
+cap: 24 degree. Bahut hi achhi values thi.
+=== tweet
+text: "Beta overqualified ho."||Kal wale ne *"underqualified"* bola tha.||Dono milke ek job de do.
+cap: Average nikaal lo na sir.
+=== dark
+text: Kal kisi ne tumhara naam lekar bola hoga:||*"wo kar lega."*||Tumhe pata nahi chalega. Par bola hai.
+cap: Uske liye, aur apne liye.
+=== tweet
+text: 100 jagah *"no"* ho jaye toh bhi||job toh *ek hi* chahiye na.
+cap: Ek. Bas ek haan.
+=== note
+text: Aaj se 1 saal baad:||"Yaar yaad hai|jab hum roz|*apply karte the?*"
+cap: Ye din hasi mein yaad aayenge. Save kar lo.
