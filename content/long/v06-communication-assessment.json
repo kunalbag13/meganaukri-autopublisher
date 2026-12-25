@@ -1,0 +1,255 @@
+{
+ "id": "v06-communication-assessment",
+ "pillar": "prep",
+ "voice": "Puck",
+ "title": "Communication Test Kaise Clear Kare? Accenture, Cognizant, Capgemini",
+ "summary": "Accenture, Cognizant aur Capgemini ke communication assessment ka section-wise breakdown: reading, repeat, jumbled sentences, short answers, story retelling aur open question. Har section ki trick, setup checklist aur 14-day practice plan. Pattern pichle drives aur prep sites se hai; company badal sakti hai.",
+ "tags": [
+  "communication assessment",
+  "accenture communication assessment",
+  "cognizant communication assessment",
+  "capgemini communication round",
+  "versant test practice",
+  "communication assessment test",
+  "fresher interview",
+  "mass hiring 2027",
+  "meganaukri"
+ ],
+ "checked": "25 Dec 2026",
+ "sources": [
+  "Accenture Communication Assessment pattern (PrepInsta): https://prepinsta.com/accenture/communication-assessment/"
+ ],
+ "description_extra": [
+  "Companies official pattern publish nahi karti. Ye breakdown pichle drives aur prep sites pe based hai; apne test ke instructions dhyan se padho."
+ ],
+ "thumbnails": [
+  {
+   "small": "Accenture, Cognizant, Capgemini",
+   "big": "Communication Round Clear Karo",
+   "color": "acc",
+   "badge": "6 SECTIONS"
+  },
+  {
+   "small": "Aptitude clear, phir reject?",
+   "big": "Communication Test Ka Sach",
+   "color": "red",
+   "badge": "TRICKS + PLAN"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Intro",
+   "beats": [
+    {
+     "cap": "Aptitude clear, coding clear, aur phir mail aata hai: We regret to inform you. Reason? Communication assessment.",
+     "say": "Aptitude clear, coding clear, और फिर mail आता है: We regret to inform you. Reason? Communication assessment.",
+     "show": {
+      "type": "email",
+      "from_name": "Recruitment Team",
+      "from": "noreply@careers.example.com",
+      "subject": "Update on your application",
+      "body": [
+       "Thank you for your interest.",
+       "We regret to inform you that you have not cleared the communication assessment."
+      ],
+      "stamp": "REJECTED",
+      "bad": true
+     }
+    },
+    {
+     "cap": "Ye 20 se 30 minute ka test hai jahan tum computer se baat karte ho, aur software tumhari pronunciation, fluency aur grammar score karta hai.",
+     "say": "ये twenty से thirty minute का test है जहाँ तुम computer से बात करते हो, और software तुम्हारी pronunciation, fluency और grammar score करता है.",
+     "show": {
+      "type": "list",
+      "title": "Kya check hota hai",
+      "mark": "ok",
+      "items": [
+       "Pronunciation",
+       "Fluency (bina ruke bolna)",
+       "Grammar + sentence building",
+       "Listening"
+      ]
+     }
+    },
+    {
+     "cap": "Good news: pattern almost fixed type ka hota hai, aur practice se score badhta hai. Ek note: company official pattern publish nahi karti, ye breakdown pichle drives aur prep sites pe based hai.",
+     "say": "Good news: pattern almost fixed type का होता है, और practice से score बढ़ता है. एक note: company official pattern publish नहीं करती, ये breakdown पिछले drives और prep sites पे based है.",
+     "show": {
+      "type": "title",
+      "kicker": "Is video me",
+      "text": "6 sections + har ek ki trick",
+      "sub": "Pattern: pichle drives / prep sites ke hisaab se",
+      "color": "acc"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Setup before the test",
+   "beats": [
+    {
+     "cap": "Sabse common galti English ki nahi, setup ki hoti hai. Shaant room, achha headset, aur mic mooh se thoda side pe, taaki saans ki awaaz na aaye.",
+     "say": "सबसे common गलती English की नहीं, setup की होती है. शांत room, अच्छा headset, और mic मुँह से थोड़ा side पे, ताकि साँस की आवाज़ ना आए.",
+     "show": {
+      "type": "list",
+      "title": "Setup checklist",
+      "mark": "ok",
+      "items": [
+       "Shaant room, fan band",
+       "Headset with mic",
+       "Mic mooh se thoda side pe",
+       "Laptop charged, stable internet",
+       "Start se pehle mic test"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sections 1-3",
+   "beats": [
+    {
+     "cap": "Section 1: reading aloud. Screen pe sentence aata hai, padhna hai. Speed nahi, clarity. Full stop pe chhota pause, aur har word ka ending clear bolo.",
+     "say": "Section one: reading aloud. Screen पे sentence आता है, पढ़ना है. Speed नहीं, clarity. Full stop पे छोटा pause, और हर word का ending clear बोलो.",
+     "show": {
+      "type": "title",
+      "kicker": "Section 1",
+      "text": "Reading aloud",
+      "sub": "Clarity > speed. Word endings clear.",
+      "color": "acc"
+     }
+    },
+    {
+     "cap": "Section 2: repeat. Audio me sentence bola jaata hai, exactly repeat karna hai. Trick: words nahi, meaning ke chunks yaad rakho. Ek word bhool gaye to ruko mat.",
+     "say": "Section two: repeat. Audio में sentence बोला जाता है, exactly repeat करना है. Trick: words नहीं, meaning के chunks याद रखो. एक word भूल गए तो रुको मत.",
+     "show": {
+      "type": "title",
+      "kicker": "Section 2",
+      "text": "Repeat the sentence",
+      "sub": "Chunks yaad rakho. Rukna mat.",
+      "color": "acc"
+     }
+    },
+    {
+     "cap": "Section 3: jumbled sentences. Words ulte order me, sahi sentence bana ke bolna hai. Trick: pehle subject, phir verb, phir baaki. Office, the, opens, at, nine: The office opens at nine.",
+     "say": "Section three: jumbled sentences. Words उल्टे order में, सही sentence बना के बोलना है. Trick: पहले subject, फिर verb, फिर बाकी. Office, the, opens, at, nine: The office opens at nine.",
+     "show": {
+      "type": "steps",
+      "title": "Section 3: Subject → Verb → Rest",
+      "items": [
+       "\"office, the, opens, at, nine\"",
+       "Subject: The office",
+       "Verb: opens",
+       "Rest: at nine"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sections 4-6",
+   "beats": [
+    {
+     "cap": "Section 4: short answers. Jaise, what do we use to cut paper? Answer ek ya do word: scissors. Full sentence ki zaroorat nahi.",
+     "say": "Section four: short answers. जैसे, what do we use to cut paper? Answer एक या दो word: scissors. Full sentence की ज़रूरत नहीं.",
+     "show": {
+      "type": "quote",
+      "text": "Q: What do we use to cut paper?  A: Scissors.",
+      "by": "Section 4: 1-2 word answers",
+      "source": ""
+     }
+    },
+    {
+     "cap": "Section 5: story retelling. Chhoti story sunai jaati hai, phir apne words me batani hai. Sirf teen cheezein pakdo: kaun, kya hua, end me kya hua.",
+     "say": "Section five: story retelling. छोटी story सुनाई जाती है, फिर अपने words में बतानी है. सिर्फ़ तीन चीज़ें पकड़ो: कौन, क्या हुआ, end में क्या हुआ.",
+     "show": {
+      "type": "steps",
+      "title": "Section 5: Story template",
+      "items": [
+       "Who: kaun tha",
+       "What: kya hua",
+       "End: last me kya hua"
+      ]
+     }
+    },
+    {
+     "cap": "Section 6: open question. Jaise, tell me about your favourite hobby, aur lagbhag ek minute bolna hai. Structure: point, reason, example. Silence sabse bada minus hai, to slow bolo par rukna mat.",
+     "say": "Section six: open question. जैसे, tell me about your favourite hobby, और लगभग एक minute बोलना है. Structure: point, reason, example. Silence सबसे बड़ा minus है, तो slow बोलो पर रुकना मत.",
+     "show": {
+      "type": "steps",
+      "title": "Section 6: 1-minute answer",
+      "items": [
+       "Point: \"I enjoy cricket.\"",
+       "Reason: \"It keeps me active and teaches teamwork.\"",
+       "Example: \"I captain my college team...\""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "14-day practice plan",
+   "beats": [
+    {
+     "cap": "Practice plan, sirf 15 minute roz. 5 minute: English news ka ek paragraph shadow karo, yaani saath saath bolo.",
+     "say": "Practice plan, सिर्फ़ fifteen minute रोज़. Five minute: English news का एक paragraph shadow करो, यानी साथ साथ बोलो.",
+     "show": {
+      "type": "steps",
+      "title": "15 min / day, 14 days",
+      "items": [
+       "5 min: shadowing (news / podcast)",
+       "5 min: apna voice record karke suno",
+       "5 min: random topic pe 60 sec bolo"
+      ]
+     }
+    },
+    {
+     "cap": "5 minute: apna voice record karke suno, kahan atak rahe ho. Aur 5 minute: kisi bhi random topic pe 60 second bolo, point, reason, example ke saath. Do hafte me farq khud sunoge.",
+     "say": "Five minute: अपना voice record करके सुनो, कहाँ अटक रहे हो. और five minute: किसी भी random topic पे sixty second बोलो, point, reason, example के साथ. दो हफ़्ते में फ़र्क खुद सुनोगे.",
+     "show": {
+      "type": "title",
+      "kicker": "Result",
+      "text": "14 din me farq khud sunoge",
+      "color": "green"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "beats": [
+    {
+     "cap": "Recap: setup theek, clarity over speed, chunks me yaad, subject-verb trick, one-word answers, who-what-end, aur point-reason-example.",
+     "say": "Recap: setup ठीक, clarity over speed, chunks में याद, subject verb trick, one word answers, who what end, और point reason example.",
+     "show": {
+      "type": "list",
+      "title": "Recap",
+      "mark": "ok",
+      "reveal": false,
+      "items": [
+       "Setup: room, headset, mic test",
+       "Reading: clarity > speed",
+       "Repeat: chunks",
+       "Jumbled: subject → verb",
+       "Short answers: 1-2 words",
+       "Story: who, what, end",
+       "Open: point, reason, example"
+      ]
+     }
+    },
+    {
+     "cap": "Accenture, Cognizant aur Capgemini ki latest fresher openings MegaNaukri pe roz aati hain, link description me. Comment me batao kaunsa section sabse tough laga.",
+     "say": "Accenture, Cognizant और Capgemini की latest fresher openings MegaNaukri पे रोज़ आती हैं, link description में. Comment में बताओ कौन सा section सबसे tough लगा.",
+     "show": {
+      "type": "cta",
+      "text": "Latest mass hiring openings",
+      "lines": [
+       "meganaukri.in/jobs-today",
+       "Telegram: t.me/meganaukri"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

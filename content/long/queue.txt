@@ -3,3 +3,6 @@ content/long/v02-fresher-resume-mistakes.json
 content/long/v03-tcs-nqt-2027.json
 content/long/v04-tell-me-about-yourself.json
 content/long/v05-job-nahi-mil-rahi.json
+content/long/v06-communication-assessment.json
+content/long/v07-hr-interview-questions.json
+content/long/v08-linkedin-referral.json
