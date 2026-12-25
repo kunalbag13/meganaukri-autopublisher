@@ -1,0 +1,69 @@
+{
+ "id": "v07-hr-interview-questions",
+ "pillar": "interview",
+ "voice": "Puck",
+ "title": "HR Interview Questions for Freshers: 8 Sawaal + Best Answers",
+ "summary": "Fresher HR interview ke 8 sabse common sawaal aur unke answer ka structure: strengths, weakness, why should we hire you, relocation, 5 saal baad, salary expectation, aur last wala \"Any questions for us?\" (kabhi no mat bolna).",
+ "tags": ["hr interview questions and answers for freshers", "hr interview questions for freshers", "hr interview questions in hindi", "why should we hire you", "strengths and weaknesses for freshers", "any questions for us", "interview tips for freshers", "meganaukri"],
+ "checked": "25 Dec 2026",
+ "sources": ["MegaNaukri: \"Any questions for us?\" Never say no: https://meganaukri.in/any-questions-for-us-never-say-no/"],
+ "description_extra": ["Questions to ask the interviewer: https://meganaukri.in/any-questions-for-us-never-say-no/?utm_source=youtube&utm_medium=video&utm_campaign=interview&utm_content=v07-hr-interview-questions"],
+ "thumbnails": [
+  {"small": "HR round, freshers", "big": "8 HR Questions + Answers", "color": "acc", "badge": "COPY THIS"},
+  {"small": "Last sawaal pe mat phasna", "big": "\"Any Questions?\" Kabhi No Mat Bolo", "color": "red", "badge": "HR ROUND"}
+ ],
+ "chapters": [
+  {"title": "Intro", "beats": [
+   {"cap": "Technical round clear ho gaya. Ab HR round. Bahut log sochte hain ye formality hai. Phir yahin reject ho jaate hain.",
+    "say": "Technical round clear हो गया. अब HR round. बहुत लोग सोचते हैं ये formality है. फिर यहीं reject हो जाते हैं.",
+    "show": {"type": "title", "kicker": "HR round", "text": "Formality nahi, filter hai", "color": "red"}},
+   {"cap": "HR teen cheezein check karta hai: tum honest ho, tum stable rahoge, aur tum team me fit hoge. Aaj 8 common sawaal aur har ek ke answer ka structure.",
+    "say": "HR तीन चीज़ें check करता है: तुम honest हो, तुम stable रहोगे, और तुम team में fit होगे. आज eight common सवाल और हर एक के answer का structure.",
+    "show": {"type": "list", "title": "HR kya check karta hai", "mark": "ok", "items": ["Honesty", "Stability: tum rukoge ya nahi", "Team fit + attitude"]}}
+  ]},
+  {"title": "Q1-Q3", "beats": [
+   {"cap": "Sawaal 1: tell me about yourself. Is pe humari poori video hai. Short me: present, past, future. 60 second.",
+    "say": "सवाल one: tell me about yourself. इस पे हमारी पूरी video है. Short में: present, past, future. Sixty second.",
+    "show": {"type": "steps", "title": "Q1: Tell me about yourself", "items": ["Present: tum abhi kya ho", "Past: ek proof", "Future: ye role kyun"]}},
+   {"cap": "Sawaal 2: what are your strengths? Teen adjectives ki list mat do. Ek strength, aur ek real example jahan wo dikhi.",
+    "say": "सवाल two: what are your strengths? तीन adjectives की list मत दो. एक strength, और एक real example जहाँ वो दिखी.",
+    "show": {"type": "compare", "left": "Weak", "right": "Strong", "rows": [["\"Hardworking, honest, team player\"", "\"I'm consistent: I solved DSA problems daily for 4 months\""], ["No proof", "One strength + one example"]]}},
+   {"cap": "Sawaal 3: what is your weakness? I am a perfectionist mat bolo, sab bolte hain. Ek real, chhoti weakness, aur tum us pe kya kar rahe ho.",
+    "say": "सवाल three: what is your weakness? I am a perfectionist मत बोलो, सब बोलते हैं. एक real, छोटी weakness, और तुम उस पे क्या कर रहे हो.",
+    "show": {"type": "quote", "text": "I used to hesitate while speaking in groups. So I started presenting in our weekly project reviews, and it's getting better.", "by": "Q3: Real weakness + what you're doing", "source": "Example only"}}
+  ]},
+  {"title": "Q4-Q6", "beats": [
+   {"cap": "Sawaal 4: why should we hire you? Formula: job ki ek requirement, tumhara ek proof, aur seekhne ki willingness.",
+    "say": "सवाल four: why should we hire you? Formula: job की एक requirement, तुम्हारा एक proof, और सीखने की willingness.",
+    "show": {"type": "steps", "title": "Q4: Why should we hire you?", "items": ["Job ki 1 requirement", "Tumhara 1 proof", "Seekhne ki willingness"]}},
+   {"cap": "Sawaal 5: are you willing to relocate, ya shifts me kaam karoge? Honest raho. Haan bolo tabhi jab sach me kar sakte ho. Baad me mana karna zyada nuksaan karta hai.",
+    "say": "सवाल five: are you willing to relocate, या shifts में काम करोगे? Honest रहो. हाँ बोलो तभी जब सच में कर सकते हो. बाद में मना करना ज़्यादा नुकसान करता है.",
+    "show": {"type": "title", "kicker": "Q5: Relocation / shifts", "text": "Haan tabhi, jab sach me ho", "color": "acc"}},
+   {"cap": "Sawaal 6: where do you see yourself in 5 years? Manager ban jaunga mat bolo. Bolo kis skill me expert banna hai, aur ye role usme kaise help karega.",
+    "say": "सवाल six: where do you see yourself in five years? Manager बन जाऊँगा मत बोलो. बोलो किस skill में expert बनना है, और ये role उसमें कैसे help करेगा.",
+    "show": {"type": "compare", "left": "Avoid", "right": "Say", "rows": [["\"Manager ban jaunga\"", "\"Strong backend developer in this domain\""], ["\"Abroad chala jaunga\"", "\"Growing with this team\""]]}}
+  ]},
+  {"title": "Q7-Q8", "beats": [
+   {"cap": "Sawaal 7: salary expectation. Fresher ke liye safe answer: company ke standard fresher package ke saath comfortable hoon. Agar range poochein to pehle market check karke aao.",
+    "say": "सवाल seven: salary expectation. Fresher के लिए safe answer: company के standard fresher package के साथ comfortable हूँ. अगर range पूछें तो पहले market check करके आओ.",
+    "show": {"type": "quote", "text": "As a fresher, I'm comfortable with the company's standard package for this role. Learning and growth matter most to me right now.", "by": "Q7: Salary expectation", "source": ""}},
+   {"cap": "Aur sawaal 8, sabse important: do you have any questions for us? Kabhi no mat bolna. No ka matlab lagta hai tumhe interest hi nahi.",
+    "say": "और सवाल eight, सबसे important: do you have any questions for us? कभी no मत बोलना. No का मतलब लगता है तुम्हें interest ही नहीं.",
+    "show": {"type": "title", "kicker": "Q8", "text": "\"Any questions?\" Kabhi NO mat bolo", "color": "red"}},
+   {"cap": "Ye poocho: fresher ka normal din kaisa hota hai? Join karne se pehle kaunsi skill seekhun? Training kaise hoti hai? Pehle 6 mahine me top performers kya alag karte hain?",
+    "say": "ये पूछो: fresher का normal दिन कैसा होता है? Join करने से पहले कौन सी skill सीखूँ? Training कैसे होती है? पहले six महीने में top performers क्या अलग करते हैं?",
+    "show": {"type": "list", "title": "Ye poocho", "mark": "ok", "items": ["Fresher ka normal din kaisa hota hai?", "Join se pehle kaunsi skill seekhun?", "Training kaise hoti hai?", "Top performers pehle 6 mahine me kya alag karte hain?"]}},
+   {"cap": "Pehle round me salary, leaves, work from home aur promotion ke sawaal mat poocho. Wo HR se baad me, rounds clear hone ke baad.",
+    "say": "पहले round में salary, leaves, work from home और promotion के सवाल मत पूछो. वो HR से बाद में, rounds clear होने के बाद.",
+    "show": {"type": "list", "title": "Pehle round me ye nahi", "mark": "x", "items": ["Salary kitni?", "Leaves kitni?", "Work from home milega?", "Promotion kab?"]}}
+  ]},
+  {"title": "Recap", "beats": [
+   {"cap": "Recap: har answer me ek real example, weakness honest, relocation pe sach, 5 saal me skill goal, salary pe flexible, aur last me kabhi no mat bolo.",
+    "say": "Recap: हर answer में एक real example, weakness honest, relocation पे सच, five साल में skill goal, salary पे flexible, और last में कभी no मत बोलो.",
+    "show": {"type": "list", "title": "HR round rules", "mark": "ok", "reveal": false, "items": ["Har answer me real example", "Weakness: real + kya kar rahe ho", "Relocation / shifts: sach bolo", "5 saal: skill goal", "Salary: flexible", "Any questions: hamesha haan"]}},
+   {"cap": "Interview ke liye ready ho, to apply bhi karo. Roz ki verified fresher jobs MegaNaukri pe, link description me.",
+    "say": "Interview के लिए ready हो, तो apply भी करो. रोज़ की verified fresher jobs MegaNaukri पे, link description में.",
+    "show": {"type": "cta", "text": "Verified fresher jobs. Daily.", "lines": ["meganaukri.in/jobs-today", "Telegram: t.me/meganaukri"]}}
+  ]}
+ ]
+}

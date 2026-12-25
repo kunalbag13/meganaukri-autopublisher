@@ -1,0 +1,223 @@
+{
+ "id": "v08-linkedin-referral",
+ "pillar": "jobsearch",
+ "voice": "Puck",
+ "title": "LinkedIn Referral Kaise Maange? Messages Jo Reply Laate Hain",
+ "summary": "\"Sir please refer me\" ignore ho jaata hai. Is video me LinkedIn referral maangne ke 3 rules, sahi log kaise dhundo, 3 message templates (stranger, college senior, follow-up) aur kya kabhi mat karna.",
+ "tags": [
+  "how to ask for referral on linkedin",
+  "how to ask for referral on linkedin for freshers",
+  "linkedin referral message",
+  "job referral",
+  "linkedin job search tips",
+  "cold email for job",
+  "fresher jobs",
+  "off campus jobs",
+  "meganaukri"
+ ],
+ "checked": "25 Dec 2026",
+ "sources": [
+  "MegaNaukri: 10 Referral and Cold Email Templates for Freshers: https://meganaukri.in/referral-cold-email-templates-freshers/"
+ ],
+ "description_extra": [
+  "10 copy-paste referral + cold email templates: https://meganaukri.in/referral-cold-email-templates-freshers/?utm_source=youtube&utm_medium=video&utm_campaign=jobsearch&utm_content=v08-linkedin-referral"
+ ],
+ "thumbnails": [
+  {
+   "small": "Freshers, stop this",
+   "big": "\"Sir Please Refer Me\" = Ignore",
+   "color": "red",
+   "badge": "3 TEMPLATES"
+  },
+  {
+   "small": "LinkedIn referral",
+   "big": "Ye Message Bhejo, Reply Aayega",
+   "color": "green",
+   "badge": "COPY-PASTE"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Intro",
+   "beats": [
+    {
+     "cap": "Hi sir, please refer me. Ye message har din hazaron log bhejte hain. Aur zyada tar ka reply aata hi nahi.",
+     "say": "Hi sir, please refer me. ये message हर दिन हज़ारों लोग भेजते हैं. और ज़्यादा तर का reply आता ही नहीं.",
+     "show": {
+      "type": "quote",
+      "text": "Hi sir, please refer me.",
+      "by": "Har doosra fresher",
+      "source": "Result: seen, no reply"
+     }
+    },
+    {
+     "cap": "Problem referral maangna nahi hai. Problem message hai. Employee ko kaam karna padta hai: job dhundo, tumhe samjho, form bharo. Tum unka kaam aasaan karo, reply aayega.",
+     "say": "Problem referral माँगना नहीं है. Problem message है. Employee को काम करना पड़ता है: job ढूँढो, तुम्हें समझो, form भरो. तुम उनका काम आसान करो, reply आएगा.",
+     "show": {
+      "type": "title",
+      "kicker": "Real problem",
+      "text": "Unka kaam aasaan karo",
+      "sub": "Job link, proof, resume: sab ek message me",
+      "color": "acc"
+     }
+    }
+   ]
+  },
+  {
+   "title": "3 rules",
+   "beats": [
+    {
+     "cap": "Rule 1: exact job link ya job ID do. Main kisi bhi role ke liye ready hoon, ye nahi chalega.",
+     "say": "Rule one: exact job link या job ID दो. मैं किसी भी role के लिए ready हूँ, ये नहीं चलेगा.",
+     "show": {
+      "type": "steps",
+      "title": "3 rules",
+      "items": [
+       "Exact job link / Job ID",
+       "Ek real proof jo job se match kare",
+       "Mana karna aasaan banao"
+      ]
+     }
+    },
+    {
+     "cap": "Rule 2: ek real proof do, jo job se match kare. Ek project, ek skill, ek internship. Bas ek, aur sach.",
+     "say": "Rule two: एक real proof दो, जो job से match करे. एक project, एक skill, एक internship. बस एक, और सच.",
+     "show": {
+      "type": "title",
+      "kicker": "Rule 2",
+      "text": "1 proof, job se match",
+      "color": "acc"
+     }
+    },
+    {
+     "cap": "Rule 3: mana karna aasaan banao. Agar possible na ho to bilkul theek hai, thanks anyway. Isse pressure nahi lagta, aur reply ka chance badhta hai.",
+     "say": "Rule three: मना करना आसान बनाओ. अगर possible ना हो तो बिल्कुल ठीक है, thanks anyway. इससे pressure नहीं लगता, और reply का chance बढ़ता है.",
+     "show": {
+      "type": "title",
+      "kicker": "Rule 3",
+      "text": "\"No is totally fine\"",
+      "sub": "Pressure kam, reply chance zyada",
+      "color": "acc"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sahi log kaise dhundo",
+   "beats": [
+    {
+     "cap": "Kisse maango? LinkedIn pe company ka naam plus talent acquisition ya recruiter search karo. Aur apne college ke alumni, kyunki common college se baat jaldi banti hai.",
+     "say": "किससे माँगो? LinkedIn पे company का नाम plus talent acquisition या recruiter search करो. और अपने college के alumni, क्योंकि common college से बात जल्दी बनती है.",
+     "show": {
+      "type": "list",
+      "title": "Kisse maango",
+      "mark": "ok",
+      "items": [
+       "Search: company + \"talent acquisition\" / \"recruiter\"",
+       "Apne college ke alumni (LinkedIn alumni tab)",
+       "Same team ke employees"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "3 templates",
+   "beats": [
+    {
+     "cap": "Template 1, anjaan employee ke liye. Hi, main 2026 B.Tech CSE graduate hoon. Aapki company me Software Engineer role hai, job ID ye rahi. Maine Spring Boot me ek project banaya hai jo isi stack pe hai. Resume link attached. Agar referral possible ho to bahut help hogi, aur na ho to bilkul theek hai.",
+     "say": "Template one, अनजान employee के लिए. Hi, मैं twenty twenty six B.Tech CSE graduate हूँ. आपकी company में Software Engineer role है, job ID ये रही. मैंने Spring Boot में एक project बनाया है जो इसी stack पे है. Resume link attached. अगर referral possible हो तो बहुत help होगी, और ना हो तो बिल्कुल ठीक है.",
+     "show": {
+      "type": "email",
+      "from_name": "You",
+      "from": "LinkedIn message",
+      "subject": "Referral for Software Engineer (Job ID 12345)",
+      "body": [
+       "Hi, I'm a 2026 B.Tech CSE graduate.",
+       "I'm applying for Software Engineer (Job ID 12345): [job link]. I built a Spring Boot project on the same stack.",
+       "Resume: [link]. A referral would help a lot, and if it's not possible, that's totally fine. Thank you!"
+      ],
+      "bad": false
+     }
+    },
+    {
+     "cap": "Template 2, college senior ke liye. Same cheezein, bas shuru me college, batch aur branch, aur end me unki job ke liye congratulations. Senior ko junior ki help karna achha lagta hai.",
+     "say": "Template two, college senior के लिए. Same चीज़ें, बस शुरू में college, batch और branch, और end में उनकी job के लिए congratulations. Senior को junior की help करना अच्छा लगता है.",
+     "show": {
+      "type": "list",
+      "title": "Template 2: College senior",
+      "mark": "ok",
+      "items": [
+       "College + batch + branch se start",
+       "Role + Job ID + link",
+       "1 relevant project",
+       "Congrats on their role"
+      ]
+     }
+    },
+    {
+     "cap": "Template 3, follow-up. 5 se 7 din me reply nahi aaya, to ek polite reminder. Pichla message aur job ID mention karo, bolo aap busy honge, aur thank you. Bas ek baar, spam nahi.",
+     "say": "Template three, follow up. Five से seven दिन में reply नहीं आया, तो एक polite reminder. पिछला message और job ID mention करो, बोलो आप busy होंगे, और thank you. बस एक बार, spam नहीं.",
+     "show": {
+      "type": "steps",
+      "title": "Template 3: Follow-up (day 5-7)",
+      "items": [
+       "Pichla message + Job ID",
+       "\"I know you're busy\"",
+       "Polite ask + thank you",
+       "Sirf ek baar"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Kya kabhi mat karna",
+   "beats": [
+    {
+     "cap": "Kya kabhi mat karna: bina job link ke message, sirf please refer me, aur sabse important, guaranteed referral ke liye paise dena. Wo scam hai.",
+     "say": "क्या कभी मत करना: बिना job link के message, सिर्फ़ please refer me, और सबसे important, guaranteed referral के लिए पैसे देना. वो scam है.",
+     "show": {
+      "type": "list",
+      "title": "Never",
+      "mark": "x",
+      "items": [
+       "Bina job link / Job ID",
+       "Sirf \"please refer me\"",
+       "Paid \"guaranteed referral\" = scam",
+       "Roz follow-up spam"
+      ]
+     }
+    },
+    {
+     "cap": "Aur referral mil jaaye to thank you bolo, aur update dete raho. Aaj ka helper, kal ka network hai.",
+     "say": "और referral मिल जाए तो thank you बोलो, और update देते रहो. आज का helper, कल का network है.",
+     "show": {
+      "type": "title",
+      "kicker": "After referral",
+      "text": "Thank you + updates",
+      "sub": "Aaj ka helper, kal ka network",
+      "color": "green"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "beats": [
+    {
+     "cap": "Recap: job link, ek proof, mana karna aasaan. Sahi log: recruiters aur alumni. Teen templates. Aur paise kabhi nahi. 10 copy-paste templates MegaNaukri pe hain, link description me.",
+     "say": "Recap: job link, एक proof, मना करना आसान. सही लोग: recruiters और alumni. तीन templates. और पैसे कभी नहीं. Ten copy paste templates MegaNaukri पे हैं, link description में.",
+     "show": {
+      "type": "cta",
+      "text": "10 referral templates (free)",
+      "lines": [
+       "meganaukri.in",
+       "Link description me"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
