@@ -138,9 +138,17 @@ def load_state():
         return {"published": {}}
 
 
+def today_ist():
+    return time.strftime("%Y-%m-%d", time.gmtime(time.time() + 5.5 * 3600))
+
+
 def next_script():
-    """First script in content/long/queue.txt that is not in long_state.json yet (None when the queue is used up)."""
+    """First script in content/long/queue.txt that is not in long_state.json yet (None when the queue is used up,
+    or when a video already went out today, so a late backup run never posts a second one)."""
     done = load_state()["published"]
+    if any(v.get("date") == today_ist() for v in done.values()):
+        print("already posted today", file=sys.stderr)
+        return None
     for line in open(os.path.join(HERE, "content", "long", "queue.txt"), encoding="utf-8"):
         line = line.split("#")[0].strip()
         if line and os.path.splitext(os.path.basename(line))[0] not in done:
@@ -175,7 +183,7 @@ def main(path):
     print(f"[YOUTUBE] {'OK' if ok else 'FAILED'} {info}")
     if ok:
         st = load_state()
-        st["published"][script["id"]] = {"url": info, "date": time.strftime("%Y-%m-%d"), "title": script["title"]}
+        st["published"][script["id"]] = {"url": info, "date": today_ist(), "title": script["title"]}
         with open(STATE, "w", encoding="utf-8") as f:
             json.dump(st, f, ensure_ascii=False, indent=1)
     if ok and thumbs:
