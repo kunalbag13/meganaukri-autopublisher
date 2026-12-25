@@ -1,10 +1,14 @@
 name: MegaNaukri long-form video
-# Daily (schedule): takes the next script from content/long/queue.txt that is not in long_state.json,
+# Daily (after the 9 PM post; 11 PM schedule as backup): takes the next script from content/long/queue.txt that is not in long_state.json,
 # voices it with Gemini TTS (Puck), renders 1920x1080, uploads to YouTube as PUBLIC, records it in long_state.json.
 # Manual: pick a script. dry=1: render only (output on the lab-long branch). dry empty: upload (public=1 for public).
 on:
-  schedule:
-    - cron: '0 11 * * *'   # 16:30 IST (Gemini TTS free quota resets 13:30 IST)
+  workflow_run:            # daily: right after the 9 PM night post (cron-job.org starts that one on time)
+    workflows: ["MegaNaukri 9PM Night Post (Career / Quiz / Resource / Weekend / Poll)"]
+    types: [completed]
+    branches: [main]
+  schedule:                # backup only (GitHub starts it late); skipped when a video already went out today (IST)
+    - cron: '30 17 * * *'
   workflow_dispatch:
     inputs:
       script:
@@ -14,7 +18,7 @@ on:
         description: 'Dry run: render only, no YouTube upload (1 = yes, 0 = upload)'
         default: '1'
       public:
-        description: 'Upload as public (1) or private (empty)'
+        description: 'Upload as public (1) or private (0)'
         default: '1'
       revoice:
         description: 'Optional chapter numbers to voice again, e.g. 5 or 2,5'
@@ -61,13 +65,13 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          DRY_RUN: ${{ github.event_name == 'schedule' && '' || github.event.inputs.dry }}
-          LONG_PUBLIC: ${{ github.event_name == 'schedule' && '1' || github.event.inputs.public }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry || '0' }}
+          LONG_PUBLIC: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.public || '1' }}
           LONG_TTS_MODELS: ${{ github.event.inputs.tts_models }}
           LONG_REVOICE: ${{ github.event.inputs.revoice }}
         run: python long_job.py "${{ steps.pick.outputs.script }}"
       - name: save long_state.json
-        if: steps.pick.outputs.script != '' && (github.event_name == 'schedule' || github.event.inputs.dry != '1')
+        if: steps.pick.outputs.script != '' && (github.event_name != 'workflow_dispatch' || github.event.inputs.dry != '1')
         run: |
           if [ -n "$(git status --porcelain long_state.json)" ]; then
             git config user.name "meganaukri-bot"; git config user.email "actions@users.noreply.github.com"
@@ -84,7 +88,7 @@ jobs:
             long_out/*/description.txt
           retention-days: 14
       - name: dry-run output to lab-long branch (for review)
-        if: github.event_name != 'schedule' && github.event.inputs.dry == '1' && steps.pick.outputs.script != ''
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.dry == '1' && steps.pick.outputs.script != ''
         run: |
           git config user.name "long-lab"; git config user.email "noreply@github.com"
           git checkout -q --orphan lab-long && git reset -q
