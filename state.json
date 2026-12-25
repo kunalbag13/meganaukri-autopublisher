@@ -1,6 +1,6 @@
 {
   "career_no": 9,
-  "quiz_no": 6,
+  "quiz_no": 7,
   "used_career": [
     "ci-015",
     "ci-016",
@@ -111,7 +111,9 @@
     "2026-12-23 Free Resource (res-003) -> 25/25",
     "2026-12-23 FB OK | IG OK",
     "2026-12-24 Career Intelligence #8 (ci-022, strategy) -> 25/25",
-    "2026-12-24 FB OK"
+    "2026-12-24 FB OK",
+    "2026-12-25 Quiz #7 (HR Interview) -> 25/25",
+    "2026-12-25 IG QUIZ REEL OK | FB QUIZ REEL OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
