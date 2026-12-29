@@ -1,34 +1,42 @@
 {
- "published": {
+ "published": {},
+ "removed": {
   "v02-fresher-resume-mistakes": {
    "url": "https://youtu.be/fSbUDRT_AF4 (public)",
    "date": "2026-12-24",
-   "title": "Fresher Resume: 7 Mistakes Jo Shortlist Rokti Hain | ATS Friendly"
+   "title": "Fresher Resume: 7 Mistakes Jo Shortlist Rokti Hain | ATS Friendly",
+   "why": "TTS read the style instruction aloud; deleted, re-upload with fixed voice"
   },
   "v03-tcs-nqt-2027": {
    "url": "https://youtu.be/RuH39iH5-rA (public)",
    "date": "2026-12-25",
-   "title": "TCS NQT 2027: Ninja vs Digital vs Prime | Pattern, Salary, Full Plan"
+   "title": "TCS NQT 2027: Ninja vs Digital vs Prime | Pattern, Salary, Full Plan",
+   "why": "TTS read the style instruction aloud; deleted, re-upload with fixed voice"
   },
   "v04-tell-me-about-yourself": {
    "url": "https://youtu.be/AAUQH_Bmi_M (public)",
    "date": "2026-12-26",
-   "title": "Tell Me About Yourself for Freshers: 60-Second Answer + 3 Examples"
+   "title": "Tell Me About Yourself for Freshers: 60-Second Answer + 3 Examples",
+   "why": "TTS read the style instruction aloud; deleted, re-upload with fixed voice"
   },
   "v05-job-nahi-mil-rahi": {
    "url": "https://youtu.be/vG5H-lvcXqE (public)",
    "date": "2026-12-27",
-   "title": "Job Nahi Mil Rahi? 7 Mistakes Jo Zyada Tar Freshers Karte Hain"
+   "title": "Job Nahi Mil Rahi? 7 Mistakes Jo Zyada Tar Freshers Karte Hain",
+   "why": "TTS read the style instruction aloud; deleted, re-upload with fixed voice"
   },
   "v06-communication-assessment": {
    "url": "https://youtu.be/AM9LV_veUlk (public)",
    "date": "2026-12-28",
-   "title": "Communication Test Kaise Clear Kare? Accenture, Cognizant, Capgemini"
+   "title": "Communication Test Kaise Clear Kare? Accenture, Cognizant, Capgemini",
+   "why": "TTS read the style instruction aloud; deleted, re-upload with fixed voice"
   },
   "v07-hr-interview-questions": {
    "url": "https://youtu.be/1XfYIBx81GY (public)",
    "date": "2026-12-29",
-   "title": "HR Interview Questions for Freshers: 8 Sawaal + Best Answers"
+   "title": "HR Interview Questions for Freshers: 8 Sawaal + Best Answers",
+   "why": "TTS read the style instruction aloud; deleted, re-upload with fixed voice"
   }
- }
+ },
+ "pause_until": "2026-12-29"
 }

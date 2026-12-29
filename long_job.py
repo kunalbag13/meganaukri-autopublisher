@@ -144,7 +144,11 @@ def today_ist():
 def next_script():
     """First script in content/long/queue.txt that is not in long_state.json yet (None when the queue is used up,
     or when a video already went out today, so a late backup run never posts a second one)."""
-    done = load_state()["published"]
+    st = load_state()
+    done = st["published"]
+    if st.get("pause_until", "") >= today_ist():
+        print("paused until " + st["pause_until"], file=sys.stderr)
+        return None
     if any(v.get("date") == today_ist() for v in done.values()):
         print("already posted today", file=sys.stderr)
         return None
