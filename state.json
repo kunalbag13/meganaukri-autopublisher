@@ -1,6 +1,6 @@
 {
   "career_no": 10,
-  "quiz_no": 7,
+  "quiz_no": 8,
   "used_career": [
     "ci-015",
     "ci-016",
@@ -123,7 +123,9 @@
     "2026-12-27 Sunday poll -> 25/25",
     "2026-12-27 FB OK",
     "2026-12-28 Career Intelligence #9 (ci-023, interview) -> 25/25",
-    "2026-12-28 FB OK"
+    "2026-12-28 FB OK",
+    "2026-12-29 Quiz #8 (Capgemini Style | Pseudo-code) -> 25/25",
+    "2026-12-29 IG QUIZ REEL OK | FB QUIZ REEL OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
