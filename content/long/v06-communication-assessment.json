@@ -41,8 +41,8 @@
    "title": "Intro",
    "beats": [
     {
-     "cap": "Aptitude clear, coding clear, aur phir mail aata hai: We regret to inform you. Reason? Communication assessment.",
-     "say": "Aptitude clear, coding clear, और फिर mail आता है: We regret to inform you. Reason? Communication assessment.",
+     "cap": "Socho. Aptitude clear, coding clear, sab sahi. Aur phir ek 20 minute ka test, jahan koi insaan nahi, sirf ek computer tumhari awaaz sun raha hai. Aur wahi tumhe reject kar deta hai.",
+     "say": "सोचो. Aptitude clear, coding clear, सब सही. और फिर एक twenty minute का test, जहाँ कोई इंसान नहीं, सिर्फ़ एक computer तुम्हारी आवाज़ सुन रहा है. और वही तुम्हें reject कर देता है.",
      "show": {
       "type": "email",
       "from_name": "Recruitment Team",
@@ -57,23 +57,18 @@
      }
     },
     {
-     "cap": "Ye 20 se 30 minute ka test hai jahan tum computer se baat karte ho, aur software tumhari pronunciation, fluency aur grammar score karta hai.",
-     "say": "ये twenty से thirty minute का test है जहाँ तुम computer से बात करते हो, और software तुम्हारी pronunciation, fluency और grammar score करता है.",
+     "cap": "Ye hai communication assessment. Aur iski sabse badi problem English nahi hai. Bahut log ek aisi cheez ki wajah se fail hote hain jiska English se koi lena dena hi nahi.",
+     "say": "ये है communication assessment. और इसकी सबसे बड़ी problem English नहीं है. बहुत लोग एक ऐसी चीज़ की वजह से fail होते हैं जिसका English से कोई लेना देना ही नहीं.",
      "show": {
-      "type": "list",
-      "title": "Kya check hota hai",
-      "mark": "ok",
-      "items": [
-       "Pronunciation",
-       "Fluency (bina ruke bolna)",
-       "Grammar + sentence building",
-       "Listening"
-      ]
+      "type": "title",
+      "kicker": "Twist",
+      "text": "Problem English nahi hai",
+      "color": "acc"
      }
     },
     {
-     "cap": "Good news: pattern almost fixed type ka hota hai, aur practice se score badhta hai. Ek note: company official pattern publish nahi karti, ye breakdown pichle drives aur prep sites pe based hai.",
-     "say": "Good news: pattern almost fixed type का होता है, और practice से score बढ़ता है. एक note: company official pattern publish नहीं करती, ये breakdown पिछले drives और prep sites पे based है.",
+     "cap": "Wo cheez pehle batata hoon, phir 6 sections ki trick ek ek karke. Note: company official pattern publish nahi karti, ye pichle drives aur prep sites pe based hai.",
+     "say": "वो चीज़ पहले बताता हूँ, फिर six sections की trick एक एक करके. Note: company official pattern publish नहीं करती, ये पिछले drives और prep sites पे based है.",
      "show": {
       "type": "title",
       "kicker": "Is video me",
@@ -87,6 +82,16 @@
   {
    "title": "Setup before the test",
    "beats": [
+    {
+     "cap": "Aur wo cheez jiska English se koi lena dena nahi? Tumhara setup. Mic, room, aur headset. Pehle ise theek karo.",
+     "say": "और वो चीज़ जिसका English से कोई लेना देना नहीं? तुम्हारा setup. Mic, room, और headset. पहले इसे ठीक करो.",
+     "show": {
+      "type": "title",
+      "kicker": "Reveal",
+      "text": "Asli villain: tumhara setup",
+      "color": "red"
+     }
+    },
     {
      "cap": "Sabse common galti English ki nahi, setup ki hoti hai. Shaant room, achha headset, aur mic mooh se thoda side pe, taaki saans ki awaaz na aaye.",
      "say": "सबसे common गलती English की नहीं, setup की होती है. शांत room, अच्छा headset, और mic मुँह से थोड़ा side पे, ताकि साँस की आवाज़ ना आए.",
