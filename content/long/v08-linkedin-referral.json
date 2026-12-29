@@ -26,14 +26,14 @@
   {
    "small": "Freshers, stop this",
    "big": "\"Sir Please Refer Me\" = Ignore",
-   "color": "red",
-   "badge": "3 TEMPLATES"
+   "badge": "3 TEMPLATES",
+   "icon": "chat"
   },
   {
    "small": "LinkedIn referral",
    "big": "Ye Message Bhejo, Reply Aayega",
-   "color": "green",
-   "badge": "COPY-PASTE"
+   "badge": "COPY-PASTE",
+   "icon": "chat"
   }
  ],
  "chapters": [

@@ -28,14 +28,14 @@
   {
    "small": "200 applied, 0 calls?",
    "big": "Job Nahi Mil Rahi?",
-   "color": "red",
-   "badge": "7 MISTAKES"
+   "badge": "7 MISTAKES",
+   "icon": "question"
   },
   {
    "small": "Freshers, fix this",
    "big": "Problem Tum Nahi, Process Hai",
-   "color": "acc",
-   "badge": "7 FIXES"
+   "badge": "7 FIXES",
+   "icon": "question"
   }
  ],
  "chapters": [

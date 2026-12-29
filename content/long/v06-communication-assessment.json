@@ -26,14 +26,14 @@
   {
    "small": "Accenture, Cognizant, Capgemini",
    "big": "Communication Round Clear Karo",
-   "color": "acc",
-   "badge": "6 SECTIONS"
+   "badge": "6 SECTIONS",
+   "icon": "chat"
   },
   {
    "small": "Aptitude clear, phir reject?",
    "big": "Communication Test Ka Sach",
-   "color": "red",
-   "badge": "TRICKS + PLAN"
+   "badge": "TRICKS + PLAN",
+   "icon": "chat"
   }
  ],
  "chapters": [

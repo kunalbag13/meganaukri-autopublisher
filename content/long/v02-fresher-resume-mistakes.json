@@ -30,14 +30,14 @@
   {
    "small": "Freshers, no calls?",
    "big": "Resume Me Ye 7 Galtiyan",
-   "color": "red",
-   "badge": "FIX IN 15 MIN"
+   "badge": "FIX IN 15 MIN",
+   "icon": "resume_x"
   },
   {
    "small": "ATS friendly",
    "big": "Resume Shortlist Kyun Nahi Hota?",
-   "color": "acc",
-   "badge": "FREE TEMPLATE"
+   "badge": "FREE TEMPLATE",
+   "icon": "resume_x"
   }
  ],
  "chapters": [
