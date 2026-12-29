@@ -401,29 +401,77 @@ def render(script, chapter_durs, audio, out, music=None):
 
 
 # ---------------------------------------------------------------- thumbnail
-def thumbnail(th, out):
-    """1280x720. th: {"big": "...", "small": "...", "color": "red", "badge": "..."}"""
-    tw, tht = 1280, 720
-    im = background().resize((tw, tht))
+def _icon(kind, size=400):
+    """Simple drawn icon for the red thumbnail (no photos of people)."""
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    c = col(th.get("color", "red"))
-    d.rectangle((0, 0, 22, tht), fill=c)
-    y = 70
+    red, grey, dark = (220, 30, 40), (190, 196, 206), (120, 130, 145)
+    if kind in ("resume_x", "checklist"):
+        x0, y0, x1, y1 = 40, 10, size - 40, size - 10
+        d.rounded_rectangle((x0 + 14, y0 + 16, x1 + 14, y1 + 16), radius=18, fill=(90, 0, 8, 160))
+        d.rounded_rectangle((x0, y0, x1, y1), radius=18, fill=(244, 245, 248))
+        if kind == "resume_x":
+            d.ellipse((x0 + 34, y0 + 30, x0 + 104, y0 + 100), fill=grey)
+        for i in range(8):
+            y = y0 + 130 + i * 32
+            w = (x1 - x0 - 80) * (0.95 if i % 2 == 0 else 0.7)
+            lx = x0 + (90 if kind == "checklist" else 40)
+            d.rounded_rectangle((lx, y, lx + w - (50 if kind == "checklist" else 0), y + 12), radius=6,
+                                fill=dark if i % 3 == 0 else grey)
+            if kind == "checklist":
+                d.line((x0 + 38, y + 6, x0 + 50, y + 18, x0 + 72, y - 8), fill=(30, 170, 80), width=8)
+        if kind == "resume_x":
+            d.line((x0 + 30, y0 + 40, x1 - 30, y1 - 40), fill=red, width=26)
+            d.line((x1 - 30, y0 + 40, x0 + 30, y1 - 40), fill=red, width=26)
+    elif kind in ("chat", "question"):
+        d.rounded_rectangle((44, 70, size - 30, size - 120), radius=40, fill=(90, 0, 8, 160))
+        d.rounded_rectangle((30, 54, size - 44, size - 136), radius=40, fill=(244, 245, 248))
+        d.polygon([(90, size - 140), (80, size - 50), (170, size - 140)], fill=(244, 245, 248))
+        if kind == "question":
+            d.text((size / 2 - 7, (size - 82) / 2), "?", font=F(XB, 230), fill=red, anchor="mm")
+        else:
+            for i, w in enumerate((0.8, 0.6, 0.7)):
+                d.rounded_rectangle((80, 120 + i * 50, 80 + (size - 200) * w, 140 + i * 50), radius=10,
+                                    fill=dark if i == 0 else grey)
+    return im.rotate(-8, resample=Image.BICUBIC, expand=True)
+
+
+def thumbnail(th, out):
+    """1280x720 red style (Kunal OK'd, 29 Dec 2026): text left, drawn icon right, no photos of people.
+    th: {"small": "...", "big": "...", "badge": "...", "icon": "resume_x|checklist|chat|question"}"""
+    tw, h = 1280, 720
+    g = Image.new("RGB", (1, h))
+    for y in range(h):
+        t = y / h
+        g.putpixel((0, y), (int(214 - 70 * t), int(28 - 14 * t), int(36 - 16 * t)))
+    im = g.resize((tw, h)).convert("RGBA")
+    glow = Image.new("RGBA", (tw // 4, h // 4), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((-60, -60, 180, 120), fill=(255, 120, 90, 120))
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(25)).resize((tw, h)))
+    ic = _icon(th.get("icon", "resume_x"))
+    im.alpha_composite(ic, (tw - ic.width + 30, (h - ic.height) // 2 - 10))
+    d = ImageDraw.Draw(im)
+    y = 64
     if th.get("small"):
-        f = F(BOLD, 52)
-        d.text((80, y), th["small"].upper(), font=f, fill=ACC)
-        y += 84
-    f, ls = fit(th["big"], XB, 150, 1120, 2 if th.get("badge") else 3, 70)
-    for l in ls:
-        d.text((76, y), l, font=f, fill=TXT if l != ls[-1] else c)
+        s = th["small"].upper()
+        f, _ = fit(s, XB, 50, 760, 1, 30)
+        w = d.textlength(s, font=f)
+        d.rounded_rectangle((70, y - 8, 70 + w + 36, y + f.size + 12), radius=12, fill=(15, 15, 20))
+        d.text((88, y), s, font=f, fill=ACC)
+        y += 120
+    f, ls = fit(th["big"], XB, 156, 700, 2 if th.get("badge") else 3, 64)
+    for i, l in enumerate(ls):
+        fill = ACC if i == len(ls) - 1 else (255, 255, 255)
+        d.text((76 + 5, y + 6), l, font=f, fill=(60, 0, 0))
+        d.text((76, y), l, font=f, fill=fill)
         y += int(f.size * 1.08)
     if th.get("badge"):
-        bf = F(XB, 48)
-        bw = int(d.textlength(th["badge"], font=bf)) + 60
-        d.rounded_rectangle((80, tht - 130, 80 + bw, tht - 50), radius=18, fill=c)
-        d.text((80 + bw / 2, tht - 90), th["badge"], font=bf, fill=BG1, anchor="mm")
-    d.rounded_rectangle((tw - 300, tht - 110, tw - 254, tht - 64), radius=10, fill=ACC)
-    d.text((tw - 277, tht - 87), "M", font=F(XB, 30), fill=BG1, anchor="mm")
-    d.text((tw - 240, tht - 87), "MegaNaukri", font=F(BOLD, 34), fill=TXT, anchor="lm")
+        bf = F(XB, 50)
+        bw = int(d.textlength(th["badge"], font=bf)) + 64
+        d.rounded_rectangle((80, h - 136, 80 + bw, h - 50), radius=18, fill=(255, 255, 255))
+        d.text((80 + bw / 2, h - 93), th["badge"], font=bf, fill=(200, 20, 30), anchor="mm")
+    d.rounded_rectangle((tw - 300, h - 110, tw - 254, h - 64), radius=10, fill=ACC)
+    d.text((tw - 277, h - 87), "M", font=F(XB, 30), fill=(15, 15, 20), anchor="mm")
+    d.text((tw - 240, h - 87), "MegaNaukri", font=F(BOLD, 34), fill=(255, 255, 255), anchor="lm")
     im.convert("RGB").save(out, quality=92)
     return out

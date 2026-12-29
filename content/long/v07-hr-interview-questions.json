@@ -25,14 +25,14 @@
   {
    "small": "HR round, freshers",
    "big": "8 HR Questions + Answers",
-   "color": "acc",
-   "badge": "COPY THIS"
+   "badge": "COPY THIS",
+   "icon": "question"
   },
   {
    "small": "Last sawaal pe mat phasna",
    "big": "\"Any Questions?\" Kabhi No Mat Bolo",
-   "color": "red",
-   "badge": "HR ROUND"
+   "badge": "HR ROUND",
+   "icon": "question"
   }
  ],
  "chapters": [

@@ -27,14 +27,14 @@
   {
    "small": "Interview ka 1st sawaal",
    "big": "Tell Me About Yourself",
-   "color": "acc",
-   "badge": "60 SEC FORMULA"
+   "badge": "60 SEC FORMULA",
+   "icon": "chat"
   },
   {
    "small": "Freshers, ye mat bolna",
    "big": "Self Intro Galat Hai?",
-   "color": "red",
-   "badge": "3 EXAMPLES"
+   "badge": "3 EXAMPLES",
+   "icon": "chat"
   }
  ],
  "chapters": [

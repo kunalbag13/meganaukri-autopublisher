@@ -27,14 +27,14 @@
   {
    "small": "2027 batch",
    "big": "TCS NQT: Ninja, Digital ya Prime?",
-   "color": "acc",
-   "badge": "FULL ROADMAP"
+   "badge": "FULL ROADMAP",
+   "icon": "checklist"
   },
   {
    "small": "Same exam, 3 results",
    "big": "TCS Prime Kaise Milega?",
-   "color": "green",
-   "badge": "9+ LPA ROLE"
+   "badge": "9+ LPA ROLE",
+   "icon": "checklist"
   }
  ],
  "chapters": [
