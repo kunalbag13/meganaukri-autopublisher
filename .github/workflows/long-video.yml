@@ -55,8 +55,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: long_out/*/ch*.wav
-          key: long-tts-${{ hashFiles(steps.pick.outputs.script) }}-${{ github.run_id }}
-          restore-keys: long-tts-${{ hashFiles(steps.pick.outputs.script) }}-
+          key: long-tts2-${{ hashFiles(steps.pick.outputs.script) }}-${{ github.run_id }}
+          restore-keys: long-tts2-${{ hashFiles(steps.pick.outputs.script) }}-
       - name: make video
         if: steps.pick.outputs.script != ''
         env:
