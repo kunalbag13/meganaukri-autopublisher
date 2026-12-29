@@ -22,9 +22,8 @@ import wave
 HERE = os.path.dirname(os.path.abspath(__file__))
 DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
 MODELS = [m.strip() for m in (os.environ.get("LONG_TTS_MODELS") or "gemini-3.8-flash-tts,gemini-2.5-flash-preview-tts").split(",") if m.strip()]
-STYLE = ("Read this like a friendly, confident Indian YouTuber talking to college students and freshers. "
-         "Natural Gen-Z Hinglish: English words in clear Indian English, Hindi words natural. Medium-fast pace, "
-         "warm and energetic, small pauses between sentences, no drama. Text:\n")
+# No style instruction in the prompt: the TTS model sometimes read it out loud at the start of a chapter
+# (Kunal, 29 Dec 2026). Only the words to be spoken go to the model.
 
 
 def pcm_to_wav(pcm, path, rate=24000):
@@ -45,7 +44,7 @@ def tts(text, voice, path):
     import base64
     import requests
     key = os.environ.get("LONG_TTS_KEY") or os.environ["GEMINI_API_KEY"]
-    body = {"contents": [{"parts": [{"text": STYLE + text}]}],
+    body = {"contents": [{"parts": [{"text": text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     errs = []
