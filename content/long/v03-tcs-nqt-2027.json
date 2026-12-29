@@ -42,32 +42,38 @@
    "title": "Intro",
    "beats": [
     {
-     "cap": "TCS NQT ek hi exam hai. But result teen alag careers ho sakte hain: Ninja, Digital ya Prime.",
-     "say": "TCS NQT एक ही exam है. But result तीन अलग careers हो सकते हैं: Ninja, Digital या Prime.",
+     "cap": "Do dost. Same college, same TCS NQT exam. Ek ko mila Ninja, doosre ko Prime. Aur package me bahut bada farak.",
+     "say": "दो दोस्त. Same college, same TCS NQT exam. एक को मिला Ninja, दूसरे को Prime. और package में बहुत बड़ा फ़र्क.",
      "show": {
-      "type": "title",
-      "kicker": "TCS NQT 2027",
-      "text": "1 exam. 3 roles.",
-      "sub": "Ninja, Digital, Prime",
-      "color": "acc"
-     }
-    },
-    {
-     "cap": "Aur in teeno ke package me bada difference hai. Same exam, alag result, kyunki kaunsa section kitna strong hai, wahi decide karta hai.",
-     "say": "और इन तीनों के package में बड़ा difference है. Same exam, अलग result, क्योंकि कौन सा section कितना strong है, वही decide करता है.",
-     "show": {
-      "type": "steps",
-      "title": "Ek exam, teen raaste",
-      "items": [
-       "Foundation strong: Ninja",
-       "Foundation + Advanced: Digital",
-       "Advanced coding top: Prime"
+      "type": "compare",
+      "left": "Dost A",
+      "right": "Dost B",
+      "rows": [
+       [
+        "Same exam",
+        "Same exam"
+       ],
+       [
+        "Ninja",
+        "Prime (~9 LPA)"
+       ]
       ]
      }
     },
     {
-     "cap": "Ek zaroori baat pehle: 2027 batch ka official NQT notice abhi aaya nahi hai. Is video me sab kuch 2026 drive ke official pattern pe hai. Notice aate hi MegaNaukri pe update aayega.",
-     "say": "एक ज़रूरी बात पहले: twenty twenty seven batch का official NQT notice अभी आया नहीं है. इस video में सब कुछ twenty twenty six drive के official pattern पे है. Notice आते ही MegaNaukri पे update आएगा.",
+     "cap": "Farak luck ka nahi tha. Farak tha ek section ka, jise zyada tar log last me practice karte hain. Aaj wahi section, pura pattern, aur 60 din ka plan.",
+     "say": "फ़र्क luck का नहीं था. फ़र्क था एक section का, जिसे ज़्यादा तर लोग last में practice करते हैं. आज वही section, पूरा pattern, और sixty दिन का plan.",
+     "show": {
+      "type": "title",
+      "kicker": "Real farak",
+      "text": "Ek section. Bada farak.",
+      "sub": "Pattern + 60-day plan",
+      "color": "acc"
+     }
+    },
+    {
+     "cap": "Ek honest baat pehle: 2027 batch ka official notice abhi nahi aaya. Ye sab 2026 drive ke official pattern pe hai, notice aate hi MegaNaukri pe update milega.",
+     "say": "एक honest बात पहले: twenty twenty seven batch का official notice अभी नहीं आया. ये सब twenty twenty six drive के official pattern पे है, notice आते ही MegaNaukri पे update मिलेगा.",
      "show": {
       "type": "title",
       "kicker": "Note",
@@ -123,6 +129,16 @@
   {
    "title": "Exam pattern",
    "beats": [
+    {
+     "cap": "Ab wo section jo Ninja aur Prime ka farak banata hai. Dhyan se suno, kyunki zyada tar log isse ulta karte hain.",
+     "say": "अब वो section जो Ninja और Prime का फ़र्क बनाता है. ध्यान से सुनो, क्योंकि ज़्यादा तर लोग इसे उल्टा करते हैं.",
+     "show": {
+      "type": "title",
+      "kicker": "Important",
+      "text": "Yahin banta hai Ninja vs Prime",
+      "color": "acc"
+     }
+    },
     {
      "cap": "Exam pattern. Total 190 minutes, TCS iON centre pe. Do parts hain: Foundation aur Advanced.",
      "say": "Exam pattern. Total one ninety minutes, TCS iON centre पे. दो parts हैं: Foundation और Advanced.",

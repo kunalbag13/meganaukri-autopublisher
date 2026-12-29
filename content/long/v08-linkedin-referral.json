@@ -41,23 +41,43 @@
    "title": "Intro",
    "beats": [
     {
-     "cap": "Hi sir, please refer me. Ye message har din hazaron log bhejte hain. Aur zyada tar ka reply aata hi nahi.",
-     "say": "Hi sir, please refer me. ये message हर दिन हज़ारों लोग भेजते हैं. और ज़्यादा तर का reply आता ही नहीं.",
+     "cap": "Ek hi company, ek hi employee. Do freshers ne referral maanga. Ek ko reply aaya, doosre ko seen. Farak sirf message ka tha.",
+     "say": "एक ही company, एक ही employee. दो freshers ने referral माँगा. एक को reply आया, दूसरे को seen. फ़र्क सिर्फ़ message का था.",
      "show": {
-      "type": "quote",
-      "text": "Hi sir, please refer me.",
-      "by": "Har doosra fresher",
-      "source": "Result: seen, no reply"
+      "type": "compare",
+      "left": "Message A",
+      "right": "Message B",
+      "rows": [
+       [
+        "\"Hi sir, please refer me\"",
+        "Role + Job ID + 1 proof"
+       ],
+       [
+        "Seen, no reply",
+        "Reply + referral"
+       ]
+      ]
      }
     },
     {
-     "cap": "Problem referral maangna nahi hai. Problem message hai. Employee ko kaam karna padta hai: job dhundo, tumhe samjho, form bharo. Tum unka kaam aasaan karo, reply aayega.",
-     "say": "Problem referral माँगना नहीं है. Problem message है. Employee को काम करना पड़ता है: job ढूँढो, तुम्हें समझो, form भरो. तुम उनका काम आसान करो, reply आएगा.",
+     "cap": "Employee ke paas roz aise kai messages aate hain. Wo usi ko help karta hai jiska message 10 second me samajh aa jaaye.",
+     "say": "Employee के पास रोज़ ऐसे कई messages आते हैं. वो उसी को help करता है जिसका message ten second में समझ आ जाए.",
      "show": {
       "type": "title",
       "kicker": "Real problem",
-      "text": "Unka kaam aasaan karo",
+      "text": "10 second me samajh aaye",
       "sub": "Job link, proof, resume: sab ek message me",
+      "color": "acc"
+     }
+    },
+    {
+     "cap": "Aaj 3 rules, sahi log kaise dhundo, aur 3 ready templates. Template 2 college seniors ke liye hai, aur wahan reply ka chance sabse zyada hota hai.",
+     "say": "आज three rules, सही लोग कैसे ढूँढो, और three ready templates. Template two college seniors के लिए है, और वहाँ reply का chance सबसे ज़्यादा होता है.",
+     "show": {
+      "type": "title",
+      "kicker": "Is video me",
+      "text": "3 rules + 3 templates",
+      "sub": "Template 2: college seniors",
       "color": "acc"
      }
     }
@@ -124,6 +144,16 @@
   {
    "title": "3 templates",
    "beats": [
+    {
+     "cap": "Ab templates. Screenshot le lo, ya video yahin pause karke copy kar lo.",
+     "say": "अब templates. Screenshot ले लो, या video यहीं pause करके copy कर लो.",
+     "show": {
+      "type": "title",
+      "kicker": "Ready?",
+      "text": "Screenshot le lo",
+      "color": "green"
+     }
+    },
     {
      "cap": "Template 1, anjaan employee ke liye. Hi, main 2026 B.Tech CSE graduate hoon. Aapki company me Software Engineer role hai, job ID ye rahi. Maine Spring Boot me ek project banaya hai jo isi stack pe hai. Resume link attached. Agar referral possible ho to bahut help hogi, aur na ho to bilkul theek hai.",
      "say": "Template one, अनजान employee के लिए. Hi, मैं twenty twenty six B.Tech CSE graduate हूँ. आपकी company में Software Engineer role है, job ID ये रही. मैंने Spring Boot में एक project बनाया है जो इसी stack पे है. Resume link attached. अगर referral possible हो तो बहुत help होगी, और ना हो तो बिल्कुल ठीक है.",

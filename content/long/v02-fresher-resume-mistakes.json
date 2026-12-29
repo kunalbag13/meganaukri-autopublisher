@@ -19,7 +19,8 @@
  "checked": "24 Dec 2026",
  "sources": [
   "MegaNaukri Resume Mistakes Checklist (25 checks): https://meganaukri.in/resume-mistakes-checklist-freshers/",
-  "MegaNaukri Free Fresher Resume Kit: https://meganaukri.in/free-fresher-resume-kit-templates/"
+  "MegaNaukri Free Fresher Resume Kit: https://meganaukri.in/free-fresher-resume-kit-templates/",
+  "Ladders eye-tracking study, recruiters spend ~7.4 seconds on an initial resume screen (2018)"
  ],
  "description_extra": [
   "Free Fresher Resume Kit (4 sample resumes + 2 templates, Word & Google Docs): https://meganaukri.in/free-fresher-resume-kit-templates/?utm_source=youtube&utm_medium=video&utm_campaign=resume&utm_content=v02-fresher-resume-mistakes",
@@ -44,45 +45,37 @@
    "title": "Intro",
    "beats": [
     {
-     "cap": "100 applications. Zero calls. Aur tum soch rahe ho, shayad mujhme hi kuch kami hai.",
-     "say": "Hundred applications. Zero calls. और तुम सोच रहे हो, शायद मुझमें ही कुछ कमी है.",
+     "cap": "Lagbhag 7 second. Ek study ke hisaab se recruiter pehli baar resume pe bas itna hi time deta hai. Aur zyada tar freshers in 7 second me hi bahar ho jaate hain.",
+     "say": "लगभग seven second. एक study के हिसाब से recruiter पहली बार resume पे बस इतना ही time देता है. और ज़्यादा तर freshers इन seven second में ही बाहर हो जाते हैं.",
      "show": {
       "type": "stat",
-      "value": "100 → 0",
-      "label": "applications bheje, ek bhi call nahi",
+      "value": "~7 sec",
+      "label": "recruiter ki pehli nazar resume pe",
+      "source": "Ladders eye-tracking study (2018)",
       "color": "red"
      }
     },
     {
-     "cap": "Honestly, bahut baar problem tum nahi ho. Tumhara resume reject nahi ho raha, wo padha hi nahi ja raha.",
-     "say": "Honestly, बहुत बार problem तुम नहीं हो. तुम्हारा resume reject नहीं हो रहा, वो पढ़ा ही नहीं जा रहा.",
+     "cap": "Galti skills ki nahi hai. Galti un chhoti cheezon ki hai jo tumhe dikhti hi nahi. Jaise ek photo, ek fancy column, ya ek line jo har resume me copy-paste hai.",
+     "say": "गलती skills की नहीं है. गलती उन छोटी चीज़ों की है जो तुम्हें दिखती ही नहीं. जैसे एक photo, एक fancy column, या एक line जो हर resume में copy paste है.",
      "show": {
-      "type": "title",
-      "kicker": "Real problem",
-      "text": "Resume reject nahi hota. Padha hi nahi jaata.",
-      "color": "acc"
-     }
-    },
-    {
-     "cap": "Recruiter ke paas ek opening pe sau resumes hote hain, aur har resume pe bas kuch seconds. Pehle software filter karta hai, phir insaan.",
-     "say": "Recruiter के पास एक opening पे सौ resumes होते हैं, और हर resume पे बस कुछ seconds. पहले software filter करता है, फिर इंसान.",
-     "show": {
-      "type": "steps",
-      "title": "Tumhare resume ka safar",
+      "type": "list",
+      "title": "Ye cheezein chupke se reject karwati hain",
+      "mark": "x",
       "items": [
-       "ATS software scan karta hai",
-       "Recruiter kuch seconds dekhta hai",
-       "Shortlist ya ignore"
+       "Photo + fancy design",
+       "2-column layout",
+       "Copy-paste career objective"
       ]
      }
     },
     {
-     "cap": "Is video me 7 galtiyan aur har ek ka exact fix. Aur end me free resume template aur 25-point checklist ka link bhi milega.",
-     "say": "इस video में seven गलतियाँ और हर एक का exact fix. और end में free resume template और twenty five point checklist का link भी मिलेगा.",
+     "cap": "Aaj main 7 aisi galtiyan pakdunga, phir live ek real jaisa resume before se after tak fix karunga. Aur mistake number 7 dekh ke tum shayad apna resume abhi khol loge.",
+     "say": "आज मैं seven ऐसी गलतियाँ पकड़ूँगा, फिर live एक real जैसा resume before से after तक fix करूँगा. और mistake number seven देख के तुम शायद अपना resume अभी खोल लोगे.",
      "show": {
       "type": "title",
       "kicker": "Is video me",
-      "text": "7 Resume Mistakes + Exact Fix",
+      "text": "7 galtiyan + live resume fix",
       "sub": "Free template + 25-point checklist end me",
       "color": "acc"
      }
@@ -179,6 +172,17 @@
   {
    "title": "Mistake 3-4: Skills & projects",
    "beats": [
+    {
+     "cap": "Ek second pause karo. Apna resume kholo aur skills gino. 10 se zyada hain? To next mistake seedha tumhare liye hai.",
+     "say": "एक second pause करो. अपना resume खोलो और skills गिनो. Ten से ज़्यादा हैं? तो next mistake सीधा तुम्हारे लिए है.",
+     "show": {
+      "type": "title",
+      "kicker": "Quick check",
+      "text": "Apna resume kholo",
+      "sub": "Skills 10 se zyada?",
+      "color": "acc"
+     }
+    },
     {
      "cap": "Mistake number 3: skills ki lambi list. Java, Python, C++, React, AWS, Machine Learning, sab kuch. Aur interview me ek pe bhi teen sawaal nahi jhel paate.",
      "say": "Mistake number three: skills की लंबी list. Java, Python, C plus plus, React, AWS, Machine Learning, सब कुछ. और interview में एक पे भी तीन सवाल नहीं झेल पाते.",
