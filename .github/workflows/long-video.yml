@@ -1,5 +1,5 @@
 name: MegaNaukri long-form video
-# Daily (after the 9 PM post; 11 PM schedule as backup): takes the next script from content/long/queue.txt that is not in long_state.json,
+# Daily (after the 9 PM post): takes the next script from content/long/queue.txt that is not in long_state.json,
 # voices it with Gemini TTS (Puck), renders 1920x1080, uploads to YouTube as PUBLIC, records it in long_state.json.
 # Manual: pick a script. dry=1: render only (output on the lab-long branch). dry empty: upload (public=1 for public).
 on:
@@ -7,8 +7,6 @@ on:
     workflows: ["MegaNaukri 9PM Night Post (Career / Quiz / Resource / Weekend / Poll)"]
     types: [completed]
     branches: [main]
-  schedule:                # backup only (GitHub starts it late); skipped when a video already went out today (IST)
-    - cron: '30 17 * * *'
   workflow_dispatch:
     inputs:
       script:
