@@ -15,12 +15,14 @@
   "used_resources": [
     "res-001",
     "res-002",
-    "res-003"
+    "res-003",
+    "res-004"
   ],
   "resource_urls": {
     "res-001": "https://meganaukri.in/free-fresher-resume-kit-templates/",
     "res-002": "https://meganaukri.in/resume-mistakes-checklist-freshers/",
-    "res-003": "https://meganaukri.in/referral-cold-email-templates-freshers/"
+    "res-003": "https://meganaukri.in/referral-cold-email-templates-freshers/",
+    "res-004": "https://meganaukri.in/hr-interview-questions-answers-freshers/"
   },
   "media": {
     "ci-015-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-1.png",
@@ -58,7 +60,10 @@
     "ci-022-n8.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-20.png",
     "weekend-2026-12-26.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-21.png",
     "ci-023-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-22.png",
-    "ci-023-n9.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-23.png"
+    "ci-023-n9.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-23.png",
+    "MegaNaukri_30_HR_Interview_Questions.pdf": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_30_HR_Interview_Questions.pdf",
+    "MegaNaukri_30_HR_Interview_Questions.docx": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_30_HR_Interview_Questions.docx",
+    "res-004.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-24.png"
   },
   "poll": {
     "closed": "2026-12-28",
@@ -125,7 +130,9 @@
     "2026-12-28 Career Intelligence #9 (ci-023, interview) -> 25/25",
     "2026-12-28 FB OK",
     "2026-12-29 Quiz #8 (Capgemini Style | Pseudo-code) -> 25/25",
-    "2026-12-29 IG QUIZ REEL OK | FB QUIZ REEL OK"
+    "2026-12-29 IG QUIZ REEL OK | FB QUIZ REEL OK",
+    "2026-12-30 Free Resource (res-004) -> 25/25",
+    "2026-12-30 FB OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
@@ -163,6 +170,9 @@
     "ci-022-n8.png": 2164,
     "weekend-2026-12-26.png": 2225,
     "ci-023-web.png": 2395,
-    "ci-023-n9.png": 2397
+    "ci-023-n9.png": 2397,
+    "MegaNaukri_30_HR_Interview_Questions.pdf": 2461,
+    "MegaNaukri_30_HR_Interview_Questions.docx": 2462,
+    "res-004.png": 2464
   }
 }
