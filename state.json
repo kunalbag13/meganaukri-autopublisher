@@ -1,5 +1,5 @@
 {
-  "career_no": 10,
+  "career_no": 11,
   "quiz_no": 8,
   "used_career": [
     "ci-015",
@@ -10,7 +10,8 @@
     "ci-019",
     "ci-021",
     "ci-022",
-    "ci-023"
+    "ci-023",
+    "ci-024"
   ],
   "used_resources": [
     "res-001",
@@ -63,7 +64,9 @@
     "ci-023-n9.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-23.png",
     "MegaNaukri_30_HR_Interview_Questions.pdf": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_30_HR_Interview_Questions.pdf",
     "MegaNaukri_30_HR_Interview_Questions.docx": "https://meganaukri.in/wp-content/uploads/2026/12/MegaNaukri_30_HR_Interview_Questions.docx",
-    "res-004.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-24.png"
+    "res-004.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-24.png",
+    "ci-024-web.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-25.png",
+    "ci-024-n10.png": "https://meganaukri.in/wp-content/uploads/2026/12/tonight_card-26.png"
   },
   "poll": {
     "closed": "2026-12-28",
@@ -132,7 +135,9 @@
     "2026-12-29 Quiz #8 (Capgemini Style | Pseudo-code) -> 25/25",
     "2026-12-29 IG QUIZ REEL OK | FB QUIZ REEL OK",
     "2026-12-30 Free Resource (res-004) -> 25/25",
-    "2026-12-30 FB OK"
+    "2026-12-30 FB OK",
+    "2026-12-31 Career Intelligence #10 (ci-024, safety) -> 25/25",
+    "2026-12-31 FB OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
@@ -173,6 +178,8 @@
     "ci-023-n9.png": 2397,
     "MegaNaukri_30_HR_Interview_Questions.pdf": 2461,
     "MegaNaukri_30_HR_Interview_Questions.docx": 2462,
-    "res-004.png": 2464
+    "res-004.png": 2464,
+    "ci-024-web.png": 2497,
+    "ci-024-n10.png": 2499
   }
 }
