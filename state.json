@@ -1,6 +1,6 @@
 {
   "career_no": 11,
-  "quiz_no": 8,
+  "quiz_no": 9,
   "used_career": [
     "ci-015",
     "ci-016",
@@ -78,8 +78,6 @@
     ]
   },
   "log": [
-    "2026-12-02 Career Intelligence #1 (ci-015, resume) -> 25/25",
-    "2026-12-02 FB OK | IG skipped",
     "2026-12-03 Career Intelligence #2 (ci-016, replies) -> 25/25",
     "2026-12-03 FB OK | IG skipped",
     "2026-12-04 Quiz #1 (TCS NQT Style | Aptitude) -> 25/25",
@@ -137,7 +135,9 @@
     "2026-12-30 Free Resource (res-004) -> 25/25",
     "2026-12-30 FB OK",
     "2026-12-31 Career Intelligence #10 (ci-024, safety) -> 25/25",
-    "2026-12-31 FB OK"
+    "2026-12-31 FB OK",
+    "2027-01-01 Quiz #9 (Java Basics) -> 25/25",
+    "2027-01-01 IG QUIZ REEL OK | FB QUIZ REEL OK"
   ],
   "media_ids": {
     "ci-015-web.png": 1516,
